@@ -69,7 +69,7 @@ export const UploadImages = ({ imgArray, setNewPlace } : { imgArray: string[], s
         />
 
         <label htmlFor="upload-images">
-            <Button disabled={imgArray.length === 2} loading={state.loading} variant="contained" component="span" sx={{ bgcolor: "black" }}>
+            <Button size="small" disabled={imgArray.length === 2} loading={state.loading} variant="contained" component="span" sx={{ bgcolor: "black" }}>
                 Upload Photos
             </Button>
         </label>

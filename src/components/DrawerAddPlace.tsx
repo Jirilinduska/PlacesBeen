@@ -13,6 +13,7 @@ import { useState } from "react"
 
 import type { AppMapProps } from "./AppMap"
 import dynamic from "next/dynamic"
+import { useIsMobile } from "@/hooks/useIsMobile"
 const AppMap = dynamic<AppMapProps>(
     () => import("./AppMap").then((mod) => mod.AppMap),
     { ssr: false }
@@ -27,6 +28,7 @@ type Props = {
 export const DrawerAddPlace = ({ onClose, open } : Props) => {
 
     const { state, setState, tripDate, setTripDate, newPlaceData, setNewPlaceData, handleSubmit, handleSetStars, handleSetCoords } = useAddNewPost(onClose)
+    const isMobile = useIsMobile()
 
     const [searchInputValue, setSearchInputValue] = useState("")
 
@@ -69,12 +71,23 @@ export const DrawerAddPlace = ({ onClose, open } : Props) => {
 
                 {newPlaceData.beenThere && <SelectTripDate setTripDate={setTripDate} tripDate={tripDate} />}
 
-                <AppMap
-                    center={[newPlaceData.lat, newPlaceData.lon]}
-                    height="300px"
-                    zoom={6}
-                    pins={[[newPlaceData.lat, newPlaceData.lon]]}   
-                />
+                {isMobile
+                    ? (
+                        <AppMap
+                            center={[newPlaceData.lat, newPlaceData.lon]}
+                            height="150px"
+                            zoom={6}
+                            pins={[[newPlaceData.lat, newPlaceData.lon]]}   
+                        />
+                    ) : (
+                        <AppMap
+                            center={[newPlaceData.lat, newPlaceData.lon]}
+                            height="300px"
+                            zoom={6}
+                            pins={[[newPlaceData.lat, newPlaceData.lon]]}   
+                        /> 
+                    )
+                }
 
                 <Box display="flex" alignItems="center" justifyContent="space-between" gap={2}>
 
@@ -83,6 +96,7 @@ export const DrawerAddPlace = ({ onClose, open } : Props) => {
                         variant={newPlaceData.beenThere ? "contained" : "outlined"}
                         onClick={() => setNewPlaceData((prev) => ({...prev, beenThere: true}))}
                         loading={state.loading}
+                        size="small"
                     >
                         Been there
                     </Button>
@@ -92,6 +106,7 @@ export const DrawerAddPlace = ({ onClose, open } : Props) => {
                         variant={!newPlaceData.beenThere ? "contained" : "outlined"}
                         onClick={() => setNewPlaceData((prev) => ({...prev, beenThere: false}))}
                         loading={state.loading}
+                        size="small"
                     >
                         Want visit
                     </Button>
@@ -140,7 +155,7 @@ export const DrawerAddPlace = ({ onClose, open } : Props) => {
                 }
 
                 <Button onClick={handleSubmit} variant="contained" color="primary" loading={state.loading}>
-                    Submit
+                    Create Post
                 </Button>
             </Box>
 

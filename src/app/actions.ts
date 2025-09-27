@@ -47,8 +47,12 @@ export async function deleteImageFromCloudinary(imgPublicUrl: string) : Promise<
 }
 
 // ========== USERS ==========
-export async function deleteProfileImg(userIdToDelete: string) {
+export async function deleteProfileImg(userIdToDelete: string) : Promise<DeleteUserImgServiceType> {
     return deleteUserImgService(userIdToDelete)
+}
+
+export async function deleteUserForever(userIdToDelete: string) : Promise<DeleteUserForoverServiceType> {
+    return deleteUserForoverService(userIdToDelete)
 }
 
 // ========== USERS MONGO_DB ==========
