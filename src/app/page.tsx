@@ -13,7 +13,6 @@ export default function HomePage() {
 
       <SignedIn>
         <Dashboard />
-        {/* // TODO - feed od uživatelů */}
       </SignedIn>
 
     </Box>

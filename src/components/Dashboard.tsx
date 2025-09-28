@@ -8,6 +8,8 @@ import { DashboardValues, IDashboardData, IPinsWithPopup } from "@/interfaces/in
 import dynamic from "next/dynamic"
 import type { AppMapProps } from "./AppMap"
 import { DashboardPlaces } from "./DashboardPlaces"
+import { useUser } from "@clerk/nextjs"
+import { ModalCompleteProfile } from "./ModalCompleteProfile"
 const AppMap = dynamic<AppMapProps>(
     () => import("./AppMap").then((mod) => mod.AppMap),
     { ssr: false }
@@ -39,6 +41,8 @@ type DashboardState = {
 
 export const Dashboard = () => {
 
+    const { user } = useUser()
+
     const [state, setState] = useState<DashboardState>({
         loading: false,
         value: "_stats_",
@@ -46,9 +50,12 @@ export const Dashboard = () => {
         mapZoom: 7
     })
 
+    const [showComplete, setShowComplete] = useState(false)
     const [data, setData] = useState<IDashboardData>()
     const [pinsOnMap, setPinsOnMap] = useState<IPinsWithPopup[]>([])
     const [selectedPin, setSelectedPin] = useState<IPinsWithPopup | null>(null)
+
+    const handleClose = () => setShowComplete(false)
 
     const handleChange = (event: React.SyntheticEvent, newValue: DashboardValues) => {
         setState((prev) => ({...prev, value: newValue}))
@@ -62,7 +69,15 @@ export const Dashboard = () => {
                 mapCenter: [item.lat, item.lon]
             }))
     }
-    
+
+    useEffect(() =>{
+        if(!user) return
+        console.log("USER: ", user )
+        if(!user.username) {
+            setShowComplete(true)
+        }
+    }, [user])
+
 
     useEffect(() => {
         if(!data) return
@@ -102,6 +117,13 @@ export const Dashboard = () => {
   return (
     <Box minHeight="100vh" py={{ xs: 12, lg: 0 }} display="flex" alignItems="center" justifyContent="center" flexDirection="column">
 
+        {/* MODAL COMPLETE PROFILE */}
+        <ModalCompleteProfile 
+            onClose={handleClose}
+            open={showComplete}
+        />
+
+
         <Box border="2px solid black" width="95%" display="flex" justifyContent="space-between" sx={{ borderTopLeftRadius: borderRadius, borderTopRightRadius: borderRadius }}>
             <Box width={{ xs: "100%", lg: "50%" }}>
                 <Tabs value={state.value} onChange={handleChange}>
@@ -126,7 +148,6 @@ export const Dashboard = () => {
                     />
                 )}
 
-                {/* // TODO - responzivita! */}
                 {(state.value === "_visited_"  || state.value === "_want_visit_") && (
                     <DashboardPlaces 
                         loading={state.loading}

@@ -123,6 +123,8 @@ export async function changeUsernameClerkService(userId: string, newUsername: st
     try {
         if(!newUsername) throw new Error("Username cannot be empty")
         if(newUsername.trim().length < 3) throw new Error("Username must be at least 3 characters long")
+        if (!/^[a-zA-Z0-9._]+$/.test(newUsername)) throw new Error("Username may only contain letters, numbers, underscores, or periods")
+              
         const client = await clerkClient()
         await client.users.updateUser(userId, {username: newUsername})
         return { success: true }   
