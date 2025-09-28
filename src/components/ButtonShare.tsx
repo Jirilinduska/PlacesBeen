@@ -19,6 +19,7 @@ export const ButtonShare = ({ successSnackbarMsg, url } : Props) => {
             await navigator.clipboard.writeText(`${appURL}/${url}`)
             enqueueSnackbar(successSnackbarMsg, { variant: "success" })
         } catch (error) {
+            console.log(error)
             enqueueSnackbar("Something went wrong.", { variant: "error" })
         }
     }

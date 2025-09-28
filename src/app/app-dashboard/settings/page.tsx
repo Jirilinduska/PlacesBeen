@@ -1,5 +1,4 @@
 import { getAdminAppSettings } from "@/app/actions"
-import { auth } from "@clerk/nextjs/server"
 import { Box, Typography } from "@mui/material"
 import { AppSettings } from "@/components/AppSettings"
 

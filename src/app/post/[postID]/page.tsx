@@ -39,7 +39,7 @@ export default async function PostPage({ params } : Props) {
   return (
     <Box bgcolor="white" minHeight="100vh">
 
-        <Box p={16} color="black">
+        <Box py={14} px={{ xs: 2, md: 10, lg: 16 }} color="black">
 
             <Box mb={2} display="flex" alignItems="center" justifyContent="end" gap={1}>
                 <ButtonShare
@@ -61,8 +61,8 @@ export default async function PostPage({ params } : Props) {
                 }
             </Box>
 
-            <Box display="flex" alignItems="center" justifyContent="space-between">
-                <Typography variant="h6" fontWeight={600}>{post.placeTitle}</Typography>
+            <Box display="flex" alignItems={{ xs: "start", md: "center" }} justifyContent="space-between" flexDirection={{ xs: "column-reverse", md: "row" }} gap={{ xs: 2, md: 0 }}>
+                <Typography fontSize={16} fontWeight={600}>{post.placeTitle}</Typography>
                 <UserBadge 
                     userID={post.userID} 
                     county={post.county}

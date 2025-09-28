@@ -1,9 +1,8 @@
 import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
-import { ButtonBanUser } from "@/components/ButtonBanUser"
 import { UserInfo } from "@/components/UserInfo"
 import { IClerkUser } from "@/interfaces/interfaces"
 import { clerkClient } from "@clerk/nextjs/server"
-import { Box, Typography } from "@mui/material"
+import { Typography } from "@mui/material"
 import { notFound } from "next/navigation"
 
 type Props = {

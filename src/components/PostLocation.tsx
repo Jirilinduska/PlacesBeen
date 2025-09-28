@@ -29,10 +29,9 @@ type Props = {
     lon: number
     municipality: string
     county: string
-    wantEdit?: boolean
 }
 
-export const PostLocation = ({ lat, lon, placeName, municipality, county, wantEdit } : Props) => {
+export const PostLocation = ({ lat, lon, placeName, municipality, county } : Props) => {
 
     const [open, setOpen] = useState(false)
 

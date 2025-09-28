@@ -1,7 +1,7 @@
 import { UserSettings } from "@/components/UserSettings"
-import { auth, clerkClient } from "@clerk/nextjs/server"
+import { auth } from "@clerk/nextjs/server"
 import { Box, Typography } from "@mui/material"
-import { notFound, redirect } from "next/navigation"
+import { redirect } from "next/navigation"
 
 type Props = {
     params: Promise<{ profileID: string }>

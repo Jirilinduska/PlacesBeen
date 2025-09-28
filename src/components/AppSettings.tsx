@@ -90,7 +90,7 @@ export const AppSettings = ({ appSettings } : Props) => {
 
         <Box my={4}>
             <Box display="flex" alignItems="center" gap={2} mb={2}>
-                <Typography variant="h5">
+                <Typography fontWeight={600} fontSize={{ xs: 10, md: 16 }}>
                     Profile background images
                 </Typography>
                 <Button  
@@ -120,7 +120,7 @@ export const AppSettings = ({ appSettings } : Props) => {
                 
                         <label htmlFor="upload-images">
                             <Button loading={state.loading} variant="contained" size="small" component="span" sx={{ bgcolor: "black" }}>
-                                Upload Photos
+                                Upload New
                             </Button>
                         </label>
                     </>
