@@ -36,48 +36,48 @@ export const Post = ({ data } : Props) => {
   if(isDeleted) return null
 
   return (
-    <Box  
-      border="1px solid black" 
-      width={{ xs: "95%", md: "75%", lg: "50%" }}
-      mb={4}
-      p={0}
-      borderRadius={borderRadius}
-      color="black"
-    >
-      <Box p={2}>
-        <PostHeader
-          data={data} 
-          onDelete={handleDeletePost}
-          loading={loading}
-        />
-      </Box>
+      <Box  
+        border="1px solid black" 
+        width={{ xs: "95%", md: "75%", lg: "50%" }}
+        mb={4}
+        p={0}
+        borderRadius={borderRadius}
+        color="black"
+      >
+        <Box p={2}>
+          <PostHeader
+            data={data} 
+            onDelete={handleDeletePost}
+            loading={loading}
+          />
+        </Box>
 
-      <Box px={2}> 
-        <TripDate tripDate={data.tripDate}/>
-      </Box>
+        <Box px={2}> 
+          <TripDate tripDate={data.tripDate}/>
+        </Box>
 
-      <Box px={2}>
-        <Typography my={2} fontWeight={600}>{data.placeTitle}</Typography>
-      </Box>
-
-      {data.images.length > 0 && <PostImages images={data.images} height="400px" /> }
-
-      {data.note && (
         <Box px={2}>
-          <Typography my={2}>{data.note}</Typography>
+          <Typography my={2} fontWeight={600}>{data.placeTitle}</Typography>
         </Box>
-      )}
 
-      {data.stars > 0 && (
-        <Box mb={1} px={2}>
-          <Stars stars={data.stars} createdByUserID={data.userID} /> 
+        {data.images.length > 0 && <PostImages images={data.images} height="400px" /> }
+
+        {data.note && (
+          <Box px={2}>
+            <Typography my={2}>{data.note}</Typography>
+          </Box>
+        )}
+
+        {data.stars > 0 && (
+          <Box mb={1} px={2}>
+            <Stars stars={data.stars} createdByUserID={data.userID} /> 
+          </Box>
+        )}
+
+        <Box px={2}>
+          <Emoji postID={data._id} />
         </Box>
-      )}
 
-      <Box px={2}>
-        <Emoji postID={data._id} />
       </Box>
-
-    </Box>
   );
 };

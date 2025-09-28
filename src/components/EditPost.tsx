@@ -1,7 +1,7 @@
 "use client";
 
 import { IPost } from "@/interfaces/interfaces"
-import { Box, Button, Divider, IconButton, TextField, Typography } from "@mui/material"
+import { Box, Button, Divider, IconButton, TextField, Tooltip, Typography } from "@mui/material"
 import { ButtonIconDelete } from "./ButtonIconDelete"
 import { useState } from "react"
 import { PostLocation } from "./PostLocation"
@@ -14,6 +14,8 @@ import { Stars } from "./Stars"
 import { SearchInput } from "./SearchInput"
 import { FormState } from "@/hooks/useAddNewPost"
 import { useRouter } from "next/navigation"
+import PublicIcon from '@mui/icons-material/Public';
+import LockIcon from '@mui/icons-material/Lock';
 
 export const EditPost = ({ data } : { data: IPost }) => {
 
@@ -171,6 +173,21 @@ export const EditPost = ({ data } : { data: IPost }) => {
                     tripDate={tripDate}
                     setTripDate={setTripDate}
                 />
+            </Box>
+
+            <Divider />
+
+            <Box my={4}>
+                <Tooltip title="Public">
+                    <IconButton onClick={() => setPost((prev) => ({...prev, isPublic: true}))}>
+                            <PublicIcon className={post.isPublic ? "text-blue-500" : ""} />
+                        </IconButton>
+                    </Tooltip>
+                    <Tooltip title="Private">
+                        <IconButton onClick={() => setPost((prev) => ({...prev, isPublic: false}))}>
+                            <LockIcon className={!post.isPublic ? "text-blue-500" : ""} />
+                        </IconButton>
+                    </Tooltip>
             </Box>
 
             <Divider />

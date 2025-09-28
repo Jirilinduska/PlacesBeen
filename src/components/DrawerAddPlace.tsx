@@ -71,23 +71,12 @@ export const DrawerAddPlace = ({ onClose, open } : Props) => {
 
                 {newPlaceData.beenThere && <SelectTripDate setTripDate={setTripDate} tripDate={tripDate} />}
 
-                {isMobile
-                    ? (
-                        <AppMap
-                            center={[newPlaceData.lat, newPlaceData.lon]}
-                            height="150px"
-                            zoom={6}
-                            pins={[[newPlaceData.lat, newPlaceData.lon]]}   
-                        />
-                    ) : (
-                        <AppMap
-                            center={[newPlaceData.lat, newPlaceData.lon]}
-                            height="300px"
-                            zoom={6}
-                            pins={[[newPlaceData.lat, newPlaceData.lon]]}   
-                        /> 
-                    )
-                }
+                <AppMap
+                    center={[newPlaceData.lat, newPlaceData.lon]}
+                    height={isMobile ? " 150px" : "300px"}
+                    zoom={6}
+                    pins={[[newPlaceData.lat, newPlaceData.lon]]}   
+                />
 
                 <Box display="flex" alignItems="center" justifyContent="space-between" gap={2}>
 

@@ -1,10 +1,11 @@
 "use client";
 
-import { Box, Modal, Tooltip, Typography } from "@mui/material"
+import { Box, IconButton, Modal, Tooltip, Typography } from "@mui/material"
 import PlaceIcon from '@mui/icons-material/Place';
 import { useState } from "react"
 import dynamic from "next/dynamic"
 import type { AppMapProps } from "./AppMap"
+import CancelIcon from '@mui/icons-material/Cancel';
 const AppMap = dynamic<AppMapProps>(
     () => import("./AppMap").then((mod) => mod.AppMap),
     { ssr: false }
@@ -20,7 +21,6 @@ const style = {
     bgcolor: 'background.paper',
     border: '2px solid #000',
     boxShadow: 24,
-    p: 4,
 }
 
 type Props = {
@@ -49,14 +49,21 @@ export const PostLocation = ({ lat, lon, placeName, municipality, county, wantEd
 
         <Modal open={open} onClose={() => setOpen(false)}>
             <Box sx={style}>
-                <Box display="flex" alignItems="center" gap={0.5} mb={2} color="black" fontWeight={600}>
-                    <Box component="span">{placeName},</Box>
-                    <Box component="span">{municipality},</Box>
-                    <Box component="span">{county}.</Box>
+                <Box p={2} mb={2} fontWeight={600} display="flex" alignItems="center" justifyContent="space-between">
+                    <Box fontSize={{ xs: 10, sm: 12, md: 16 }} display="flex" alignItems="center" gap={0.5} color="black">
+                        <Box component="span">{placeName},</Box>
+                        <Box component="span">{municipality},</Box>
+                        <Box component="span">{county}.</Box>
+                    </Box>
+                    <Box>
+                        <IconButton onClick={() => setOpen(false)}>
+                            <CancelIcon fontSize="medium" color="error"/>
+                        </IconButton>
+                    </Box>
                 </Box>
                 <AppMap 
                     center={[lat, lon]}
-                    height="600px"
+                    height="80%"
                     pins={[[lat, lon]]}
                     zoom={13}
                 />
