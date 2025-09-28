@@ -1,7 +1,7 @@
 import { Post } from "@/models/Post"
 import { Report } from "@/models/Report"
 import { clerkClient } from "@clerk/nextjs/server"
-import { Box, Button, Typography } from "@mui/material"
+import { Box, Button, Divider, Typography } from "@mui/material"
 import { ActivityItem } from "@/components/ActivityItem"
 import { IActivityWithID } from "@/interfaces/interfaces"
 import { Activity } from "@/models/Activity"
@@ -39,7 +39,7 @@ export default async function AppDashboardPage() {
 
       <Typography mb={2} variant="h6" fontWeight={600}>App stats</Typography>
 
-      <Box display="flex" alignItems="center" gap={2} flexWrap="wrap">
+      <Box display="flex" alignItems="center" justifyContent={{ xs: "center", md: "start" }} gap={2} flexWrap="wrap">
 
         <AppDashboardItem 
           icon={<SupervisedUserCircleIcon />}
@@ -75,13 +75,17 @@ export default async function AppDashboardPage() {
       
       </Box>
 
-      <Typography my={2} variant="h6" fontWeight={600}>Recently:</Typography>
+      <Divider sx={{ my: 4  }}/>
+
+      <Typography mb={2} variant="h6" fontWeight={600}>Recently:</Typography>
 
       <Box>
         {activitiesPlain.map((x: IActivityWithID) => <ActivityItem key={x._id} data={x} /> )}
         <Button
           sx={{ mt: 2 }}
           href={`${APP_DASHBOARD}/activity`}
+          variant="contained"
+          size="small"
         >
           Show more
         </Button>

@@ -51,6 +51,7 @@ export const ReportList = ({ initialReports } : Props) => {
             disabled={noMore}
             loading={loading}
             sx={{ mt: 2 }}
+            size="small"
         >
             {loading ? "Loading..." : "Show more"}
         </Button>

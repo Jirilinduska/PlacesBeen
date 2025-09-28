@@ -1,7 +1,7 @@
 "use client";
 
 import { IClerkUser } from "@/interfaces/interfaces"
-import { Box, TextField } from "@mui/material"
+import { Box, Button, TextField } from "@mui/material"
 import { useState } from "react"
 import { UserItem } from "./UserItem"
 
@@ -9,6 +9,9 @@ export const UsersList = ({ initialUsers } : { initialUsers: IClerkUser[] }) => 
 
     // TODO - Show more :)
     const [usersArr, setUsersArr] = useState<IClerkUser[]>(initialUsers)
+    const [skip, setSkip] = useState(initialUsers.length)
+    const [loading, setLoading] = useState(false)
+    const [noMore, setNoMore] = useState(false)
 
     const handleSearchUserIDMongo = async() => {}
     const handleSearchUserIDClerk = async() => {}
@@ -22,7 +25,7 @@ export const UsersList = ({ initialUsers } : { initialUsers: IClerkUser[] }) => 
 
   return (
     <Box>
-        <Box display="flex" justifyContent="space-between" gap={4} my={4}>
+        <Box display="flex" flexDirection={{ xs: "column", md: "row" }} justifyContent="space-between" gap={4} my={4}>
 
             <TextField 
                 fullWidth 
@@ -58,6 +61,16 @@ export const UsersList = ({ initialUsers } : { initialUsers: IClerkUser[] }) => 
                 )
             })}
         </Box>
+
+        <Button
+            variant="contained"
+            onClick={handleShowMore}
+            disabled={noMore}
+            loading={loading}
+            sx={{ mt: 2 }}
+        >
+            {loading ? "Loading..." : "Show more"}
+        </Button>
 
     </Box>
   );

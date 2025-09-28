@@ -116,7 +116,7 @@ export const UserInfo = ({ userData } : Props) => {
             <Divider sx={{ my: 1 }} />
         </Box>
 
-        <Box display="flex" alignItems="center" gap={2}>
+        <Box display="flex" alignItems={{ xs: "start", md: "center" }} flexDirection={{ xs: "column", md: "row" }} gap={2}>
 
             <ButtonWithModal 
                 btnTitle="Delete profile image"

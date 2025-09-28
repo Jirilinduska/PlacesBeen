@@ -9,7 +9,7 @@ export const useIsMobile = () => {
       if (typeof window === "undefined") return
       
       const handleResize = () => {
-        setIsMobile(window.innerWidth <= 750);
+        setIsMobile(window.innerWidth <= 900); // md = 900
       }
       handleResize()
       window.addEventListener("resize", handleResize);

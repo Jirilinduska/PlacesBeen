@@ -71,12 +71,12 @@ export const ReportItem = ({ reportID, createdAt, isSolved, reason, isJustPrevie
     >
         <Box display="flex" alignItems="center" justifyContent="space-between">
             <Box>
-                <Typography fontSize={14}>Report ID: {reportID}</Typography>
-                <Typography fontSize={14}>Reason: {reason}</Typography>
+                <Typography fontSize={{ xs: 10, sm: 14 }}>Report ID: {reportID}</Typography>
+                <Typography fontWeight={600} fontSize={{ xs: 10, sm: 14 }}>Reason: {reason}</Typography>
             </Box>
             <Box>
                 {!data.solved &&
-                    <Box component="span" fontSize={12} display="flex" alignItems="center" gap={0.5}>
+                    <Box component="span" fontSize={12} display={{ xs: "none", md: "flex" }} alignItems="center" gap={0.5}>
                         Reported 
                         <TimeAgo date={new Date(createdAt)}/>
                     </Box>

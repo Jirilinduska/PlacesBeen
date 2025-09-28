@@ -32,6 +32,7 @@ export const ActivityItem = ({ data } : { data: IActivityWithID }) => {
                     href={`/app-dashboard/reports/${data.reportID}`}
                     size="small"
                     target="_blank"
+                    variant="outlined"
                     fullWidth
                 >
                     Show report
@@ -44,6 +45,7 @@ export const ActivityItem = ({ data } : { data: IActivityWithID }) => {
                     href={`/post/${data.postID}`}
                     size="small"
                     target="_blank"
+                    variant="outlined"
                     fullWidth
                 >
                     Show post
@@ -53,17 +55,19 @@ export const ActivityItem = ({ data } : { data: IActivityWithID }) => {
     }
 
   return (
-    <Box display="flex" alignItems="center" gap={4} mb={0.5}>
-        <Box width={200}>
+    <Box display="flex" alignItems="center" justifyContent="space-between" gap={{ xs: 0.5, md: 4 }} mb={{ xs: 2, md: 0.5 }}>
+        <Box width={300} display="flex" alignItems={{ xs: "start", md: "center" }} flexDirection={{ xs: "column", md: "row" }} gap={1}>
             <UserBadge userID={data.userID} />
+            <Typography fontSize={{ xs: 12, md: 14 }}>
+                {handleText()}
+            </Typography>
         </Box>
-        <Typography width={200}>
-            {handleText()}
-        </Typography>
-        <Box width={140}>
-            {handleButton()}
+        <Box width={300} display="flex" alignItems={{ xs: "end", md: "center" }} flexDirection={{ xs: "column", md: "row" }} gap={1}>
+            <Box width={140}>
+                {handleButton()}
+            </Box>
+            <TimeAgo date={data.createdAt} />
         </Box>
-        <TimeAgo date={data.createdAt} />
     </Box>
   );
 };

@@ -18,7 +18,7 @@ export default async function AppDashboardLayout({ children } : Props ) {
 
   return (
     <Box bgcolor="white" minHeight="100vh" py={16}>
-        <Box display="flex">
+        <Box display="flex" flexDirection={{ xs: "column", lg: "row" }} gap={{ xs: 4, lg: 0 }}>
             <AppDashboardNav />
             {children}
         </Box>

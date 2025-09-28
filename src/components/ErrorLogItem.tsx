@@ -27,6 +27,22 @@ type Props = {
     showFull?: boolean
 }
 
+type ItemTextProps = {
+  leftValue: string;
+  rightValue: string;
+}
+
+const ItemText = ({ leftValue, rightValue } : ItemTextProps) => {
+  return (
+    <Box display="flex" alignItems="center">
+      <Typography width={ITEM_WIDHT} fontWeight={600} fontSize={{ xs: 10, sm: 12 }}>
+        {leftValue}:
+      </Typography>
+      <Typography fontSize={{ xs: 10, sm: 12 }}>{rightValue}</Typography>
+    </Box>
+  )
+}
+
 export const ErrorLogItem = ({ _id, createdAt, env, message, action, component, input, route, url, userID, isSolved, showFull } : Props) => {
 
     const router = useRouter()
@@ -74,92 +90,47 @@ export const ErrorLogItem = ({ _id, createdAt, env, message, action, component, 
 
         <Box display="flex" alignItems="center" justifyContent="space-between">
             <Box display="flex" alignItems="center">
-                <Typography width={ITEM_WIDHT} fontWeight={600}>
+                <Typography width={ITEM_WIDHT} fontWeight={600} fontSize={{ xs: 10, sm: 12 }}>
                     ErrorLog ID:
                 </Typography>
-                <Typography>{_id}</Typography>
+                <Typography fontSize={{ xs: 10, sm: 12 }}>{_id}</Typography>
             </Box>
-            <Typography color={solved ? "success" : "error"} fontWeight={600}>
+            <Typography color={solved ? "success" : "error"} fontWeight={600} fontSize={{ xs: 10, sm: 12 }}>
                 {solved ? "SOLVED": "UNSOLVED"}
             </Typography>
         </Box>
 
       <Divider sx={{ my: 1 }} />
-
-      <Box display="flex" alignItems="center">
-        <Typography width={ITEM_WIDHT} fontWeight={600}>
-          Message:
-        </Typography>
-        <Typography>{message}</Typography>
-      </Box>
-
+      <ItemText leftValue="Message" rightValue={message} />
+      <Divider sx={{ my: 1 }} />
+      <ItemText leftValue="Environment" rightValue={env} />
+      <Divider sx={{ my: 1 }} />
+      <ItemText leftValue="Timestamp" rightValue={createdAt.toLocaleString()} />
+      <Divider sx={{ my: 1 }} />
+      <ItemText leftValue="Route" rightValue={route || ""} />
+      <Divider sx={{ my: 1 }} />
+      <ItemText leftValue="Component" rightValue={component || ""} />
+      <Divider sx={{ my: 1 }} />
+      <ItemText leftValue="Action" rightValue={action || ""} />
+      <Divider sx={{ my: 1 }} />
+      <ItemText leftValue="UserID" rightValue={userID || ""} />
+      <Divider sx={{ my: 1 }} />
+      <ItemText leftValue="Url" rightValue={url || ""} />
       <Divider sx={{ my: 1 }} />
 
       <Box display="flex" alignItems="center">
-        <Typography width={ITEM_WIDHT} fontWeight={600}>
-          Environment:
+        <Typography width={ITEM_WIDHT} fontWeight={600} fontSize={{ xs: 10, sm: 12 }}>
+          Input:
         </Typography>
-        <Typography>{env}</Typography>
-      </Box>
-
-      <Divider sx={{ my: 1 }} />
-
-      <Box display="flex" alignItems="center">
-        <Typography width={ITEM_WIDHT} fontWeight={600}>
-          Timestamp:
-        </Typography>
-        <Typography>{createdAt.toLocaleString()}</Typography>
-      </Box>
-
-      <Divider sx={{ my: 1 }} />
-
-      <Box display="flex" alignItems="center">
-        <Typography width={ITEM_WIDHT} fontWeight={600}>
-          Route:
-        </Typography>
-        <Typography>{route || ""}</Typography>
-      </Box>
-
-      <Divider sx={{ my: 1 }} />
-
-      <Box display="flex" alignItems="center">
-        <Typography width={ITEM_WIDHT} fontWeight={600}>
-          Component:
-        </Typography>
-        <Typography>{component || ""}</Typography>
-      </Box>
-
-      <Divider sx={{ my: 1 }} />
-
-      <Box display="flex" alignItems="center">
-        <Typography width={ITEM_WIDHT} fontWeight={600}>
-          Action:
-        </Typography>
-        <Typography>{action || ""}</Typography>
-      </Box>
-
-      <Divider sx={{ my: 1 }} />
-
-      <Box display="flex" alignItems="center">
-        <Typography width={ITEM_WIDHT} fontWeight={600}>
-          UserID:
-        </Typography>
-        <Typography>{userID || ""}</Typography>
-      </Box>
-
-      <Divider sx={{ my: 1 }} />
-
-      <Box display="flex" alignItems="center">
-        <Typography width={ITEM_WIDHT} fontWeight={600}>
-          Url:
-        </Typography>
-        <Typography>{url || ""}</Typography>
-      </Box>
-
-      <Divider sx={{ my: 1 }} />
-
-      <Box display="flex" alignItems="center">
-        <Typography>
+        <Typography
+          fontSize={{ xs: 10, sm: 12 }}
+          sx={{
+            wordBreak: "break-word", 
+            overflowWrap: "break-word",
+            whiteSpace: "pre-wrap",
+            maxWidth: "100%",
+          }}
+        >
           {input
             ? typeof input === "string"
               ? input
