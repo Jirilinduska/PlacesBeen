@@ -3,6 +3,7 @@ import { IAppSettings } from "@/interfaces/interfaces"
 import cloudinary from "@/lib/cloudinary"
 import { connectDB } from "@/lib/mongo"
 import { AppSettings } from "@/models/AppSettings"
+import { deleteImageFromCloudinaryService } from "./cloudinary"
 
 
 export type GetAdminAppSettingsServiceType =
@@ -51,6 +52,32 @@ export async function uploadAdminProfileBgImageService(base64data: string) : Pro
             action: "Upload new profile bg by admin",
             component: "uploadAdminProfileBgImageService()",
             input: { base64data }
+        })
+        return { success: false, errMsg }
+    }
+}
+export type RemoveAdminProfileBgImageServiceType =
+  | { success: true }
+  | { success: false, errMsg: string }
+
+export async function removeAdminProfileBgImageService(imageUrl: string) : Promise<RemoveAdminProfileBgImageServiceType> {
+    try {
+        await connectDB()
+        const appSettings = await AppSettings.findOne()
+        const result = await deleteImageFromCloudinaryService(imageUrl)
+        if(result.success) {
+            const newArr = appSettings.profileBgImages.filter((x: string) => x !==imageUrl)
+            appSettings.profileBgImages = newArr
+            await appSettings.save()
+            return { success: true }
+        } else {
+            return { success: false, errMsg: result.errMsg }
+        }
+    } catch (error: unknown) {
+        const { errMsg } = await handleError(error, {
+            action: "Remove profile bg by admin",
+            component: "removeAdminProfileBgImageService()",
+            input: { imageUrl }
         })
         return { success: false, errMsg }
     }

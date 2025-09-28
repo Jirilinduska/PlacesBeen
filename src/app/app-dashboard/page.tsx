@@ -12,8 +12,13 @@ import ReportProblemIcon from '@mui/icons-material/ReportProblem';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
 import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
 import { ErrorLog } from "@/models/ErrorLog"
+import { Metadata } from "next"
 
 const APP_DASHBOARD = "/app-dashboard"
+
+export const metadata: Metadata = {
+  title: "App Dashboard",
+}
 
 export default async function AppDashboardPage() {
 

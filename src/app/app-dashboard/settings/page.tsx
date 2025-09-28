@@ -1,7 +1,12 @@
 import { getAdminAppSettings } from "@/app/actions"
 import { Box, Typography } from "@mui/material"
 import { AppSettings } from "@/components/AppSettings"
+import { Metadata } from "next"
 
+export const metadata: Metadata = {
+    title: "App Settings",
+}
+  
 export default async function AppDashboardSettingsPage() {
 
     const result = await getAdminAppSettings()

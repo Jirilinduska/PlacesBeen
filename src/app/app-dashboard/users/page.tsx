@@ -3,6 +3,11 @@ import { UsersList } from "@/components/UsersList"
 import { IClerkUser } from "@/interfaces/interfaces"
 import { clerkClient } from "@clerk/nextjs/server"
 import { Typography } from "@mui/material"
+import { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "Users",
+}
 
 export default async function AppDashboardUsersPage() {
 

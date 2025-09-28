@@ -3,7 +3,11 @@ import { connectDB } from "@/lib/mongo"
 import { Box } from "@mui/material"
 import { Post as PostComponent } from "@/components/Post"
 import { Post } from "@/models/Post"
+import { Metadata } from "next"
 
+export const metadata: Metadata = {
+    title: "Feed",
+  }
 
 export default async function FeedPage() {
 

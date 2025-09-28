@@ -3,7 +3,11 @@ import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
 import { IActivityWithID } from "@/interfaces/interfaces"
 import { Activity } from "@/models/Activity"
 import { Typography } from "@mui/material"
+import { Metadata } from "next"
 
+export const metadata: Metadata = {
+  title: "Activity",
+}
 
 export default async function AppDashboardActivityPage() {
 

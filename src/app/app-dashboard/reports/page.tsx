@@ -3,7 +3,11 @@ import { ReportList } from "@/components/ReportList"
 import { IReport } from "@/interfaces/interfaces"
 import { Report } from "@/models/Report"
 import { Typography } from "@mui/material"
+import { Metadata } from "next"
 
+export const metadata: Metadata = {
+  title: "Reports",
+}
 
 export default async function AppDashboardReportsPage() {
 

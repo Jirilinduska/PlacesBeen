@@ -3,7 +3,7 @@
 import { isAdminHelper } from "@/helpers/isAdmin"
 import { ActitivyReason, IPost, ReportReason, ResolveReport } from "@/interfaces/interfaces"
 import { CreateActivityServiceType, GetActivitiesServiceType, createActivityService, getActivitiesService } from "@/services/activities"
-import { GetAdminAppSettingsServiceType, GetProfileBackgroundsServiceType, UploadAdminProfileBgImageServiceType, getAdminAppSettingsService, getProfileBackgroundsService, uploadAdminProfileBgImageService } from "@/services/app-settings"
+import { GetAdminAppSettingsServiceType, GetProfileBackgroundsServiceType, RemoveAdminProfileBgImageServiceType, UploadAdminProfileBgImageServiceType, getAdminAppSettingsService, getProfileBackgroundsService, removeAdminProfileBgImageService, uploadAdminProfileBgImageService } from "@/services/app-settings"
 import { BanUserServiceType, ChangeImageClerkServiceType, ChangeUsernameClerkServiceType, DeleteUserImgServiceType, GetUserFromClerkServiceType, GetUserNameFromClerkServiceType, UnbanUserServiceType, banUserService, changeImageClerkService, changeUsernameClerkService, deleteUserImgService, getUserFromClerkService, getUsernameFromClerkService, unbanUserService } from "@/services/clerk"
 import { DeleteImageFromCloudinaryServiceType, deleteImageFromCloudinaryService } from "@/services/cloudinary"
 import { GetErrLogsServiceType, MarkErrLogAsSolvedServiceType, getErrLogsService, logErrorService, markErrLogAsSolvedService } from "@/services/error-logs"
@@ -105,6 +105,12 @@ export async function uploadAdminProfileBgImage(base64data: string) : Promise<Up
     const { errorMsg, isAdmin } = await isAdminHelper()
     if(!isAdmin) return { success: false, errMsg: errorMsg! }
     return await uploadAdminProfileBgImageService(base64data)
+}
+
+export async function removeAdminProfileBgImage(imgUrl: string) : Promise<RemoveAdminProfileBgImageServiceType> {
+    const { errorMsg, isAdmin } = await isAdminHelper()
+    if(!isAdmin) return { success: false, errMsg: errorMsg! }
+    return await removeAdminProfileBgImageService(imgUrl)
 }
 
 export async function getProfileBackgrounds() : Promise<GetProfileBackgroundsServiceType> {
