@@ -3,6 +3,7 @@
 import { useKeyboard } from "@/hooks/useKeyboard"
 import { Box, Modal } from "@mui/material"
 import { useState } from "react"
+import { useSwipeable } from "react-swipeable";
 
 export const PostImages = ({ images, height }:{ images: string[], height: string }) => {
 
@@ -10,6 +11,12 @@ export const PostImages = ({ images, height }:{ images: string[], height: string
     const [imgIndex, setImgIndex] = useState<number>(0)
 
     useKeyboard(open, images.length, setImgIndex)
+
+    const handlers = useSwipeable({
+      onSwipedLeft: () => setImgIndex((prev) => (prev + 1) % images.length),
+      onSwipedRight: () => setImgIndex((prev) => (prev - 1 + images.length) % images.length),
+      trackMouse: true, // desktop mouse 
+    })
 
   return (
     <Box
@@ -68,7 +75,7 @@ export const PostImages = ({ images, height }:{ images: string[], height: string
               justifyContent: "center",
             }}
           >
-            <Box sx={{ position: "relative", width: "100%", height: "100%" }}>
+            <Box {...handlers} sx={{ position: "relative", width: "100%", height: "100%" }}>
               <img
                 className="w-full h-full object-contain"
                 src={images[imgIndex]}
