@@ -8,6 +8,7 @@ import { useState } from "react"
 import CancelIcon from '@mui/icons-material/Cancel';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { borderRadius } from "@/constants/constants"
+import ImageIcon from '@mui/icons-material/Image';
 
 type Props = {
     images: string[]
@@ -64,7 +65,10 @@ export const AppSettingsBgImages = ({ images } : Props) => {
     return (
         <Accordion sx={{ boxShadow: 3, borderRadius: borderRadius }}>
             <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                <Typography fontWeight={600} fontSize={{ xs: 10, md: 16 }}>Profile background images</Typography>
+                <Typography display="flex" alignItems="center" gap={1} fontWeight={600} fontSize={{ xs: 10, md: 16 }}>
+                    <ImageIcon />
+                    Profile background images
+                </Typography>
             </AccordionSummary>
             
             <AccordionDetails>

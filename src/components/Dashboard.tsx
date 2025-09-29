@@ -13,24 +13,7 @@ import { ModalCompleteProfile } from "./ModalCompleteProfile"
 const AppMap = dynamic<AppMapProps>(
     () => import("./AppMap").then((mod) => mod.AppMap),
     { ssr: false }
-  )
-
-
-// 🗺️ 1️⃣ Mapový panel
-// Centrování na poslední přidaný pin nebo “Home location”.
-
-// --------------------------------
-
-
-// 📊 2️⃣ Statistiky / přehled
-
-// Top fotky / místa → nejvíce lajkovaná nebo komentovaná místa (pokud budeš rozšiřovat).
-
-
-// 🧍‍♂️ 5️⃣ Personalizace
-// UserButton / avatar → rychlé nastavení účtu nebo logout.
-
-// Možnost nastavení mapy: satelitní/OSM, styl pinů.
+)
 
 type DashboardState = {
     loading: boolean

@@ -31,6 +31,13 @@ export const DashboardPlaces = ({ loading, pinsOnMap, dashboardValue, onTitleCli
           {dashboardValue === "_want_visit_" && "Places to visit"}
         </Typography>
 
+        <Typography textAlign="center">
+          {pinsOnMap.length === 0 
+              && dashboardValue === "_visited_" ? "No visited places"
+              : dashboardValue === "_want_visit_" && "No places to visit"
+          }
+        </Typography>
+
         <Box>
           {pinsOnMap.map(x => 
             <DashboardItem 

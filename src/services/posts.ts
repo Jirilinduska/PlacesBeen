@@ -87,6 +87,7 @@ export async function deletePostService(postID: string) : Promise<DeletePostServ
     }
 }
 
+// TODO - dokončit type, error
 export async function deleteAllPostsService(userID: string) {
     try {
         await connectDB()

@@ -18,7 +18,7 @@ export const ProfileNavigation = ({ profileID, userID } : Props) => {
     const currentTab = pathname?.split("/").pop() || "" 
     const isMobile = useIsMobile()
 
-    if(pathname.includes("settings")) return null
+    if(pathname.includes("settings") || pathname.includes("stats")) return null
     
   return (
     <Box mb={2}>

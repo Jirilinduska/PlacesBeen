@@ -2,6 +2,7 @@
 
 import { Box, Divider, Drawer, IconButton, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from "@mui/material"
 import DashboardIcon from '@mui/icons-material/Dashboard';
+import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import GroupIcon from '@mui/icons-material/Group';
 import ReportProblemIcon from '@mui/icons-material/ReportProblem';
 import SettingsApplicationsIcon from '@mui/icons-material/SettingsApplications';
@@ -18,6 +19,7 @@ const navItems = [
   { id: 4, title: "Activity", icon: <AccessTimeIcon/>, navPath: "/app-dashboard/activity" },
   { id: 5, title: "Reports", icon: <ReportProblemIcon />, navPath: "/app-dashboard/reports" },
   { id: 6, title: "Error Logs", icon: <ErrorOutlineIcon/>, navPath: "/app-dashboard/errors" },
+  { id: 8, title: "Achievements", icon: <EmojiEventsIcon/>, navPath: "/app-dashboard/achievements" },
   { id: 7, title: "App Settings", icon: <SettingsApplicationsIcon/>, navPath: "/app-dashboard/settings" },
 ]
 

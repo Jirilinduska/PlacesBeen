@@ -1,9 +1,10 @@
 import { useEffect } from "react"
 
-export const useKeyboard = (open: boolean, setImgIndex: React.Dispatch<React.SetStateAction<number>>) => {
+export const useKeyboard = (open: boolean, images: number, setImgIndex: React.Dispatch<React.SetStateAction<number>>) => {
     useEffect(() => {
       const keyDown = (e: KeyboardEvent) => {
         if (typeof window === "undefined") return
+        if(images === 1) return 
         if (!open) return
         if (e.key === "ArrowRight") {
           setImgIndex(1)

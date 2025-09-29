@@ -4,25 +4,12 @@ import { useKeyboard } from "@/hooks/useKeyboard"
 import { Box, Modal } from "@mui/material"
 import { useState } from "react"
 
-const style = {
-    position: 'absolute',
-    top: '50%',
-    left: '50%',
-    transform: 'translate(-50%, -50%)',
-    width: "80%",
-    height: "90%",
-    bgcolor: 'background.paper',
-    border: '2px solid #000',
-    boxShadow: 24,
-    p: 4,
-}
-
 export const PostImages = ({ images, height }:{ images: string[], height: string }) => {
 
     const [open, setOpen] = useState(false)
     const [imgIndex, setImgIndex] = useState<number>(0)
 
-    useKeyboard(open, setImgIndex)
+    useKeyboard(open, images.length, setImgIndex)
 
   return (
     <Box
@@ -65,20 +52,62 @@ export const PostImages = ({ images, height }:{ images: string[], height: string
         </Box>}
 
         <Modal open={open} onClose={() => setOpen(false)}>
-            <Box sx={style}>
-                <img
-                    className="w-full h-full object-contain"
-                    src={images[imgIndex]}
-                    alt={images[imgIndex]}
-                />
-                {images.length > 1 &&
-                    <Box mt={1} display="flex" alignItems="center" justifyContent="center" gap={2}> 
-                        <Box onClick={() => setImgIndex(0)} bgcolor={imgIndex === 0 ? "black" : "gray"} sx={{ cursor: "pointer" }} width="15px" height="15px" borderRadius="50%"></Box>
-                        <Box onClick={() => setImgIndex(1)} bgcolor={imgIndex === 1 ? "black" : "gray"} sx={{ cursor: "pointer" }} width="15px" height="15px" borderRadius="50%"></Box>
-                    </Box>
-                }
+          <Box
+            sx={{
+              position: "absolute",
+              top: "50%",
+              left: "50%",
+              transform: "translate(-50%, -50%)",
+              width: "80%",
+              height: "90%",
+              maxWidth: "100vw",
+              maxHeight: "100vh",
+              bgcolor: "black",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Box sx={{ position: "relative", width: "100%", height: "100%" }}>
+              <img
+                className="w-full h-full object-contain"
+                src={images[imgIndex]}
+                alt={images[imgIndex]}
+              />
+
+              {images.length > 1 && (
+                <Box
+                  sx={{
+                    position: "absolute",
+                    bottom: 20,
+                    left: "50%",
+                    transform: "translateX(-50%)",
+                    display: "flex",
+                    gap: 2,
+                  }}
+                >
+                  <Box
+                    onClick={() => setImgIndex(0)}
+                    bgcolor={imgIndex === 0 ? "white" : "gray"}
+                    sx={{ cursor: "pointer" }}
+                    width="15px"
+                    height="15px"
+                    borderRadius="50%"
+                  />
+                  <Box
+                    onClick={() => setImgIndex(1)}
+                    bgcolor={imgIndex === 1 ? "white" : "gray"}
+                    sx={{ cursor: "pointer" }}
+                    width="15px"
+                    height="15px"
+                    borderRadius="50%"
+                  />
+                </Box>
+              )}
             </Box>
+          </Box>
         </Modal>
+        
     </Box>
 
     
