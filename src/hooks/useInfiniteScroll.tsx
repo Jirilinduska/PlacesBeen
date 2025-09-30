@@ -1,9 +1,11 @@
+"use client"
+
 import { IPost } from "@/interfaces/interfaces"
 import { useEffect, useRef, useState } from "react"
 
 
 
-export const userInfiniteScroll = (
+export const useInfiniteScroll = (
     initialPosts: IPost[],
     createdBy: string | null,
     beenThere: "yes" | "no" | "both",

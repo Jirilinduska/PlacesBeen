@@ -3,7 +3,7 @@
 import { Box, CircularProgress, Typography } from "@mui/material"
 import { Post as PostComponent } from "@/components/Post"
 import { IPost } from "@/interfaces/interfaces"
-import { userInfiniteScroll } from "@/hooks/useInfiniteScroll"
+import { useInfiniteScroll } from "@/hooks/useInfiniteScroll"
 import NoPostsFound from "./NoPostsFound"
 
 type Props = {
@@ -15,7 +15,7 @@ type Props = {
 
 export default function PostsList({ initialPosts, beenThere, isPublic, userID } : Props) {
 
-    const { hasMore, loaderRef, loading, posts } = userInfiniteScroll(initialPosts, userID, beenThere, isPublic)
+    const { hasMore, loaderRef, loading, posts } = useInfiniteScroll(initialPosts, userID, beenThere, isPublic)
 
   return (
     <Box
