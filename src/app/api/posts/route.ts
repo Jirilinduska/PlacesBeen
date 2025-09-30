@@ -36,7 +36,6 @@ export async function POST(req: NextRequest) {
     }
 }
 
-// TODO - smazat :) 
 export async function GET(req: Request) {
     await connectDB()
   
@@ -67,7 +66,8 @@ export async function GET(req: Request) {
 
   
     const posts = await Post.find(filter)
-        .sort({ createdAt: -1 }) 
+        .sort({ createdAt: -1 })
+        .skip(skip) 
         .limit(limit)
         .lean<IPost[]>()
 
