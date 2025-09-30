@@ -37,7 +37,7 @@ export const Post = ({ data } : Props) => {
 
   return (
       <Box  
-        border="1px solid black" 
+        boxShadow={3}
         width={{ xs: "95%", md: "75%", lg: "50%" }}
         mb={4}
         p={0}

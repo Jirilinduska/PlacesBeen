@@ -114,3 +114,61 @@ export async function deleteAllPostsService(userID: string) {
         return { success: false, errMsg: "Unknown error" }
     }
 }
+
+export type GetPostsServiceType =
+  | { success: true, posts: IPost[] }
+  | { success: false, errMsg: string }
+
+// TODO - been there!
+export async function getPostsService(
+    cursor: string | null, 
+    limit: number, 
+    createdBy: string | null, 
+    beenThere: "yes" | "no" | "both",
+    isPublic: "yes" | "no" | "both"
+) : Promise<GetPostsServiceType> {
+    try {
+        await connectDB()
+
+        const filter: Record<string, any> = {}
+
+        if (beenThere === "yes") {
+            filter.beenThere = true
+        } else if (beenThere === "no") {
+            filter.beenThere = false
+        } 
+
+        if (isPublic === "yes") {
+            filter.isPublic = true
+        } else if (isPublic === "no") {
+            filter.isPublic = false
+        }
+
+        if (createdBy) {
+            filter.createdBy = createdBy
+        }
+
+        if (cursor) {
+            filter.createdAt = { $lt: new Date(cursor) }
+        }
+
+        const postsDB = await Post.find(filter)
+            .sort({ createdAt: -1 }) // nejnovější první
+            .limit(limit)
+            .lean<IPost[]>()
+
+        const formatted = postsDB.map((x) => ({
+            ...x,
+            _id: x._id.toString(),
+            tripDate: new Date(x.tripDate),
+        }))
+
+        return { success: true, posts: formatted }
+
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            return { success: false, errMsg: error.message }
+        }
+        return { success: false, errMsg: "Unknown error" }
+    }
+}

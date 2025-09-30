@@ -28,6 +28,8 @@ export default async function ProfileStatsPage({ params } : Props) {
     const allPostsCount = posts.length
     const postsBeenCount = posts.filter(x => x.beenThere).length
     const postsWantVisitCount = posts.filter(x => !x.beenThere).length
+    const privatePostsCount = posts.filter(x => !x.isPublic).length
+    const publicPostsCount = posts.filter(x => x.isPublic).length
 
   return (
     <Box display="flex" alignItems="center" justifyContent="center" flexDirection="column" color="black" p={2}>
@@ -39,6 +41,8 @@ export default async function ProfileStatsPage({ params } : Props) {
         <Typography>Posts: {allPostsCount}</Typography>
         <Typography>Been there: {postsBeenCount}</Typography>
         <Typography>Want visit: {postsWantVisitCount}</Typography>
+        <Typography>Private posts: {privatePostsCount}</Typography>
+        <Typography>Public visit: {publicPostsCount}</Typography>
 
         <Typography variant="h6" fontWeight={600}>Achievements</Typography>
     </Box>
