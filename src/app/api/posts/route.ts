@@ -4,6 +4,7 @@ import { connectDB } from "@/lib/mongo"
 import { Post } from "@/models/Post"
 import { Reactions } from "@/models/Reactions"
 import { auth } from "@clerk/nextjs/server"
+import { FilterQuery } from "mongoose"
 import { NextRequest, NextResponse } from "next/server"
 
 
@@ -46,7 +47,7 @@ export async function GET(req: Request) {
     const beenThere = searchParams.get("beenThere")
     const isPublic = searchParams.get("isPublic")
 
-    const filter: Record<string, any> = {}
+    const filter: FilterQuery<IPost> = {}
 
     if (beenThere === "yes") {
         filter.beenThere = true
