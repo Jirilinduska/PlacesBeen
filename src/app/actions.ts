@@ -7,7 +7,7 @@ import { GetAdminAppSettingsServiceType, GetProfileBackgroundsServiceType, Remov
 import { BanUserServiceType, ChangeImageClerkServiceType, ChangeUsernameClerkServiceType, DeleteUserImgServiceType, GetUserFromClerkServiceType, GetUserNameFromClerkServiceType, UnbanUserServiceType, banUserService, changeImageClerkService, changeUsernameClerkService, deleteUserImgService, getUserFromClerkService, getUsernameFromClerkService, unbanUserService } from "@/services/clerk"
 import { DeleteImageFromCloudinaryServiceType, deleteImageFromCloudinaryService } from "@/services/cloudinary"
 import { GetErrLogsServiceType, MarkErrLogAsSolvedServiceType, getErrLogsService, logErrorService, markErrLogAsSolvedService } from "@/services/error-logs"
-import { DeletePostServiceType, GetPostsServiceType, UpdatePostServiceType, deletePostService, getPostsService, updatePostService } from "@/services/posts"
+import { DeletePostServiceType, UpdatePostServiceType, deletePostService, updatePostService } from "@/services/posts"
 import { CreateReportServiceType, GetReportsServiceType, ResolveReportServiceType, createReportService, getReportsService, resolveReportService } from "@/services/reports"
 import { DeleteUserForoverServiceType, GetUserFromMongoServiceType, UpdateProfileBgServiceType, deleteUserForoverService, getUserFromMongoService, updateProfileBgService } from "@/services/users"
 
@@ -71,16 +71,6 @@ export async function UpdatePost(newPost: IPost) : Promise<UpdatePostServiceType
 
 export async function deletePost(postID: string) : Promise<DeletePostServiceType> {
     return deletePostService(postID)
-}
-
-export async function getPosts(
-    cursor: string | null,  
-    limit = 10, 
-    createdBy: string | null, 
-    beenThere: "yes" | "no" | "both", 
-    isPublic: "yes" | "no" | "both"
-) : Promise<GetPostsServiceType> {
-    return getPostsService(cursor, limit, createdBy, beenThere, isPublic)
 }
 
 // ========== REPORTS ==========
