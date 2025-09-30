@@ -57,51 +57,56 @@ export const UploadImages = ({ imgArray, setNewPlace } : { imgArray: string[], s
     }
 
   return (
-    <>
+    <Box>
 
-        <input
-            type="file"
-            id="upload-images"
-            multiple
-            accept="image/*"
-            style={{ display: "none" }}
-            onChange={handleUpload}
-        />
+        <Box>
+            <input
+                type="file"
+                id="upload-images"
+                multiple
+                accept="image/*"
+                style={{ display: "none" }}
+                onChange={handleUpload}
+            />
 
-        <label htmlFor="upload-images">
-            <Button size="small" disabled={imgArray.length === 2} loading={state.loading} variant="contained" component="span" sx={{ bgcolor: "black" }}>
-                Upload Photos
-            </Button>
-        </label>
+            <label htmlFor="upload-images">
+                <Button size="small" disabled={imgArray.length === 2} loading={state.loading} variant="contained" component="span" sx={{ bgcolor: "black" }}>
+                    {imgArray.length === 0 && "Upload Photos"}
+                    {imgArray.length === 1 && "Upload More"}
+                </Button>
+            </label>
+        </Box>
 
-        {imgArray.length > 0 && <Typography my={1}>Images {imgArray.length}/2</Typography>}
+        {imgArray.length > 0 && <Typography fontSize={{ xs: 10, sm: 12 }} my={2}>Images {imgArray.length}/2</Typography>}
 
-        {imgArray.length > 0 && <Box display="flex" gap={1}>
+        {imgArray.length > 0 && 
+        
+            <Box display="flex" gap={1}>
 
-            {imgArray.map((x, i) => (
+                {imgArray.map((x, i) => (
 
-                <Box key={i} width={100} height={100} position="relative">
+                    <Box key={i} width={100} height={100} position="relative">
 
-                    <IconButton 
-                        onClick={() => handleDelete(x)} 
-                        loading={state.loading} 
-                        sx={{ position: "absolute", top: -20, right: -20 }}
-                    >
-                        <CancelIcon color="error" />
-                    </IconButton>
-                    
-                    <img
-                        key={i}
-                        src={x}
-                        alt={x}
-                        width={100}
-                        height={100}
-                        style={{ objectFit: "cover" }}
-                    />
-                </Box>
-            ))}
-        </Box>}
+                        <IconButton 
+                            onClick={() => handleDelete(x)} 
+                            loading={state.loading} 
+                            sx={{ position: "absolute", top: -20, right: -20 }}
+                        >
+                            <CancelIcon color="error" />
+                        </IconButton>
+                        
+                        <img
+                            key={i}
+                            src={x}
+                            alt={x}
+                            className="w-full h-full"
+                            style={{ objectFit: "cover" }}
+                        />
+                    </Box>
+                ))}
+            </Box>
+        }
 
-    </>
+    </Box>
   );
 };

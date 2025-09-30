@@ -10,6 +10,7 @@ import type { AppMapProps } from "./AppMap"
 import { DashboardPlaces } from "./DashboardPlaces"
 import { useUser } from "@clerk/nextjs"
 import { ModalCompleteProfile } from "./ModalCompleteProfile"
+import { useIsMobile } from "@/hooks/useIsMobile"
 const AppMap = dynamic<AppMapProps>(
     () => import("./AppMap").then((mod) => mod.AppMap),
     { ssr: false }
@@ -25,12 +26,13 @@ type DashboardState = {
 export const Dashboard = () => {
 
     const { user } = useUser()
+    const isMobile = useIsMobile()
 
     const [state, setState] = useState<DashboardState>({
         loading: false,
         value: "_stats_",
         mapCenter: [50.0755, 19.5378],
-        mapZoom: 7
+        mapZoom: 0
     })
 
     const [showComplete, setShowComplete] = useState(false)
@@ -53,6 +55,7 @@ export const Dashboard = () => {
             }))
     }
 
+    // TODO - Tohle udelat celoplošně přes celou aplikaci :)
     useEffect(() =>{
         if(!user) return
         console.log("USER: ", user )
@@ -95,6 +98,9 @@ export const Dashboard = () => {
             }
         }
         fetchData()
+        isMobile 
+            ? setState((prev) => ({...prev, mapZoom: 4}))
+            : setState((prev) => ({...prev, mapZoom: 7}))
     }, [])
 
   return (
@@ -145,7 +151,7 @@ export const Dashboard = () => {
             <Box width={{ xs: "100%" }} bgcolor="black" overflow="hidden">
                 <AppMap 
                     center={state.mapCenter} 
-                    height="600px"
+                    height={isMobile ? "300px" : "600px"}
                     zoom={state.mapZoom}
                     pinsWithPopup={selectedPin ? [selectedPin] : pinsOnMap} 
                 />

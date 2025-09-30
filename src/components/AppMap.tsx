@@ -110,6 +110,7 @@ export const AppMap = ({ center, height, zoom, pins, pinsWithPopup }: AppMapProp
                   size="small"
                   href={`/post/${x._id}`}
                   target="_blank"
+                  variant="outlined"
                   fullWidth
                 >
                   Go to post 

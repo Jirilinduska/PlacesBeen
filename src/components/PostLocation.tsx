@@ -48,16 +48,18 @@ export const PostLocation = ({ lat, lon, placeName, municipality, county } : Pro
 
         <Modal open={open} onClose={() => setOpen(false)}>
             <Box sx={style}>
-                <Box p={2} mb={2} fontWeight={600} display="flex" alignItems="center" justifyContent="space-between">
-                    <Box fontSize={{ xs: 10, sm: 12, md: 16 }} display="flex" alignItems="center" gap={0.5} color="black">
-                        <Box component="span">{placeName},</Box>
-                        <Box component="span">{municipality},</Box>
-                        <Box component="span">{county}.</Box>
-                    </Box>
-                    <Box>
-                        <IconButton onClick={() => setOpen(false)}>
-                            <CancelIcon fontSize="medium" color="error"/>
-                        </IconButton>
+                <Box p={2} mb={2} fontWeight={600}>
+                    <Box width="100%" fontSize={{ xs: 10, sm: 12, md: 16 }} display="flex" alignItems="center" justifyContent="space-between" color="black"> 
+                        <Box>
+                            <Typography fontSize={{ xs: 10, sm: 12, md: 16 }} >{placeName}</Typography>
+                            <Typography fontSize={{ xs: 10, sm: 12, md: 16 }} >{municipality} </Typography>
+                            <Typography fontSize={{ xs: 10, sm: 12, md: 16 }} >{county}</Typography>
+                            </Box>
+                        <Box>
+                            <IconButton onClick={() => setOpen(false)}>
+                                <CancelIcon fontSize="medium" color="error"/>
+                            </IconButton>
+                        </Box>
                     </Box>
                 </Box>
                 <AppMap 
