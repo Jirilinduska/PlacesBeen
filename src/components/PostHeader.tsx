@@ -28,6 +28,7 @@ export const PostHeader = ({ data, onDelete, loading } : Props) => {
             lon={data.lon}
             municipality={data.municipality}
             placeName={data.placeName}
+            countryCode={data.country_code}
         />
 
         <Box display="flex" alignItems="center">

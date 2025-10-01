@@ -7,7 +7,7 @@ import { banUser, unbanUser } from "@/app/actions"
 import { useSnackbar } from "notistack"
 
 type Props = {
-    isBanned: boolean 
+    isBanned: boolean | null
     userID: string
     handleSetBan: (value: boolean) => void
 }
@@ -17,6 +17,7 @@ export const ButtonBanUser = ({ isBanned, userID, handleSetBan } : Props) => {
     const { enqueueSnackbar } = useSnackbar()
 
     const handleBanClick = async() => {
+        if(isBanned === null) return    
         if(!isBanned) {
             const result = await banUser(userID)
             if(result?.success) {
@@ -36,6 +37,8 @@ export const ButtonBanUser = ({ isBanned, userID, handleSetBan } : Props) => {
         }
     }
 
+    if(isBanned === null) return null   
+
   return (
     <Tooltip title={isBanned ? "Unban user" : "Ban user"}>
         <Button 
@@ -48,6 +51,7 @@ export const ButtonBanUser = ({ isBanned, userID, handleSetBan } : Props) => {
             size="small"
             color="error"
             variant="contained"
+            disabled
         >
             {isBanned ? "Unban user" : "Ban user"}
         </Button>

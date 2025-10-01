@@ -54,12 +54,12 @@ export type BanUserServiceType =
 export async function banUserService(userID: string) : Promise<BanUserServiceType> {
     try {
 
-        const client = await clerkClient()
-        const userClerk = await client.users.getUser(userID)
+        // const client = await clerkClient()
+        // const userClerk = await client.users.getUser(userID)
 
-        if(!userClerk) {
-            throw new Error("User not found in clerk database")  
-        }
+        // if(!userClerk) {
+        //     throw new Error("User not found in clerk database")  
+        // }
 
         await connectDB()
 
@@ -68,6 +68,7 @@ export async function banUserService(userID: string) : Promise<BanUserServiceTyp
             throw new Error("User not found in mongo database")
         }
 
+        // await client.users.banUser(userID)
         userMongoDB.isBanned = true
         await userMongoDB.save()
         return { success: true }
@@ -87,12 +88,12 @@ export type UnbanUserServiceType =
 
 export async function unbanUserService(userID: string) : Promise<UnbanUserServiceType> {
     try {
-        const client = await clerkClient()
-        const userClerk = await client.users.getUser(userID)
+        // const client = await clerkClient()
+        // const userClerk = await client.users.getUser(userID)
 
-        if(!userClerk) {
-            throw new Error("User not found in clerk database")  
-        }
+        // if(!userClerk) {
+        //     throw new Error("User not found in clerk database")  
+        // }
 
         await connectDB()
         const userMongoDB = await UserMongo.findOne({ userIDClerk: userID })
@@ -100,7 +101,7 @@ export async function unbanUserService(userID: string) : Promise<UnbanUserServic
             throw new Error("User not found in mongo database")
         }
 
-        await client.users.unbanUser(userID)
+        // await client.users.unbanUser(userID)
         userMongoDB.isBanned = false
         await userMongoDB.save()
         return { success: true }

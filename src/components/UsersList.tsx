@@ -54,7 +54,6 @@ export const UsersList = ({ initialUsers } : { initialUsers: IClerkUser[] }) => 
                     key={x.id}
                     imgUrl={x.imageUrl}
                     username={x.username || ""}
-                    banned={x.banned}
                     userIDClerk={x.id}
                     lastActiveAt={x.lastActiveAt}
                 />

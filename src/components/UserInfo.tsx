@@ -1,14 +1,14 @@
 "use client";
 
 import { Box, Divider, Typography } from "@mui/material"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { ButtonBanUser } from "./ButtonBanUser"
 import { useSnackbar } from "notistack"
 import { IClerkUser } from "@/interfaces/interfaces"
 import { TimeAgo } from "./TimeAgo"
 import BlockIcon from '@mui/icons-material/Block';
 import DeleteForeverIcon from '@mui/icons-material/DeleteForever';
-import { deleteUserByAdmin, deleteUserImgByAdmin } from "@/app/actions"
+import { deleteUserByAdmin, deleteUserImgByAdmin, getUserFromMongo } from "@/app/actions"
 import { useRouter } from "next/navigation"
 import { ButtonWithModal } from "./ButtonWithModal"
 
@@ -24,6 +24,7 @@ export const UserInfo = ({ userData } : Props) => {
     const router = useRouter()
 
     const [user, setUser] = useState<IClerkUser>(userData)
+    const [isBanned, setIsBanned] = useState<boolean | null>(null)
     const [loading, setLoading] = useState(false)
 
     const handleSetBan = (newValue: boolean) => {
@@ -53,6 +54,18 @@ export const UserInfo = ({ userData } : Props) => {
         setLoading(false)
     }
 
+    useEffect(() => {
+        const fetchIsBanned = async () => {
+            const result = await getUserFromMongo(userData.id)
+            if(result.success) {
+                setIsBanned(result.isBanned)
+            } else {
+                enqueueSnackbar(result.errMsg, { variant: "error" })
+            }
+        }
+        fetchIsBanned()
+    }, [])
+
   return (
     <Box>
         <Box display="flex" alignItems="center" justifyContent="space-between" mb={2}>
@@ -68,14 +81,14 @@ export const UserInfo = ({ userData } : Props) => {
             </Box>
 
             <Box>
-                <ButtonBanUser isBanned={user.banned} handleSetBan={handleSetBan} userID={user.id} />
+                <ButtonBanUser isBanned={isBanned} handleSetBan={handleSetBan} userID={user.id} />
             </Box>
         </Box>
 
         <Box mb={4}>
             <Box display="flex" alignItems="center">
                 <Typography width={ITEM_WIDTH}>Status:</Typography>
-                <Typography color={user.banned ? "error" : "success"}>{user.banned ? "Banned" : "Active"}</Typography>
+                <Typography color={isBanned ? "error" : "success"}>{isBanned ? "Banned" : "Active"}</Typography>
             </Box>
 
             <Divider sx={{ my: 1 }} />

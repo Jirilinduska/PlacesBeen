@@ -6,6 +6,7 @@ import { useState } from "react"
 import dynamic from "next/dynamic"
 import type { AppMapProps } from "./AppMap"
 import CancelIcon from '@mui/icons-material/Cancel';
+import { Flag } from "./Flag"
 const AppMap = dynamic<AppMapProps>(
     () => import("./AppMap").then((mod) => mod.AppMap),
     { ssr: false }
@@ -29,22 +30,28 @@ type Props = {
     lon: number
     municipality: string
     county: string
+    countryCode: string
 }
 
-export const PostLocation = ({ lat, lon, placeName, municipality, county } : Props) => {
+export const PostLocation = ({ lat, lon, placeName, municipality, county, countryCode } : Props) => {
 
     const [open, setOpen] = useState(false)
 
   return (
     <Box>
-        <Typography display="flex" alignItems="center" fontSize={12}>
+        <Box display="flex" alignItems="center" fontSize={12}>
             <PlaceIcon fontSize="small" />
-            <Tooltip title="Show on map">
-                <Box component="span" onClick={() => setOpen(true)} fontSize={12} sx={{ textDecoration: "underline", cursor: "pointer" }}>
-                    {placeName}
-                </Box>
-            </Tooltip>
-        </Typography>
+            <Box display="flex" alignItems="center" gap={1}>
+                <Tooltip title="Show on map">
+                    <Box display="flex" alignItems="center" gap={1}>
+                        <Box component="span" onClick={() => setOpen(true)} fontSize={12} sx={{ textDecoration: "underline", cursor: "pointer" }}>
+                            {placeName}
+                        </Box>
+                    </Box>
+                </Tooltip>
+                <Flag countryCode={countryCode || ""} fontSize={20} />
+            </Box>
+        </Box>
 
         <Modal open={open} onClose={() => setOpen(false)}>
             <Box sx={style}>

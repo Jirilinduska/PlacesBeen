@@ -17,9 +17,10 @@ type Props = {
     municipality?: string
     hideImg?: boolean
     hideLink?: boolean
+    countryCode?: string
 }
 
-export const UserBadge = ({ userID, showLocation, lat, lon, placeName, county, municipality, hideImg, hideLink } : Props) => {
+export const UserBadge = ({ userID, showLocation, lat, lon, placeName, county, municipality, hideImg, hideLink, countryCode } : Props) => {
 
     const { user } = useUser()
     const [loading, setLoading] = useState(false)
@@ -84,6 +85,7 @@ export const UserBadge = ({ userID, showLocation, lat, lon, placeName, county, m
                         placeName={placeName || ""} 
                         county={county || ""} 
                         municipality={municipality || ""} 
+                        countryCode={countryCode || ""}
                     />
                 }
             </Box>
@@ -125,6 +127,7 @@ export const UserBadge = ({ userID, showLocation, lat, lon, placeName, county, m
                     placeName={placeName || ""} 
                     county={county || ""} 
                     municipality={municipality || ""} 
+                    countryCode={countryCode || ""}
                 />
             }
         </Box>

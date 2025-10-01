@@ -6,7 +6,7 @@ import { handleError } from "@/helpers/handleError"
 import { connectDB } from "@/lib/mongo"
 
 export type GetUserFromMongoServiceType =
-  | { success: true, profileBG: string, isAdmin: boolean }
+  | { success: true, profileBG: string, isAdmin: boolean, isBanned: boolean }
   | { success: false, errMsg: string }
 
 export async function getUserFromMongoService(userID: string) : Promise<GetUserFromMongoServiceType> {
@@ -17,7 +17,7 @@ export async function getUserFromMongoService(userID: string) : Promise<GetUserF
             await UserMongo.create({ userIDClerk: userID, profileBgImg: "", isAdmin: false })
         }
         user = await UserMongo.findOne({ userIDClerk: userID })
-        return { success: true, profileBG: user.profileBgImg, isAdmin: user.isAdmin }
+        return { success: true, profileBG: user.profileBgImg, isAdmin: user.isAdmin, isBanned: user.isBanned }
     } catch (error: unknown) {
         const { errMsg } = await handleError(error, {
             action: "Get user from mongoDB",

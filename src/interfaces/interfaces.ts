@@ -122,7 +122,7 @@ export interface IAppSettings {
 
 export type IClerkUser = {
     id: string
-    banned: boolean
+    // banned: boolean
     createdAt: number
     lastSignInAt: number | null
     imageUrl: string

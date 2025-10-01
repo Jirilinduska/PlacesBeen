@@ -71,6 +71,7 @@ export default async function PostPage({ params } : Props) {
                     municipality={post.municipality}
                     placeName={post.placeName}
                     showLocation
+                    countryCode={post.country_code}
                 />
             </Box>
 

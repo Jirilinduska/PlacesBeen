@@ -9,12 +9,11 @@ import { TimeAgo } from "./TimeAgo"
 type Props = {
     username: string
     imgUrl: string
-    banned: boolean
     userIDClerk: string
     lastActiveAt: number | null
 }
 
-export const UserItem = ({ username, imgUrl, banned, userIDClerk, lastActiveAt } : Props) => {
+export const UserItem = ({ username, imgUrl, userIDClerk, lastActiveAt } : Props) => {
 
     const router = useRouter()
 
@@ -48,9 +47,9 @@ export const UserItem = ({ username, imgUrl, banned, userIDClerk, lastActiveAt }
                     <TimeAgo date={new Date(lastActiveAt)}/>
                 </Box>
             }
-            <Box>
+            {/* <Box>
                 {banned && <Tooltip title="Banned"><BlockIcon color="error" fontSize="small"/></Tooltip>}  
-            </Box>
+            </Box> */}
         </Box>
 
     </Box>
