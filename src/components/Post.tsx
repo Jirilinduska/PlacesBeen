@@ -14,9 +14,10 @@ import { Stars } from "./Stars"
 
 type Props = {
   data: IPost
+  fullWidth?: boolean
 }
 
-export const Post = ({ data } : Props) => {
+export const Post = ({ data, fullWidth } : Props) => {
   const { enqueueSnackbar } = useSnackbar()
   const [isDeleted, setIsDeleted] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -38,7 +39,7 @@ export const Post = ({ data } : Props) => {
   return (
       <Box  
         boxShadow={3}
-        width={{ xs: "95%", md: "75%", lg: "50%" }}
+        width={fullWidth ? "100%" : { xs: "95%", md: "75%", lg: "50%" }}
         mb={4}
         p={0}
         borderRadius={borderRadius}

@@ -22,3 +22,13 @@ export async function deleteImageFromCloudinaryService(imgPublicUrl: string) : P
         return { success: false, errMsg }
     }
 }
+
+
+export async function deleteMultipleImagesFromCloudinaryService(images: string[]) {
+    for (const x of images) {
+        const res = await deleteImageFromCloudinaryService(x)
+        if (!res.success) {
+          throw new Error("Error during deleting image from cloud")
+        }
+    }
+}

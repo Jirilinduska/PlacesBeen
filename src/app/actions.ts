@@ -3,7 +3,7 @@
 import { isAdminHelper } from "@/helpers/isAdmin"
 import { ActitivyReason, IPost, ReportReason, ResolveReport } from "@/interfaces/interfaces"
 import { CreateActivityServiceType, GetActivitiesServiceType, createActivityService, getActivitiesService } from "@/services/activities"
-import { GetAdminAppSettingsServiceType, GetProfileBackgroundsServiceType, RemoveAdminProfileBgImageServiceType, UploadAdminProfileBgImageServiceType, getAdminAppSettingsService, getProfileBackgroundsService, removeAdminProfileBgImageService, uploadAdminProfileBgImageService } from "@/services/app-settings"
+import { DeletePostByAdminServiceType, DeletePostImageAdminServiceType, GetAdminAppSettingsServiceType, GetProfileBackgroundsServiceType, RemoveAdminProfileBgImageServiceType, UploadAdminProfileBgImageServiceType, deletePostByAdminService, deletePostImageByAdminService, getAdminAppSettingsService, getProfileBackgroundsService, removeAdminProfileBgImageService, uploadAdminProfileBgImageService } from "@/services/app-settings"
 import { BanUserServiceType, ChangeImageClerkServiceType, ChangeUsernameClerkServiceType, DeleteUserImgServiceType, GetUserFromClerkServiceType, GetUserNameFromClerkServiceType, UnbanUserServiceType, banUserService, changeImageClerkService, changeUsernameClerkService, deleteUserImgService, getUserFromClerkService, getUsernameFromClerkService, unbanUserService } from "@/services/clerk"
 import { DeleteImageFromCloudinaryServiceType, deleteImageFromCloudinaryService } from "@/services/cloudinary"
 import { GetErrLogsServiceType, MarkErrLogAsSolvedServiceType, getErrLogsService, logErrorService, markErrLogAsSolvedService } from "@/services/error-logs"
@@ -135,6 +135,18 @@ export async function deleteUserByAdmin(userIdToDelete: string) : Promise<Delete
     const { errorMsg, isAdmin } = await isAdminHelper()
     if(!isAdmin) return { success: false, errMsg: errorMsg! }
     return await deleteUserForoverService(userIdToDelete)
+}
+
+export async function deletePostByAdmin(postID: string) : Promise<DeletePostByAdminServiceType> {
+    const { errorMsg, isAdmin } = await isAdminHelper()
+    if(!isAdmin) return { success: false, errMsg: errorMsg! }
+    return await deletePostByAdminService(postID)
+}
+
+export async function deletePostImageByAdmin(imgUrl: string, postID: string) : Promise<DeletePostImageAdminServiceType> {
+    const { errorMsg, isAdmin } = await isAdminHelper()
+    if(!isAdmin) return { success: false, errMsg: errorMsg! }
+    return await deletePostImageByAdminService(imgUrl, postID)
 }
 
 

@@ -94,6 +94,13 @@ export const UserInfo = ({ userData } : Props) => {
             <Divider sx={{ my: 1 }} />
 
             <Box display="flex" alignItems="center">
+                <Typography width={ITEM_WIDTH}>UserID:</Typography>
+                <Typography>{user.id}</Typography>
+            </Box>
+
+            <Divider sx={{ my: 1 }} />
+
+            <Box display="flex" alignItems="center">
                 <Typography width={ITEM_WIDTH}>First name:</Typography>
                 <Typography>{user.firstName}</Typography>
             </Box>

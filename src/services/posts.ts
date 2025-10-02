@@ -6,6 +6,7 @@ import { connectDB } from "@/lib/mongo"
 import { Post } from "@/models/Post"
 import { Reactions } from "@/models/Reactions"
 import { auth } from "@clerk/nextjs/server"
+import { deleteMultipleImagesFromCloudinaryService } from "./cloudinary"
 
 export type UpdatePostServiceType =
   | { success: true }
@@ -64,12 +65,13 @@ export async function deletePostService(postID: string) : Promise<DeletePostServ
         }
 
         if (post.images.length > 0) {
-            for (const x of post.images) {
-                const res = await deleteImageFromCloudinary(x)
-                if(!res.success) {
-                    throw new Error("Error during deleting image from cloud")
-                }
-            }
+            await deleteMultipleImagesFromCloudinaryService(post.images)
+            // for (const x of post.images) {
+            //     const res = await deleteImageFromCloudinary(x)
+            //     if(!res.success) {
+            //         throw new Error("Error during deleting image from cloud")
+            //     }
+            // }
         }
 
         await Post.findByIdAndDelete(postID)

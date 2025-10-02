@@ -3,7 +3,8 @@ import { IAppSettings } from "@/interfaces/interfaces"
 import cloudinary from "@/lib/cloudinary"
 import { connectDB } from "@/lib/mongo"
 import { AppSettings } from "@/models/AppSettings"
-import { deleteImageFromCloudinaryService } from "./cloudinary"
+import { deleteImageFromCloudinaryService, deleteMultipleImagesFromCloudinaryService } from "./cloudinary"
+import { Post } from "@/models/Post"
 
 
 export type GetAdminAppSettingsServiceType =
@@ -100,3 +101,56 @@ export async function getProfileBackgroundsService() : Promise<GetProfileBackgro
         return { success: false, errMsg }
     }
 }
+
+export type DeletePostByAdminServiceType =
+  | { success: true }
+  | { success: false, errMsg: string }
+
+export async function deletePostByAdminService(postID: string) : Promise<DeletePostByAdminServiceType> {
+    try {
+        await connectDB()
+        const post = await Post.findById(postID)
+        if(!post) throw new Error("Post not found")
+        
+        if (post.images.length > 0) {
+            await deleteMultipleImagesFromCloudinaryService(post.images)
+        }
+        await Post.findByIdAndDelete(postID)
+        return { success: true}
+    } catch (error: unknown) {
+        const { errMsg } = await handleError(error, {
+            action: "Delete post by admin",
+            component: "deletePostByAdminServic()",
+            input: { postID }
+        })
+        return { success: false, errMsg }
+    }
+}
+
+export type DeletePostImageAdminServiceType =
+  | { success: true }
+  | { success: false, errMsg: string }
+
+export async function deletePostImageByAdminService(imgUrl: string, postID: string) : Promise<DeletePostImageAdminServiceType> {
+    try {
+        await connectDB()
+        const post = await Post.findById(postID)
+        if(!post) throw new Error("Post not found")
+        
+        if (post.images.includes(imgUrl)) {
+            await deleteImageFromCloudinaryService(imgUrl)
+            post.images = post.images.filter((x: string) => x !== imgUrl)
+            await post.save()
+        }
+        return { success: true}
+    } catch (error: unknown) {
+        const { errMsg } = await handleError(error, {
+            action: "Delete post image by admin",
+            component: "deletePostImageByAdminService()",
+            input: { imgUrl, postID }
+        })
+        return { success: false, errMsg }
+    }
+}
+
+
