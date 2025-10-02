@@ -21,7 +21,6 @@ export default async function AppDashboardUserPage({ params } : Props) {
     }
 
     const userData: IClerkUser = {
-        banned: user.banned,
         createdAt: user.createdAt,
         firstName: user.firstName,
         id: user.id,
