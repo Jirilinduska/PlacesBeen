@@ -6,6 +6,7 @@
 // type: "location" | "postId" | "userId"
 
 import { IPost } from "@/interfaces/interfaces"
+import { connectDB } from "@/lib/mongo"
 import { Post } from "@/models/Post"
 import mongoose from "mongoose"
 import { NextRequest, NextResponse } from "next/server"
@@ -18,7 +19,9 @@ export async function GET(req: NextRequest) {
     try {
         const { searchParams } = new URL(req.url)
         const type = searchParams.get("type")
-        const query = searchParams.get("query")     
+        const query = searchParams.get("query") 
+        
+        await connectDB()
 
         if (type === "location" && query) {
             const cleanQuery = query.trim().replace(/\s+/g, "");
