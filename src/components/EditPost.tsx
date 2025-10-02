@@ -155,6 +155,7 @@ export const EditPost = ({ data } : { data: IPost }) => {
                         lon={post.lon}
                         municipality={post.municipality}
                         placeName={post.placeName}
+                        countryCode={post.country_code}
                     />  
                 </Box>
 
