@@ -58,7 +58,16 @@ export const PostItem = ({ data, isAdminPreview } : Props) => {
     <Box boxShadow={3} borderRadius={borderRadius} p={2} mb={4}>
 
         <Box display="flex" alignItems="center" justifyContent="space-between" mb={2}>
-            <UserBadge userID={data.userID} />
+            <UserBadge 
+                userID={data.userID} 
+                countryCode={data.country_code}
+                county={data.county}
+                lat={data.lat}
+                lon={data.lon}
+                municipality={data.municipality}
+                placeName={data.placeName}
+                showLocation
+            />
             <TimeAgo date={data.createdAt} />
         </Box>
 
