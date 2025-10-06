@@ -11,11 +11,21 @@ type Props = {
     imgUrl: string
     userIDClerk: string
     lastActiveAt: number | null
+    showLastTimeActive?: boolean
+    redirectTo: "profile" | "userinfo"
 }
 
-export const UserItem = ({ username, imgUrl, userIDClerk, lastActiveAt } : Props) => {
+export const UserItem = ({ username, imgUrl, userIDClerk, lastActiveAt, showLastTimeActive, redirectTo } : Props) => {
 
     const router = useRouter()
+
+    const handleRedirect = () => {
+        if(redirectTo === "profile") {
+            router.push(`/profile/${userIDClerk}`)
+        } else if (redirectTo === "userinfo") {
+            router.push(`/app-dashboard/users/${userIDClerk}`)
+        }
+    }
 
   return (
     <Box 
@@ -25,7 +35,7 @@ export const UserItem = ({ username, imgUrl, userIDClerk, lastActiveAt } : Props
         alignItems="center" 
         justifyContent="space-between" 
         borderRadius={borderRadius}
-        onClick={() => router.push(`/app-dashboard/users/${userIDClerk}`)}
+        onClick={handleRedirect}
         sx={{ cursor: "pointer" }}
     >
         
@@ -41,15 +51,13 @@ export const UserItem = ({ username, imgUrl, userIDClerk, lastActiveAt } : Props
         </Box>
         
         <Box display="flex" flexDirection="column" alignItems="flex-end">
-            {lastActiveAt &&
+            {lastActiveAt && showLastTimeActive &&
                 <Box mb={1} display="flex" alignItems="center" gap={0.5}>
                     <Typography fontSize={12}>Last active: </Typography>
                     <TimeAgo date={new Date(lastActiveAt)}/>
                 </Box>
             }
-            {/* <Box>
-                {banned && <Tooltip title="Banned"><BlockIcon color="error" fontSize="small"/></Tooltip>}  
-            </Box> */}
+
         </Box>
 
     </Box>

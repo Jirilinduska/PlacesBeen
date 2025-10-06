@@ -120,6 +120,12 @@ export interface IAppSettings {
     profileBgImages: string[]
 }
 
+export type ISearchClerkUsers = {
+    id: string
+    username: string 
+    imageUrl: string
+}
+
 export type IClerkUser = {
     id: string
     // banned: boolean

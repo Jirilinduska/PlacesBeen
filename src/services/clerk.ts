@@ -1,5 +1,6 @@
 import { deleteImageFromCloudinary } from "@/app/actions"
 import { handleError } from "@/helpers/handleError"
+import { ISearchClerkUsers } from "@/interfaces/interfaces"
 import { getPublicIdFromUrl } from "@/lib/cloudinary"
 import { connectDB } from "@/lib/mongo"
 import { UserMongo } from "@/models/UserMongo"
@@ -22,6 +23,44 @@ export async function getUserFromClerkService(userID: string) : Promise<GetUserF
             action: "Get user from clerk",        
             component: "getUserFromClerkService()",
             input: { userID }
+        })
+        return { success: false, errMsg }
+    }
+}
+
+export type SearchUsersFromClerkServiceType =
+  | { success: true, users: ISearchClerkUsers[] }
+  | { success: false, errMsg: string }
+
+
+export async function searchUsersFromClerkService(searchValue: string) : Promise<SearchUsersFromClerkServiceType> {
+    try {
+        const client = await clerkClient()
+        const usersListClerk = await client.users.getUserList()
+        const usersList = usersListClerk.data ?? []
+        const value = searchValue.toLowerCase().trim()
+
+        if (!value) { 
+            return { success: true, users: [] }
+        }
+
+        const filtered = usersList
+            .filter(u =>
+                (u.username && u.username.toLowerCase().includes(value)) ||
+                (u.emailAddresses?.some(e => e.emailAddress.toLowerCase().includes(value)))
+            )
+            .map(u => ({
+                id: u.id,
+                username: u.username ?? "(no username)",
+                imageUrl: u.imageUrl
+        }))
+ 
+        return { success: true, users: filtered }
+    } catch (error) {
+        const { errMsg } = await handleError(error, {
+            action: "Search input, serach users from clerk",        
+            component: "searchUsersFromClerkService()",
+            input: { searchValue }
         })
         return { success: false, errMsg }
     }

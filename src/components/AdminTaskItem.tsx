@@ -232,6 +232,7 @@ export const AdminTaskItem = ({ data } : Props) => {
                                 variant="contained"
                                 startIcon={<AddIcon/>}
                                 onClick={handleAddSubTaskClick}
+                                disabled={item.state === "DONE" || item.state === "CANCELED"}
                             >
                                 Add
                             </Button>

@@ -11,6 +11,7 @@ import { useState } from "react"
 import { useIsMobile } from "@/hooks/useIsMobile"
 import DynamicFeedIcon from '@mui/icons-material/DynamicFeed';
 import Link from "next/link"
+import { SearchUser } from "./SearchUser"
 
 export const AppNavigation = () => {
 
@@ -29,7 +30,10 @@ export const AppNavigation = () => {
         />
 
         {!isMobile && (
-            <Box display="flex" alignItems="center" gap={4} justifyContent="flex-end" width="100%">
+            <Box display="flex" alignItems="center" gap={2} justifyContent="flex-end" width="100%">
+
+                <SearchUser />
+
                 <Link href="/feed" className="flex flex-col items-center gap-1">
                     <DynamicFeedIcon />
                     <Typography fontSize="12px">Feed</Typography>

@@ -14,6 +14,7 @@ import AppLogo from "./AppLogo"
 import SignalCellularAltIcon from '@mui/icons-material/SignalCellularAlt';
 import SpaceDashboardIcon from '@mui/icons-material/SpaceDashboard';
 import { useIsMobile } from "@/hooks/useIsMobile"
+import GroupIcon from '@mui/icons-material/Group';
 
 type Props = {
     open: boolean
@@ -94,7 +95,7 @@ export const DrawerUserMenu = ({ open, onClose, userID, isAdmin } : Props) => {
             >
                 <PlaceIcon />
                 <Typography fontWeight={500}>Places to visit</Typography>
-            </Link>
+            </Link>          
 
             <Link 
                 href={`/profile/${userID}/stats`}

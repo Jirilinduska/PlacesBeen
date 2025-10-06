@@ -5,17 +5,28 @@ import { Box, Button, TextField } from "@mui/material"
 import { useState } from "react"
 import { UserItem } from "./UserItem"
 
-export const UsersList = ({ initialUsers } : { initialUsers: IClerkUser[] }) => {
+type Props = {
+    initialUsers: IClerkUser[]
+    inputUsername?: boolean
+    inputUserIDMongo?: boolean
+    inputUserIDClerk?: boolean
+    showLastTimeActive?: boolean
+    redirectTo: "profile" | "userinfo"
+}
+
+export const UsersList = ({ initialUsers, inputUserIDClerk, inputUserIDMongo, inputUsername, showLastTimeActive, redirectTo } : Props) => {
 
     // TODO - Show more :)
+
     const [usersArr, setUsersArr] = useState<IClerkUser[]>(initialUsers)
     const [skip, setSkip] = useState(initialUsers.length)
     const [loading, setLoading] = useState(false)
     const [noMore, setNoMore] = useState(false)
 
+    const handleSearchUsernameClerk = async() => {}
+
     const handleSearchUserIDMongo = async() => {}
     const handleSearchUserIDClerk = async() => {}
-    const handleSearchUsernameClerk = async() => {}
 
     // const usersClerk = (await client.users.getUserList({
     //     limit: 5,
@@ -24,26 +35,32 @@ export const UsersList = ({ initialUsers } : { initialUsers: IClerkUser[] }) => 
     const handleShowMore = async() => {}
 
   return (
-    <Box>
+    <Box color="black">
         <Box display="flex" flexDirection={{ xs: "column", md: "row" }} justifyContent="space-between" gap={4} my={4}>
 
-            <TextField 
-                fullWidth 
-                size="small" 
-                label="Username (clerk)" 
-            />
+            {inputUsername &&
+                <TextField 
+                    fullWidth 
+                    size="small" 
+                    label="Username" 
+                />
+            }
 
-            <TextField 
-                fullWidth 
-                size="small" 
-                label="UserID (mongoDB)" 
-            />
+            {inputUserIDMongo &&
+                <TextField 
+                    fullWidth 
+                    size="small" 
+                    label="UserID (mongoDB)" 
+                />
+            }
 
-            <TextField 
-                fullWidth 
-                size="small" 
-                label="UserID (clerk)" 
-            />
+            {inputUserIDClerk &&
+                <TextField 
+                    fullWidth 
+                    size="small" 
+                    label="UserID (clerk)" 
+                />
+            }
 
         </Box>
 
@@ -56,6 +73,8 @@ export const UsersList = ({ initialUsers } : { initialUsers: IClerkUser[] }) => 
                     username={x.username || ""}
                     userIDClerk={x.id}
                     lastActiveAt={x.lastActiveAt}
+                    showLastTimeActive={showLastTimeActive}
+                    redirectTo={redirectTo}
                 />
                 )
             })}

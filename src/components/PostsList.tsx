@@ -5,6 +5,10 @@ import { Post as PostComponent } from "@/components/Post"
 import { IPost } from "@/interfaces/interfaces"
 import { useInfiniteScroll } from "@/hooks/useInfiniteScroll"
 import NoPostsFound from "./NoPostsFound"
+import { usePathname } from "next/navigation"
+import { PostGrid } from "./PostGrid"
+import { useEffect, useState } from "react"
+import { ViewMode, getViewMode } from "@/helpers/profileViewMode"
 
 type Props = {
     initialPosts: IPost[],
@@ -15,7 +19,39 @@ type Props = {
 
 export default function PostsList({ initialPosts, beenThere, isPublic, userID } : Props) {
 
+    const pathname = usePathname()
+
     const { hasMore, loaderRef, loading, posts } = useInfiniteScroll(initialPosts, userID, beenThere, isPublic)
+
+    const isProfile = pathname.includes("profile")
+    const [viewMode, setViewMode] = useState<ViewMode>("feed")
+
+    useEffect(() => {
+      setViewMode(getViewMode())
+      const updateMode = (e: any) => setViewMode(e.detail)
+      window.addEventListener("viewModeChanged", updateMode)
+      return () => window.removeEventListener("viewModeChanged", updateMode)
+    }, [])
+
+    if (isProfile && viewMode === "grid") {
+      return (
+        <Box
+          width="100%"
+          display="grid"
+          gridTemplateColumns="repeat(3, 1fr)"
+          gap={{ xs: 0.25, sm: 1 }}
+          p={2}
+        >
+          {initialPosts.length === 0 && <NoPostsFound />}
+    
+          {initialPosts.length > 0 &&
+            posts.map((x) => (
+              <PostGrid key={x._id} images={x.images} />
+            ))
+          }
+        </Box>
+      )
+    }
 
   return (
     <Box

@@ -33,7 +33,14 @@ export default async function AppDashboardUsersPage() {
   return (
     <AppDashboardWrapper>
         <Typography mb={2} variant="h6" fontWeight={600}>Users</Typography>
-        <UsersList initialUsers={users} />
+        <UsersList 
+          initialUsers={users} 
+          inputUserIDClerk
+          inputUserIDMongo
+          inputUsername
+          showLastTimeActive
+          redirectTo="userinfo"
+        />
     </AppDashboardWrapper>
   );
 }

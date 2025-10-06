@@ -1,11 +1,15 @@
 "use client";
 
 import { isContentMine } from "@/helpers/isContentMine"
-import { Box, Button, Divider, IconButton, Tab, Tabs } from "@mui/material"
+import { Box, Button, Divider, IconButton, Tab, Tabs, Tooltip } from "@mui/material"
 import { usePathname } from "next/navigation"
 import SettingsIcon from '@mui/icons-material/Settings';
 import Link from "next/link"
 import { useIsMobile } from "@/hooks/useIsMobile"
+import { ViewMode, getViewMode, toggleViewMode } from "@/helpers/profileViewMode"
+import DynamicFeedIcon from '@mui/icons-material/DynamicFeed';
+import CalendarViewMonthIcon from '@mui/icons-material/CalendarViewMonth';
+import { useEffect, useState } from "react"
 
 type Props = {
     profileID: string
@@ -17,8 +21,18 @@ export const ProfileNavigation = ({ profileID, userID } : Props) => {
     const pathname = usePathname()
     const currentTab = pathname?.split("/").pop() || "" 
     const isMobile = useIsMobile()
+    const [viewMode, setViewMode] = useState<ViewMode>("feed")
 
     if(pathname.includes("settings") || pathname.includes("stats")) return null
+
+    const handleToggleViewMode = () => {
+        toggleViewMode()
+        setViewMode(getViewMode())
+      }
+
+    useEffect(() => {
+        setViewMode(getViewMode())
+    }, [])
     
   return (
     <Box mb={2}>
@@ -36,7 +50,17 @@ export const ProfileNavigation = ({ profileID, userID } : Props) => {
                 </Tabs>
             </Box>
 
-            <Box px={2}>
+            <Box display="flex" alignItems="center" flexDirection={{ xs: "column", sm: "row" }} gap={{ xs: 0.25, sm: 2 }} px={{ xs: 0.5, sm: 2 }}>
+
+                <Tooltip title={viewMode === "feed" ? "Feed" : "Grid"}>
+                    <IconButton onClick={handleToggleViewMode}>
+                        {viewMode === "feed"
+                            ? <DynamicFeedIcon />
+                            : <CalendarViewMonthIcon />
+                        }
+                    </IconButton>
+                </Tooltip>
+
                 {isContentMine(userID, profileID) && isMobile && (
                     <IconButton
                         LinkComponent={Link}

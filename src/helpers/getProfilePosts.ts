@@ -8,7 +8,7 @@ export const getProfilePosts = async(userID: string, filter: object = {}, profil
     let postsToShow: IPost[]
     const onlyPrivate = isContentMine(userID, profileID)
 
-    const allPosts: IPost[] = (await Post.find({ userID, ...filter })
+    const allPosts: IPost[] = (await Post.find({ userID: profileID, ...filter })
         .sort({ tripDate: -1 })
         .lean<IPost[]>())
         .map(x => ({

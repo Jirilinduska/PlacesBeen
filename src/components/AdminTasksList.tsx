@@ -19,8 +19,8 @@ export const AdminTasksList = ({ initialArr } : { initialArr: ITask[] }) => {
     const toDoTasks = tasks
         .filter(x => x.state === "TODO")
         .sort((a, b) => {
-            if (a.pinned !== b.pinned) return Number(b.pinned) - Number(a.pinned);
-            return order.indexOf(a.priority) - order.indexOf(b.priority);
+            if (a.pinned !== b.pinned) return Number(b.pinned) - Number(a.pinned)
+            return order.indexOf(a.priority) - order.indexOf(b.priority)
         })
 
     const finishedTasks = tasks
@@ -29,15 +29,15 @@ export const AdminTasksList = ({ initialArr } : { initialArr: ITask[] }) => {
     const inProgressTasks = tasks
         .filter(x => x.state === "IN_PROGRESS")
         .sort((a, b) => {
-            if (a.pinned !== b.pinned) return Number(b.pinned) - Number(a.pinned);
-            return order.indexOf(a.priority) - order.indexOf(b.priority);
+            if (a.pinned !== b.pinned) return Number(b.pinned) - Number(a.pinned)
+            return order.indexOf(a.priority) - order.indexOf(b.priority)
         })
 
     const canceledTasks = tasks
         .filter(x => x.state === "CANCELED")
         .sort((a, b) => {
-            if (a.pinned !== b.pinned) return Number(b.pinned) - Number(a.pinned);
-            return order.indexOf(a.priority) - order.indexOf(b.priority);
+            if (a.pinned !== b.pinned) return Number(b.pinned) - Number(a.pinned)
+            return order.indexOf(a.priority) - order.indexOf(b.priority)
         })
 
 
