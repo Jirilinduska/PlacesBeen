@@ -62,9 +62,8 @@ export const SearchUser = () => {
                 {value.length > 0 && results.length === 0 && <Typography textAlign="center" fontSize={12}>No users found</Typography>}
                 {results.length > 0 && (
                     results.map(x => (
-                        <Box mb={2}>
+                        <Box mb={2} key={x.id}>
                             <Link
-                                key={x.id}
                                 href={`/profile/${x.id}`}
                                 target="_blank"
                                 className="flex items-center gap-2 bg-black hover:bg-gray-700 mb-1"
