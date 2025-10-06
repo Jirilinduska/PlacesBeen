@@ -1,10 +1,3 @@
-//     GET /api/search?type=location&query=Praha
-// GET /api/search?type=postId&query=12345
-// GET /api/search?type=userId&query=abcde
-
-
-// type: "location" | "postId" | "userId"
-
 import { IPost } from "@/interfaces/interfaces"
 import { connectDB } from "@/lib/mongo"
 import { Post } from "@/models/Post"

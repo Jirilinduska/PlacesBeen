@@ -38,6 +38,7 @@ export const DashboardPlaces = ({ loading, pinsOnMap, dashboardValue, onTitleCli
           }
         </Typography>
 
+        {/* // TODO - scrollable :) */}
         <Box>
           {pinsOnMap.map(x => 
             <DashboardItem 

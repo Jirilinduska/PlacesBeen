@@ -4,8 +4,6 @@ import { IPost } from "@/interfaces/interfaces"
 import { Box, CircularProgress, TextField, Typography } from "@mui/material"
 import debounce from "lodash.debounce"
 import { useCallback, useState } from "react"
-import { Post } from "./Post"
-import { UserBadge } from "./UserBadge"
 import { PostItem } from "./PostItem"
 
 type Props = {
@@ -19,14 +17,8 @@ export const PostInfo = ({ postsCount, postsBeen, postsWantVisit } : Props) => {
     const [results, setResults] = useState<IPost[]>([])
     const [loading, setLoading] = useState(false)
     const [searchValueLocation, setSearchValueLocation] = useState("")
-
-
     const [searchValuePostID, setSearchValuePostID] = useState("")
     const [searchValueUserID, setSearchValueUserID] = useState("")
-
-
-// GET /api/search?type=postId&query=12345
-// GET /api/search?type=userId&query=abcde
 
     const fetchLocation = async (search: string) => {
         if (!search) return

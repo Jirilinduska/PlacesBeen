@@ -1,8 +1,9 @@
 "use server"
 
 import { isAdminHelper } from "@/helpers/isAdmin"
-import { ActitivyReason, IPost, ReportReason, ResolveReport } from "@/interfaces/interfaces"
+import { ActitivyReason, IPost, ISubTask, ReportReason, ResolveReport, TaskPriority, TaskState } from "@/interfaces/interfaces"
 import { CreateActivityServiceType, GetActivitiesServiceType, createActivityService, getActivitiesService } from "@/services/activities"
+import { ChangeAdminTaskStateServiceType, CheckSubTaskServiceType, CreateAdminTaskServerType, CreateSubTaskServiceType, DeleteAdminTaskServiceType, TogglePinnedAdminTaskServiceType, changeAdminTaskStateService, checkSubTaskService, createAdminTaskService, createSubTaskService, deleteAdminTaskService, togglePinnedAdminTaskService } from "@/services/admin-tasks"
 import { DeletePostByAdminServiceType, DeletePostImageAdminServiceType, GetAdminAppSettingsServiceType, GetProfileBackgroundsServiceType, RemoveAdminProfileBgImageServiceType, UploadAdminProfileBgImageServiceType, deletePostByAdminService, deletePostImageByAdminService, getAdminAppSettingsService, getProfileBackgroundsService, removeAdminProfileBgImageService, uploadAdminProfileBgImageService } from "@/services/app-settings"
 import { BanUserServiceType, ChangeImageClerkServiceType, ChangeUsernameClerkServiceType, DeleteUserImgServiceType, GetUserFromClerkServiceType, GetUserNameFromClerkServiceType, UnbanUserServiceType, banUserService, changeImageClerkService, changeUsernameClerkService, deleteUserImgService, getUserFromClerkService, getUsernameFromClerkService, unbanUserService } from "@/services/clerk"
 import { DeleteImageFromCloudinaryServiceType, deleteImageFromCloudinaryService } from "@/services/cloudinary"
@@ -148,6 +149,47 @@ export async function deletePostImageByAdmin(imgUrl: string, postID: string) : P
     if(!isAdmin) return { success: false, errMsg: errorMsg! }
     return await deletePostImageByAdminService(imgUrl, postID)
 }
+
+
+
+// ========== ADMIN TASKS ==========
+export async function createAdminTask(title: string, description: string, priority: TaskPriority) : Promise<CreateAdminTaskServerType> {
+    const { errorMsg, isAdmin } = await isAdminHelper()
+    if(!isAdmin) return { success: false, errMsg: errorMsg! }
+    return await createAdminTaskService(title, description, priority)
+}
+
+export async function togglePinnedAdminTask(taskID: string) : Promise<TogglePinnedAdminTaskServiceType> {
+    const { errorMsg, isAdmin } = await isAdminHelper()
+    if(!isAdmin) return { success: false, errMsg: errorMsg! }
+    return await togglePinnedAdminTaskService(taskID)
+}
+
+export async function deleteAdminTask(taskID: string) : Promise<DeleteAdminTaskServiceType> {
+    const { errorMsg, isAdmin } = await isAdminHelper()
+    if(!isAdmin) return { success: false, errMsg: errorMsg! }
+    return await deleteAdminTaskService(taskID)
+}
+
+export async function changeAdminTaskState(taskID: string, newState: TaskState) : Promise<ChangeAdminTaskStateServiceType> {
+    const { errorMsg, isAdmin } = await isAdminHelper()
+    if(!isAdmin) return { success: false, errMsg: errorMsg! }
+    return await changeAdminTaskStateService(taskID, newState)
+}
+
+export async function createSubTask(taskID: string, newSubTask: ISubTask) : Promise<CreateSubTaskServiceType> {
+    const { errorMsg, isAdmin } = await isAdminHelper()
+    if(!isAdmin) return { success: false, errMsg: errorMsg! }
+    return await createSubTaskService(taskID, newSubTask)
+}
+
+export async function checkSubTask(taskID: string, subTaskID: string) : Promise<CheckSubTaskServiceType> {
+    const { errorMsg, isAdmin } = await isAdminHelper()
+    if(!isAdmin) return { success: false, errMsg: errorMsg! }
+    return await checkSubTaskService(taskID, subTaskID)
+}
+
+
 
 
 // ========== ERROR ==========

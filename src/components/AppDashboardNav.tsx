@@ -9,6 +9,7 @@ import SettingsApplicationsIcon from '@mui/icons-material/SettingsApplications';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import DynamicFeedIcon from '@mui/icons-material/DynamicFeed';
+import AssignmentIcon from '@mui/icons-material/Assignment';
 import { useRouter } from "next/navigation"
 import { Menu } from "@mui/icons-material"
 import { useState } from "react"
@@ -22,6 +23,10 @@ const navItems = [
   { id: 6, title: "Error Logs", icon: <ErrorOutlineIcon/>, navPath: "/app-dashboard/errors" },
   { id: 8, title: "Achievements", icon: <EmojiEventsIcon/>, navPath: "/app-dashboard/achievements" },
   { id: 7, title: "App Settings", icon: <SettingsApplicationsIcon/>, navPath: "/app-dashboard/settings" },
+]
+
+const navItems_2 = [
+  { id: 9, title: "Tasks", icon: <AssignmentIcon/>, navPath: "/app-dashboard/tasks" },
 ]
 
 
@@ -66,13 +71,13 @@ const DrawerListMobile = () => {
             </List>
             <Divider sx={{ bgcolor: "white" }} />
             <List>
-              {['All mail', 'Trash', 'Spam'].map((text) => (
-                <ListItem key={text} disablePadding>
-                  <ListItemButton>
+              {navItems_2.map((x) => (
+                <ListItem key={x.id} >
+                  <ListItemButton onClick={() => router.push(x.navPath)}>
                     <ListItemIcon>
-                      {/* {index % 2 === 0 ? <InboxIcon /> : <MailIcon />} */}
+                      {x.icon}
                     </ListItemIcon>
-                    <ListItemText primary={text} />
+                    <ListItemText primary={x.title} />
                   </ListItemButton>
                 </ListItem>
               ))}
@@ -105,13 +110,13 @@ const DrawerListDesktop = () => {
       </List>
       <Divider />
       <List>
-        {['All mail', 'Trash', 'Spam'].map((text) => (
-          <ListItem key={text} disablePadding>
-            <ListItemButton>
+        {navItems_2.map((x) => (
+          <ListItem key={x.id} >
+            <ListItemButton onClick={() => router.push(x.navPath)}>
               <ListItemIcon>
-                {/* {index % 2 === 0 ? <InboxIcon /> : <MailIcon />} */}
+                {x.icon}
               </ListItemIcon>
-              <ListItemText primary={text} />
+              <ListItemText primary={x.title} />
             </ListItemButton>
           </ListItem>
         ))}

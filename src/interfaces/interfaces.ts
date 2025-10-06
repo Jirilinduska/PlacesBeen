@@ -147,3 +147,34 @@ export interface IErrorLog {
     createdAt: Date
     isSolved: boolean
 }
+
+export type TaskState    = "TODO" | "IN_PROGRESS" | "DONE" | "CANCELED"
+export type TaskPriority = "LOW" | "MEDIUM" | "HIGH"
+
+export type ISubTask = {
+    _id?: string
+    title: string
+    done: boolean
+}
+
+export interface INewTask {
+    title: string
+    description?: string
+    createdAt: Date
+    createdBy: string
+    state: TaskState
+    pinned: boolean,
+    priority: TaskPriority
+    startedAt?: Date
+    startedBy?: string
+    finishedAt?: Date
+    finishedBy?: string
+    canceledAt?: Date
+    canceledBy?: string
+    subtasks: ISubTask[]
+}
+
+export interface ITask extends INewTask {
+    _id: string
+    
+}
