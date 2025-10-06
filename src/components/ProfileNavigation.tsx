@@ -23,8 +23,6 @@ export const ProfileNavigation = ({ profileID, userID } : Props) => {
     const isMobile = useIsMobile()
     const [viewMode, setViewMode] = useState<ViewMode>("feed")
 
-    if(pathname.includes("settings") || pathname.includes("stats")) return null
-
     const handleToggleViewMode = () => {
         toggleViewMode()
         setViewMode(getViewMode())
@@ -33,6 +31,8 @@ export const ProfileNavigation = ({ profileID, userID } : Props) => {
     useEffect(() => {
         setViewMode(getViewMode())
     }, [])
+
+    if(pathname.includes("settings") || pathname.includes("stats")) return null
     
   return (
     <Box mb={2}>

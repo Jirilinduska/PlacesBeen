@@ -28,9 +28,13 @@ export default function PostsList({ initialPosts, beenThere, isPublic, userID } 
 
     useEffect(() => {
       setViewMode(getViewMode())
-      const updateMode = (e: any) => setViewMode(e.detail)
-      window.addEventListener("viewModeChanged", updateMode)
-      return () => window.removeEventListener("viewModeChanged", updateMode)
+
+      const updateMode = (e: CustomEvent<ViewMode>) => {
+        setViewMode(e.detail)
+      }
+
+      window.addEventListener("viewModeChanged", updateMode as EventListener)
+      return () => window.removeEventListener("viewModeChanged", updateMode as EventListener)
     }, [])
 
     if (isProfile && viewMode === "grid") {
