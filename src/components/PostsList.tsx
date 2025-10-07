@@ -50,7 +50,22 @@ export default function PostsList({ initialPosts, beenThere, isPublic, userID } 
     
           {initialPosts.length > 0 &&
             posts.map((x) => (
-              <PostGrid key={x._id} images={x.images} />
+              <PostGrid 
+                key={x._id} 
+                images={x.images} 
+                postID={x._id} 
+                placeTitle={x.placeTitle}
+                userID={x.userID}
+                countryCode={x.country_code}
+                county={x.county}
+                lat={x.lat}
+                lon={x.lon}
+                municipality={x.municipality}
+                placeName={x.placeName}
+                stars={x.stars}
+                note={x.note}
+                tripdate={x.tripDate}
+              />
             ))
           }
         </Box>
