@@ -12,7 +12,7 @@ import DynamicFeedIcon from '@mui/icons-material/DynamicFeed';
 import AssignmentIcon from '@mui/icons-material/Assignment';
 import { useRouter } from "next/navigation"
 import { Menu } from "@mui/icons-material"
-import { useState } from "react"
+import React, { useState } from "react"
 
 const navItems = [
   { id: 1, title: "App Dashboard", icon: <DashboardIcon/>, navPath: "/app-dashboard" },
@@ -23,12 +23,8 @@ const navItems = [
   { id: 6, title: "Error Logs", icon: <ErrorOutlineIcon/>, navPath: "/app-dashboard/errors" },
   { id: 8, title: "Achievements", icon: <EmojiEventsIcon/>, navPath: "/app-dashboard/achievements" },
   { id: 7, title: "App Settings", icon: <SettingsApplicationsIcon/>, navPath: "/app-dashboard/settings" },
+  { id: 9, title: "Admin Tasks", icon: <AssignmentIcon/>, navPath: "/app-dashboard/tasks" },
 ]
-
-const navItems_2 = [
-  { id: 9, title: "Tasks", icon: <AssignmentIcon/>, navPath: "/app-dashboard/tasks" },
-]
-
 
 const DrawerListMobile = () => {
 
@@ -44,17 +40,15 @@ const DrawerListMobile = () => {
         <Drawer anchor="left" open={isOpen} onClose={() => setIsOpen(false)}>
 
         <Box 
-            width={{ xs: "80vw", md: 400, lg: 300 }} 
-            height="100%"
+            width={{ xs: "70vw", md: 400, lg: 300 }} 
+            height="100vh"
             display="flex" 
             flexDirection="column" 
             bgcolor="#111" 
-            p={3}
-            gap={2}
             position="relative"
         >
           <Box 
-            sx={{ p: 1, color: "white" }} 
+            sx={{ color: "white" }} 
             role="presentation"
           >
             <List>
@@ -62,22 +56,9 @@ const DrawerListMobile = () => {
                 <ListItem key={x.id} >
                   <ListItemButton onClick={() => router.push(x.navPath)}>
                     <ListItemIcon>
-                      {x.icon}
+                      {React.cloneElement(x.icon, { sx: { color: "white" } })}
                     </ListItemIcon>
-                    <ListItemText primary={x.title} />
-                  </ListItemButton>
-                </ListItem>
-              ))}
-            </List>
-            <Divider sx={{ bgcolor: "white" }} />
-            <List>
-              {navItems_2.map((x) => (
-                <ListItem key={x.id} >
-                  <ListItemButton onClick={() => router.push(x.navPath)}>
-                    <ListItemIcon>
-                      {x.icon}
-                    </ListItemIcon>
-                    <ListItemText primary={x.title} />
+                    <ListItemText primary={x.title} primaryTypographyProps={{ fontSize: "0.9rem" }}  />
                   </ListItemButton>
                 </ListItem>
               ))}
@@ -99,19 +80,6 @@ const DrawerListDesktop = () => {
       <List>
         {navItems.map((x) => (
           <ListItem key={x.id} disablePadding>
-            <ListItemButton onClick={() => router.push(x.navPath)}>
-              <ListItemIcon>
-                {x.icon}
-              </ListItemIcon>
-              <ListItemText primary={x.title} />
-            </ListItemButton>
-          </ListItem>
-        ))}
-      </List>
-      <Divider />
-      <List>
-        {navItems_2.map((x) => (
-          <ListItem key={x.id} >
             <ListItemButton onClick={() => router.push(x.navPath)}>
               <ListItemIcon>
                 {x.icon}

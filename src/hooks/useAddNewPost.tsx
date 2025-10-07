@@ -54,10 +54,17 @@ export const useAddNewPost = (closeDrawer: () => void) => {
 
         if(!newPlaceData.placeTitle) {
             setState((prev) => ({...prev, error: "placeTitle"}))
+            enqueueSnackbar("Please enter post title", { variant: "error" })
             return
         }
         if(!newPlaceData.placeName) {
             setState((prev) => ({...prev, error: "placeName"}))
+            enqueueSnackbar("Please enter place name", { variant: "error" })
+            return
+        }
+
+        if(newPlaceData.beenThere && newPlaceData.images.length === 0) {
+            enqueueSnackbar("Please upload at least one image", { variant: "error" })
             return
         }
 

@@ -13,13 +13,24 @@ export async function POST(req: NextRequest) {
 
     const { userId } = await auth()
 
-    if(!userId) return // TODO 
+    if (!userId) {
+        return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 })
+    }
 
     const body = await req.json()
-    await connectDB()
     
-    try {
+    if(!body.placeTitle) {
+        return NextResponse.json({ error: "Please enter post title" }, { status: 500 })
+    }
+    if(!body.placeName) {
+        return NextResponse.json({ error: "Please enter place name" }, { status: 500 })
+    }
+    if(body.beenThere && body.images.length === 0) {
+        return NextResponse.json({ error: "Please upload at least one image" }, { status: 500 })
+    }
         
+    try {
+        await connectDB()
         const newPost = await Post.create({
             ...body,
             tripDate: new Date(body.tripDate),
