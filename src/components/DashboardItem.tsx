@@ -1,4 +1,4 @@
-import { Box, IconButton, Tooltip } from "@mui/material"
+import { Box, IconButton, Tooltip, Typography } from "@mui/material"
 import { ButtonOpenInNewTab } from "./ButtonOpenInNewTab"
 import MapIcon from '@mui/icons-material/Map';
 import RestartAltIcon from '@mui/icons-material/RestartAlt';
@@ -7,20 +7,22 @@ import { EllipsisText } from "./EllipsisText"
 
 type Props = {
     title: string
+    amount?: number
     pinColor: "red" | "black"
     href: string
     openButtonTitle?: string
     onTitleClick?:() => void
     wantClick?: boolean
-    handleSelected: (itemID: string) => void
-    selected: string
-    itemID: string
-    handleResetFilter: (stateValue: DashboardValues) => void
-    stateValue: DashboardValues
+    handleSelected?: (itemID: string) => void
+    selected?: string
+    itemID?: string
+    handleResetFilter?: (stateValue: DashboardValues) => void
+    stateValue?: DashboardValues
 }
 
 export const DashboardItem = ({ 
   title, 
+  amount,
   pinColor, 
   href, 
   openButtonTitle, 
@@ -54,8 +56,8 @@ export const DashboardItem = ({
             <Tooltip title="Show on map">
               <IconButton 
                 onClick={() => {
-                  handleSelected(itemID)
-                  if(wantClick && onTitleClick) {
+                  if(wantClick && onTitleClick && handleSelected && itemID) {
+                    handleSelected(itemID)
                     onTitleClick()
                   }
                 }}
@@ -66,8 +68,10 @@ export const DashboardItem = ({
             {selected === itemID &&
               <Tooltip title="Reset">
                 <IconButton onClick={() => {
-                  handleSelected("")
-                  handleResetFilter(stateValue)
+                    if(handleSelected && handleResetFilter && stateValue) {
+                      handleSelected("")
+                      handleResetFilter(stateValue)
+                    }
                 }}>
                   <RestartAltIcon color="error" fontSize="small" />
                 </IconButton>
@@ -75,6 +79,7 @@ export const DashboardItem = ({
             }
           </Box>
         )}
+        {amount && <Typography fontSize={16}>{amount}</Typography>}
         <ButtonOpenInNewTab href={href} title={openButtonTitle} />
       </Box>
     </Box>
