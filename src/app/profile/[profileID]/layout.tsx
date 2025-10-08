@@ -1,8 +1,10 @@
 import { Box } from "@mui/material"
-import { auth, clerkClient } from "@clerk/nextjs/server"
+import { clerkClient } from "@clerk/nextjs/server"
 import { ProfileNavigation } from "@/components/ProfileNavigation"
 import { getProfileBackgrounds, getUserFromMongo } from "@/app/actions"
 import { ProfileHeader } from "@/components/ProfileHeader"
+import { requireAuth } from "@/helpers/requireAuth"
+import { notFound } from "next/navigation"
 
 type Props = {
     children: React.ReactNode
@@ -12,17 +14,20 @@ type Props = {
 export default async function ProfileLayout({ children, params } : Props) {
 
     const { profileID } = await params
-    const { userId } = await auth()
+    const userId = await requireAuth()
 
     let bgImages: string[] = []
     let userProfileBG: string = ""
 
-    if(!userId) {
-        return // TODO
+    let user
+    try {
+        const client = await clerkClient()
+        user = await client.users.getUser(profileID)
+    } catch (error) {
+        return notFound()
     }
 
-    const client = clerkClient()
-    const user = (await client).users.getUser(profileID)
+
     const userMongoResult = await getUserFromMongo(userId)
     if(userMongoResult.success) {
         userProfileBG = userMongoResult.profileBG
@@ -34,9 +39,9 @@ export default async function ProfileLayout({ children, params } : Props) {
     }
 
     const userData = {
-        username: (await user).username,
-        imageUrl: (await user).imageUrl,
-        bgImg: userProfileBG
+        username: user.username,
+        imageUrl: user.imageUrl,
+        bgImg: userProfileBG,
     }
 
     return (

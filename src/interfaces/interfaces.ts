@@ -111,7 +111,7 @@ export interface IActivityWithID extends IActivity {
     _id: string
 }
 
-export type DashboardValues = "_stats_" | "_visited_" | "_want_visit_" | "_settings_"
+export type DashboardValues = "_stats_" | "_visited_" | "_want_visit_"
 
 export type ResolveReport = "delete_post" | "keep_post"
 

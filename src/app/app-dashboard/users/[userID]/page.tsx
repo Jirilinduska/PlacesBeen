@@ -13,12 +13,14 @@ export default async function AppDashboardUserPage({ params } : Props) {
 
     const { userID } = await params
 
-    const client = await clerkClient()
-    const user = await client.users.getUser(userID)
-
-    if(!user) {
+    let user
+    try {
+        const client = await clerkClient()
+        user = await client.users.getUser(userID)
+    } catch (error) {
         return notFound()
     }
+
 
     const userData: IClerkUser = {
         createdAt: user.createdAt,

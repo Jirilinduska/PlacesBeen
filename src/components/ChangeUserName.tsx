@@ -38,7 +38,7 @@ export const ChangeUserName = () => {
         setUsername(user.username || "")
     }, [user])
 
-    if(!user) return // TODO
+    if(!user) return null
 
   return (
     <Box width="100%">

@@ -37,8 +37,6 @@ export default async function AppDashboardPage() {
 }))
 
 
-// TODO 
-
   return (
     <AppDashboardWrapper>
 

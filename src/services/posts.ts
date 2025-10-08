@@ -66,12 +66,6 @@ export async function deletePostService(postID: string) : Promise<DeletePostServ
 
         if (post.images.length > 0) {
             await deleteMultipleImagesFromCloudinaryService(post.images)
-            // for (const x of post.images) {
-            //     const res = await deleteImageFromCloudinary(x)
-            //     if(!res.success) {
-            //         throw new Error("Error during deleting image from cloud")
-            //     }
-            // }
         }
 
         await Post.findByIdAndDelete(postID)

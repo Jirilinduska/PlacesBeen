@@ -1,6 +1,6 @@
 "use client"
 
-import { Box, Divider, Drawer, IconButton, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from "@mui/material"
+import { Box, Drawer, IconButton, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from "@mui/material"
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import GroupIcon from '@mui/icons-material/Group';
@@ -31,6 +31,8 @@ const DrawerListMobile = () => {
   const router = useRouter()
   const [isOpen, setIsOpen] = useState(false)
 
+  const onClose = () => setIsOpen(false)
+
   return (
     <>
       <IconButton onClick={() => setIsOpen(prev => !prev)}>
@@ -54,7 +56,10 @@ const DrawerListMobile = () => {
             <List>
               {navItems.map((x) => (
                 <ListItem key={x.id} >
-                  <ListItemButton onClick={() => router.push(x.navPath)}>
+                  <ListItemButton onClick={() => {
+                    router.push(x.navPath)
+                    onClose()
+                  }}>
                     <ListItemIcon>
                       {React.cloneElement(x.icon, { sx: { color: "white" } })}
                     </ListItemIcon>

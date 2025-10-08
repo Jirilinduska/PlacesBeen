@@ -55,6 +55,16 @@ export const Dashboard = () => {
             }))
     }
 
+    const handleResetFilter = (stateValue: DashboardValues) => {
+        setSelectedPin(null)
+        setState({
+            loading: false,
+            value: stateValue,
+            mapCenter: [50.0755, 19.5378],
+            mapZoom: 4
+        })
+    }
+
     // TODO - Tohle udelat celoplošně přes celou aplikaci :)
     useEffect(() =>{
         if(!user) return
@@ -143,6 +153,8 @@ export const Dashboard = () => {
                         pinsOnMap={pinsOnMap}
                         dashboardValue={state.value}
                         onTitleClick={handleItemClick}
+                        handleResetFilter={handleResetFilter}
+                        stateValue={state.value}
                     />
                 )}
 

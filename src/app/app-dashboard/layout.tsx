@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import { getUserFromMongo } from "../actions"
 import { Box } from "@mui/material"
 import AppDashboardNav from "@/components/AppDashboardNav"
+import { requireAuth } from "@/helpers/requireAuth"
 
 type Props = {
     children: React.ReactNode
@@ -10,8 +11,7 @@ type Props = {
 
 export default async function AppDashboardLayout({ children } : Props ) {
 
-    const { userId } = await auth()
-    if(!userId) return notFound() // TODO
+    const userId = await requireAuth()
     const result = await getUserFromMongo(userId)
     if(!result.success) return notFound() // TODO
     if(!result.isAdmin) return notFound() // TODO

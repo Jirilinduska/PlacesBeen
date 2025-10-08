@@ -9,13 +9,13 @@ type Props = {
   params: Promise<{ errorID: string }>;
 };
 
-export default async function AppDashboardReportIDPage({ params }: Props) {
+export default async function AppDashboardErrorIDPage({ params }: Props) {
   const { errorID } = await params;
 
   const errorLogDB = await ErrorLog.findById(errorID).lean<IErrorLog>();
 
   if (!errorLogDB) {
-    return notFound(); // TODO 
+    return notFound()
   }
 
   const errorLog = {

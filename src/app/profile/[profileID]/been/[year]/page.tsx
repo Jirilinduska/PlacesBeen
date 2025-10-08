@@ -6,6 +6,7 @@ import { connectDB } from "@/lib/mongo"
 import { getProfilePosts } from "@/helpers/getProfilePosts"
 import { redirect } from "next/navigation"
 import NoPostsFound from "@/components/NoPostsFound"
+import { requireAuth } from "@/helpers/requireAuth"
 
 type Props = {
     params: Promise<{ year: string, profileID: string }>
@@ -14,19 +15,14 @@ type Props = {
 export default async function PlacesBeenYearPage({ params }: Props) {
 
     const { year, profileID } = await params
-    const { userId } = await auth()
+    const userId = await requireAuth()
 
     if(!year) {
         redirect(`/profile/${profileID}`)
     }
 
-    if(!userId) {
-        return // TODO
-    }
-
     const start = new Date(`${year}-01-01T00:00:00.000Z`)
     const end = new Date(`${Number(year) + 1}-01-01T00:00:00.000Z`)
-
     await connectDB()
     const allPosts: IPost[] = await getProfilePosts(userId, { beenThere: true, tripDate: { $gte: start, $lt: end } }, profileID, true)
 
