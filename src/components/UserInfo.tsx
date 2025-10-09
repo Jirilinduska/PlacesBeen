@@ -15,6 +15,8 @@ import RemoveRedEyeIcon from '@mui/icons-material/RemoveRedEye';
 import HideImageIcon from '@mui/icons-material/HideImage';
 import { borderRadius } from "@/constants/constants"
 import { useUser } from "@clerk/nextjs"
+import { EllipsisText } from "./EllipsisText"
+import { ButtonCopy } from "./ButtonCopy"
 
 type Props = {
     userData: IClerkUser
@@ -120,7 +122,12 @@ export const UserInfo = ({ userData } : Props) => {
 
             <Box display="flex" alignItems="center">
                 <Typography width={ITEM_WIDTH}>UserID:</Typography>
-                <Typography>{user.id}</Typography>
+                <Box display="flex" alignItems="center" justifyContent="space-between" width="100%">
+                    <EllipsisText textValue={user.id} maxWidth={{ xs: 150, sm: "100%" }}/>
+                    <ButtonCopy copyValue={user.id} />
+                </Box>
+                {/* <EllipsisText textValue={user.id} maxWidth={{ xs: 200 }}/> */}
+                {/* <Typography>{user.id}</Typography> */}
             </Box>
 
             <Divider sx={{ my: 1 }} />

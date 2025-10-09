@@ -24,6 +24,7 @@ export default function PostsList({ initialPosts, beenThere, isPublic, userID } 
     const { hasMore, loaderRef, loading, posts } = useInfiniteScroll(initialPosts, userID, beenThere, isPublic)
 
     const isProfile = pathname.includes("profile")
+    const wantsVisitPage = pathname.includes("wants-visit")
     const [viewMode, setViewMode] = useState<ViewMode>("feed")
 
     useEffect(() => {
@@ -37,7 +38,7 @@ export default function PostsList({ initialPosts, beenThere, isPublic, userID } 
       return () => window.removeEventListener("viewModeChanged", updateMode as EventListener)
     }, [])
 
-    if (isProfile && viewMode === "grid") {
+    if (isProfile && viewMode === "grid" && !wantsVisitPage) {
       return (
         <Box
           width="100%"

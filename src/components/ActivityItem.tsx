@@ -18,6 +18,12 @@ export const ActivityItem = ({ data } : { data: IActivityWithID }) => {
             case "resolve_report":
                 value = "Resolved report"
                 break;
+            case "lock_user":
+                value = "Locked user" 
+                break;
+            case "unlock_user":
+                value = "Unlocked user"
+                break;
             default:
                 value = ""
                 break;
@@ -49,6 +55,19 @@ export const ActivityItem = ({ data } : { data: IActivityWithID }) => {
                     fullWidth
                 >
                     Show post
+                </Button> 
+            )
+        }
+        if( (data.activity === "lock_user") || (data.activity === "unlock_user") ) {
+            return (
+                <Button
+                    href={`/profile/${data.lockUserID}`}
+                    size="small"
+                    target="_blank"
+                    variant="outlined"
+                    fullWidth
+                >
+                    User
                 </Button> 
             )
         }

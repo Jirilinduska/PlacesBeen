@@ -8,12 +8,12 @@ export type CreateActivityServiceType =
   | { success: false, errMsg: string }
 
 export async function createActivityService
-(userID: string, activity: ActitivyReason, reportID?: string, postID?: string) 
+(userID: string, activity: ActitivyReason, reportID?: string, postID?: string, lockUserID?: string) 
     : Promise<CreateActivityServiceType>
 {
     try {
         await connectDB()
-        await Activity.create({ userID, activity, reportID, postID })
+        await Activity.create({ userID, activity, reportID, postID, lockUserID })
         return { success: true }
     } catch (error: unknown) {
         const { errMsg } = await handleError(error, {

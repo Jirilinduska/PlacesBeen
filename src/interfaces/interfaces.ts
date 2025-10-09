@@ -97,6 +97,8 @@ export type ActitivyReason =
    | "upload_post" 
    | "report_post"
    | "resolve_report"
+   | "unlock_user"
+   | "lock_user"
 
 export interface IActivity {
     userID: string
@@ -104,6 +106,7 @@ export interface IActivity {
     createdAt: Date
     postID?: string
     reportID?: string
+    lockUserID?: string
 }
 
 export interface IActivityWithID extends IActivity {

@@ -10,7 +10,7 @@ import DoneAllIcon from '@mui/icons-material/DoneAll';
 import { markErrLogAsSolved } from "@/app/actions"
 import { useSnackbar } from "notistack"
 
-const ITEM_WIDHT = 110
+const ITEM_WIDHT = 100
 
 type Props = {
     _id: string;

@@ -5,6 +5,7 @@ import { getPublicIdFromUrl } from "@/lib/cloudinary"
 import { connectDB } from "@/lib/mongo"
 import { UserMongo } from "@/models/UserMongo"
 import { auth, clerkClient } from "@clerk/nextjs/server"
+import { createActivityService } from "./activities"
 
 export type GetUserFromClerkServiceType =
   | { success: true, username: string, imageUrl: string}
@@ -93,12 +94,16 @@ export type SetUserLockServiceType =
 
 export async function setUserLockService(userID: string) : Promise<SetUserLockServiceType> {
     try {
+        const { userId: authUserID } = await auth()
+        if(!authUserID) return { success: false, errMsg: "Unauthorized" }
         const client = await clerkClient()
         const user = await client.users.getUser(userID)
         if(user.locked) {
             await client.users.unlockUser(userID)
+            await createActivityService(authUserID, "unlock_user", "", "", userID)
         } else {
             await client.users.lockUser(userID)
+            await createActivityService(authUserID, "lock_user", "", "", userID)
         }
         return { success: true }
     } catch (error) {
