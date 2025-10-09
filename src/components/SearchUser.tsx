@@ -39,15 +39,17 @@ export const SearchUser = () => {
             size="small"
             sx={{ bgcolor: "gray", borderRadius: borderRadius, width: isFocused ? "200px" : "120px", transition: "width 0.5s ease-in-out" }}
             placeholder="Search user"
-            InputProps={{
-                endAdornment: value && (
-                  <InputAdornment position="end">
+            slotProps={{
+                input: {
+                endAdornment: value && (    
+                    <InputAdornment position="end">
                     <IconButton size="small" onClick={handleClear}>
-                      <ClearIcon fontSize="small" />
+                        <ClearIcon fontSize="small" />
                     </IconButton>
-                  </InputAdornment>
+                    </InputAdornment>
                 ),
-              }}
+                },
+            }}
         />
         {isFocused && (
             <Box 

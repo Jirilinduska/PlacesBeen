@@ -11,6 +11,7 @@ import { TripDate } from "./TripDate"
 import BurstModeIcon from '@mui/icons-material/BurstMode';
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
+import { EllipsisText } from "./EllipsisText"
 
 const style = {
     position: 'absolute',
@@ -180,7 +181,14 @@ export const PostGrid = ({ images, postID, placeTitle, userID, countryCode, coun
                             justifyContent="space-between"
                         >
                             <Box>
-                                <Typography fontWeight={600} fontSize={14} mb={1}>{placeTitle}</Typography>
+                                <Box px={2} mb={1} width="100%">
+                                    <EllipsisText 
+                                        textValue={placeTitle}
+                                        fontSize={14}
+                                        fontBold
+                                        maxWidth={{ xs: "100%" }}
+                                    />
+                                </Box>
                                 <PostLocation 
                                     countryCode={countryCode}
                                     county={county}

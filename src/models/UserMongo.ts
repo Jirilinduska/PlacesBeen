@@ -3,7 +3,6 @@ import { Schema, model, models } from "mongoose"
 
 
 const UserMongoSchema = new Schema<IUserMongo>({
-    isAdmin: { type: Boolean, default: false },
     profileBgImg: { type: String, default: "" },
     userIDClerk: { type: String, required: true },
     isBanned: { type: Boolean, default: false }

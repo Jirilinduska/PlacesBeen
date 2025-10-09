@@ -1,11 +1,11 @@
 "use server"
 
 import { isAdminHelper } from "@/helpers/isAdmin"
-import { ActitivyReason, IPost, ISubTask, ReportReason, ResolveReport, TaskPriority, TaskState } from "@/interfaces/interfaces"
+import { ActitivyReason, IPost, ISubTask, IUserRoles, ReportReason, ResolveReport, TaskPriority, TaskState } from "@/interfaces/interfaces"
 import { CreateActivityServiceType, GetActivitiesServiceType, createActivityService, getActivitiesService } from "@/services/activities"
 import { ChangeAdminTaskStateServiceType, CheckSubTaskServiceType, CreateAdminTaskServerType, CreateSubTaskServiceType, DeleteAdminTaskServiceType, TogglePinnedAdminTaskServiceType, changeAdminTaskStateService, checkSubTaskService, createAdminTaskService, createSubTaskService, deleteAdminTaskService, togglePinnedAdminTaskService } from "@/services/admin-tasks"
 import { DeletePostByAdminServiceType, DeletePostImageAdminServiceType, GetAdminAppSettingsServiceType, GetProfileBackgroundsServiceType, RemoveAdminProfileBgImageServiceType, UploadAdminProfileBgImageServiceType, deletePostByAdminService, deletePostImageByAdminService, getAdminAppSettingsService, getProfileBackgroundsService, removeAdminProfileBgImageService, uploadAdminProfileBgImageService } from "@/services/app-settings"
-import { BanUserServiceType, ChangeImageClerkServiceType, ChangeUsernameClerkServiceType, DeleteUserImgServiceType, GetUserFromClerkServiceType, GetUserNameFromClerkServiceType, SearchUsersFromClerkServiceType, UnbanUserServiceType, banUserService, changeImageClerkService, changeUsernameClerkService, deleteUserImgService, getUserFromClerkService, getUsernameFromClerkService, searchUsersFromClerkService, unbanUserService } from "@/services/clerk"
+import { ChangeImageClerkServiceType, ChangeUsernameClerkServiceType, DeleteUserImgServiceType, GetUserFromClerkServiceType, GetUserNameFromClerkServiceType, SearchUsersFromClerkServiceType, SetUserLockServiceType, SetUserRoleServiceType, changeImageClerkService, changeUsernameClerkService, deleteUserImgService, getUserFromClerkService, getUsernameFromClerkService, searchUsersFromClerkService, setUserLockService, setUserRoleService } from "@/services/clerk"
 import { DeleteImageFromCloudinaryServiceType, deleteImageFromCloudinaryService } from "@/services/cloudinary"
 import { GetErrLogsServiceType, MarkErrLogAsSolvedServiceType, getErrLogsService, logErrorService, markErrLogAsSolvedService } from "@/services/error-logs"
 import { DeletePostServiceType, UpdatePostServiceType, deletePostService, updatePostService } from "@/services/posts"
@@ -30,16 +30,16 @@ export async function changeImageClerk(formData: FormData) : Promise<ChangeImage
     return changeImageClerkService(formData)
 }
 
-export async function banUser(userId: string) : Promise<BanUserServiceType> {
+export async function setUserRole(role: IUserRoles, userId: string) : Promise<SetUserRoleServiceType>{
     const { errorMsg, isAdmin } = await isAdminHelper()
     if(!isAdmin) return { success: false, errMsg: errorMsg! }
-    return banUserService(userId)
+    return setUserRoleService(role, userId)
 }
 
-export async function unbanUser(userId: string) : Promise<UnbanUserServiceType>{
+export async function setUserLock(userId: string) : Promise<SetUserLockServiceType>{
     const { errorMsg, isAdmin } = await isAdminHelper()
     if(!isAdmin) return { success: false, errMsg: errorMsg! }
-    return unbanUserService(userId)
+    return setUserLockService(userId)
 }
 
 export async function searchUsersFromClerk(value: string) : Promise<SearchUsersFromClerkServiceType>{
@@ -105,7 +105,6 @@ export async function getAdminAppSettings() : Promise<GetAdminAppSettingsService
     return await getAdminAppSettingsService()
 }
 
-
 export async function uploadAdminProfileBgImage(base64data: string) : Promise<UploadAdminProfileBgImageServiceType> {
     const { errorMsg, isAdmin } = await isAdminHelper()
     if(!isAdmin) return { success: false, errMsg: errorMsg! }
@@ -158,7 +157,7 @@ export async function deletePostImageByAdmin(imgUrl: string, postID: string) : P
 
 // ========== ADMIN TASKS ==========
 export async function createAdminTask(title: string, description: string, priority: TaskPriority) : Promise<CreateAdminTaskServerType> {
-    const { errorMsg, isAdmin } = await isAdminHelper()
+    const { errorMsg, isAdmin } = await isAdminHelper() 
     if(!isAdmin) return { success: false, errMsg: errorMsg! }
     return await createAdminTaskService(title, description, priority)
 }
@@ -196,8 +195,7 @@ export async function checkSubTask(taskID: string, subTaskID: string) : Promise<
 
 
 
-// ========== ERROR ==========
-// logError(userId, "Něco se rozbilo", { route: "/profile", action: "update" })
+// ========== ERRORS ==========
 export async function logError(...args: Parameters<typeof logErrorService>) {
     await logErrorService(...args)
 }

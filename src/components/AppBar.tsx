@@ -4,9 +4,8 @@ import { Box } from "@mui/material";
 import { useAuth } from "@clerk/nextjs"
 import { UserBadge } from "./UserBadge"
 import { AppNavigation } from "./AppNavigation"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { DrawerUserMenu } from "./DrawerUserMenu"
-import { getUserFromMongo } from "@/app/actions"
 import MenuIcon from '@mui/icons-material/Menu';
 import AppLogo from "./AppLogo"
 
@@ -14,22 +13,7 @@ export const AppBar = () => {
 
     const { userId, isSignedIn } = useAuth()
     const [openMenu, setOpenMenu] = useState(false)
-    const [admin, setAdmin] = useState(false)
-
     const toggleOpen = () => setOpenMenu(prev => !prev)
-
-    useEffect(() => {
-    
-        const fetchUser = async() => {
-            if(!userId) return
-            const result = await getUserFromMongo(userId)
-            if(result.success) {
-                setAdmin(result.isAdmin)
-            }
-        }
-
-        fetchUser()
-    }, [userId])
 
     if(!isSignedIn) return null
 
@@ -65,8 +49,6 @@ export const AppBar = () => {
         <DrawerUserMenu 
             onClose={toggleOpen}
             open={openMenu}
-            userID={userId}
-            isAdmin={admin}
         />
     </Box>
   );

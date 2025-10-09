@@ -1,6 +1,6 @@
 import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
 import { UserInfo } from "@/components/UserInfo"
-import { IClerkUser } from "@/interfaces/interfaces"
+import { IClerkUser, IUserRoles } from "@/interfaces/interfaces"
 import { clerkClient } from "@clerk/nextjs/server"
 import { Typography } from "@mui/material"
 import { notFound } from "next/navigation"
@@ -25,8 +25,10 @@ export default async function AppDashboardUserPage({ params } : Props) {
     const userData: IClerkUser = {
         createdAt: user.createdAt,
         firstName: user.firstName,
+        locked: user.locked,
         id: user.id,
         imageUrl: user.imageUrl,
+        role: user.publicMetadata.role as IUserRoles ?? null,
         lastActiveAt: user.lastActiveAt,
         lastName: user.lastName,
         lastSignInAt: user.lastSignInAt,

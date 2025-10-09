@@ -11,6 +11,7 @@ import { deletePost } from "@/app/actions"
 import { useSnackbar } from "notistack"
 import { TripDate } from "./TripDate"
 import { Stars } from "./Stars"
+import { EllipsisText } from "./EllipsisText"
 
 type Props = {
   data: IPost
@@ -57,8 +58,12 @@ export const Post = ({ data, fullWidth } : Props) => {
           <TripDate tripDate={data.tripDate}/>
         </Box>
 
-        <Box px={2}>
-          <Typography my={2} fontWeight={600}>{data.placeTitle}</Typography>
+        <Box px={2} my={2} fontWeight={600} width="100%">
+          <EllipsisText 
+            textValue={data.placeTitle}
+            fontBold
+            maxWidth={{ xs: "100%" }}
+          />
         </Box>
 
         {data.images.length > 0 && <PostImages images={data.images} height="400px" /> }

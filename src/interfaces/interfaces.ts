@@ -90,7 +90,6 @@ export interface IReport extends INewReport {
 export interface IUserMongo {
     userIDClerk: string
     profileBgImg: string
-    isAdmin: boolean
     isBanned: boolean
 }
 
@@ -126,14 +125,17 @@ export type ISearchClerkUsers = {
     imageUrl: string
 }
 
+export type IUserRoles = "admin" | "subadmin" | "user"
+
 export type IClerkUser = {
     id: string
-    // banned: boolean
+    locked: boolean
     createdAt: number
     lastSignInAt: number | null
     imageUrl: string
     username: string | null
     firstName: string | null
+    role: IUserRoles | null
     lastName: string | null
     lastActiveAt: number | null
 }

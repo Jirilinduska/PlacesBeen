@@ -1,10 +1,13 @@
 "use client"
 
 import { Box, Tooltip, Typography } from "@mui/material"
-import BlockIcon from '@mui/icons-material/Block';
+import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
+import RemoveRedEyeIcon from '@mui/icons-material/RemoveRedEye';
 import { borderRadius } from "@/constants/constants"
 import { useRouter } from "next/navigation"
 import { TimeAgo } from "./TimeAgo"
+import { IUserRoles } from "@/interfaces/interfaces"
+import BlockIcon from '@mui/icons-material/Block';
 
 type Props = {
     username: string
@@ -13,9 +16,29 @@ type Props = {
     lastActiveAt: number | null
     showLastTimeActive?: boolean
     redirectTo: "profile" | "userinfo"
+    userRole: IUserRoles | null
+    locked: boolean
 }
 
-export const UserItem = ({ username, imgUrl, userIDClerk, lastActiveAt, showLastTimeActive, redirectTo } : Props) => {
+
+const adminIcon = (role: IUserRoles) => {
+    if(role === "admin") {
+        return (
+            <Tooltip title="Admin">
+                <AdminPanelSettingsIcon />
+            </Tooltip>
+        )
+    }
+    if(role === "subadmin") {
+        return (
+            <Tooltip title="SubAdmin">
+                <RemoveRedEyeIcon />
+            </Tooltip>
+        )
+    }
+}
+
+export const UserItem = ({ username, imgUrl, userIDClerk, lastActiveAt, showLastTimeActive, redirectTo, userRole, locked } : Props) => {
 
     const router = useRouter()
 
@@ -57,6 +80,12 @@ export const UserItem = ({ username, imgUrl, userIDClerk, lastActiveAt, showLast
                     <TimeAgo date={new Date(lastActiveAt)}/>
                 </Box>
             }
+            <Box display="flex" alignItems="center" gap={2}>
+                {locked
+                    ? <Tooltip title="Locked"><BlockIcon color="error" /></Tooltip>
+                    : <>{userRole && adminIcon(userRole)}</>
+                }
+            </Box>
 
         </Box>
 

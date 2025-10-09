@@ -54,6 +54,11 @@ export const DrawerAddPlace = ({ onClose, open } : Props) => {
                     error={state.error === "placeTitle"} 
                     label="Trip title" 
                     fullWidth 
+                    slotProps={{
+                        input: {
+                          inputProps: { maxLength: 50 }, 
+                        },
+                    }}
                     helperText={state.error === "placeTitle" ? "Please enter trip title" : ""}
                     onChange={(e) => {
                         setNewPlaceData((prev) => ({...prev, placeTitle: e.target.value}))

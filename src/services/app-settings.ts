@@ -1,10 +1,11 @@
 import { handleError } from "@/helpers/handleError"
-import { IAppSettings } from "@/interfaces/interfaces"
+import { IAppSettings, IUserRoles } from "@/interfaces/interfaces"
 import cloudinary from "@/lib/cloudinary"
 import { connectDB } from "@/lib/mongo"
 import { AppSettings } from "@/models/AppSettings"
 import { deleteImageFromCloudinaryService, deleteMultipleImagesFromCloudinaryService } from "./cloudinary"
 import { Post } from "@/models/Post"
+import { clerkClient } from "@clerk/nextjs/server"
 
 
 export type GetAdminAppSettingsServiceType =
@@ -152,5 +153,3 @@ export async function deletePostImageByAdminService(imgUrl: string, postID: stri
         return { success: false, errMsg }
     }
 }
-
-

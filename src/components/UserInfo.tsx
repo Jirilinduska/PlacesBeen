@@ -1,16 +1,20 @@
 "use client";
 
-import { Box, Divider, Typography } from "@mui/material"
-import { useEffect, useState } from "react"
-import { ButtonBanUser } from "./ButtonBanUser"
+import { Box, Divider, IconButton, Tooltip, Typography } from "@mui/material"
+import { useState } from "react"
 import { useSnackbar } from "notistack"
-import { IClerkUser } from "@/interfaces/interfaces"
+import { IClerkUser, IUserRoles } from "@/interfaces/interfaces"
 import { TimeAgo } from "./TimeAgo"
 import BlockIcon from '@mui/icons-material/Block';
 import DeleteForeverIcon from '@mui/icons-material/DeleteForever';
-import { deleteUserByAdmin, deleteUserImgByAdmin, getUserFromMongo } from "@/app/actions"
+import { deleteUserByAdmin, deleteUserImgByAdmin, getUserFromMongo, setUserLock, setUserRole } from "@/app/actions"
 import { useRouter } from "next/navigation"
 import { ButtonWithModal } from "./ButtonWithModal"
+import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium'; 
+import RemoveRedEyeIcon from '@mui/icons-material/RemoveRedEye';
+import HideImageIcon from '@mui/icons-material/HideImage';
+import { borderRadius } from "@/constants/constants"
+import { useUser } from "@clerk/nextjs"
 
 type Props = {
     userData: IClerkUser
@@ -20,15 +24,27 @@ const ITEM_WIDTH = 100
 
 export const UserInfo = ({ userData } : Props) => {
 
+    const { user: userAuth } = useUser()
     const { enqueueSnackbar } = useSnackbar()
     const router = useRouter()
 
     const [user, setUser] = useState<IClerkUser>(userData)
-    const [isBanned, setIsBanned] = useState<boolean | null>(null)
     const [loading, setLoading] = useState(false)
 
-    const handleSetBan = (newValue: boolean) => {
-        setUser((prev) => ({...prev, banned: newValue}))
+    const handleSetLock = async() => {
+        setLoading(true)
+        const message = user.locked
+            ? `${user.username} has been unlocked.`
+            : `${user.username} has been locked.`
+        
+        const result = await setUserLock(user.id)
+        if(result.success) {
+            setUser((prev) => ({...prev, locked: !prev.locked}))
+            enqueueSnackbar(message, { variant: "success" })
+        } else {
+            enqueueSnackbar(result.errMsg, { variant: "error" })
+        }
+        setLoading(false)
     }
 
     const handleDeleteImage = async() => {
@@ -54,17 +70,19 @@ export const UserInfo = ({ userData } : Props) => {
         setLoading(false)
     }
 
-    useEffect(() => {
-        const fetchIsBanned = async () => {
-            const result = await getUserFromMongo(userData.id)
-            if(result.success) {
-                setIsBanned(result.isBanned)
-            } else {
-                enqueueSnackbar(result.errMsg, { variant: "error" })
-            }
+    const handleUserRole = async(newRole: IUserRoles, userID: string) => {
+        setLoading(true)
+        const result = await setUserRole(newRole, userID)
+        if(result.success) {
+            setUser((prev) => ({...prev, role: newRole }))
+            enqueueSnackbar("Saved", { variant: "success" })
+        } else {
+            enqueueSnackbar(result.errMsg, { variant: "error" })
         }
-        fetchIsBanned()
-    }, [])
+        setLoading(false)
+    }
+
+    if(!userAuth) return null
 
   return (
     <Box>
@@ -81,14 +99,21 @@ export const UserInfo = ({ userData } : Props) => {
             </Box>
 
             <Box>
-                <ButtonBanUser isBanned={isBanned} handleSetBan={handleSetBan} userID={user.id} />
+                {user.role !== "user" && 
+                    <Box p={1} boxShadow={3} borderRadius={borderRadius} bgcolor="mintcream" width={100}>
+                        <Typography textAlign="center" fontWeight={600} fontSize={12}>
+                            {user.role === "admin" && "Admin" }
+                            {user.role === "subadmin" && "Sub Admin" }
+                        </Typography>
+                    </Box>
+                }
             </Box>
         </Box>
 
         <Box mb={4}>
             <Box display="flex" alignItems="center">
                 <Typography width={ITEM_WIDTH}>Status:</Typography>
-                <Typography color={isBanned ? "error" : "success"}>{isBanned ? "Banned" : "Active"}</Typography>
+                <Typography fontWeight={600} color={user.locked ? "error" : "success"}>{user.locked ? "Locked" : "Active"}</Typography>
             </Box>
 
             <Divider sx={{ my: 1 }} />
@@ -136,23 +161,69 @@ export const UserInfo = ({ userData } : Props) => {
             <Divider sx={{ my: 1 }} />
         </Box>
 
-        <Box display="flex" alignItems={{ xs: "start", md: "center" }} flexDirection={{ xs: "column", md: "row" }} gap={2}>
+        <Box display="flex" alignItems="center" gap={1}>
+            {!user.locked && 
+                <>
+                    <Tooltip title={user.role === "admin" ? "Remove admin rights" : "Give admin rights"}>
+                        <IconButton
+                            disabled={userAuth.publicMetadata.role === "subadmin"}
+                            onClick={() => {
+                                if(user.role === "admin") {
+                                    handleUserRole("user", user.id)
+                                } else {
+                                    handleUserRole("admin", user.id)
+                                }
+                            }}
+                        >
+                            <WorkspacePremiumIcon color={user.role === "admin" ? "error" : "success"} />
+                        </IconButton>
+                    </Tooltip> 
 
-            <ButtonWithModal 
+                    <Tooltip title={user.role === "subadmin" ? "Remove subadmin rights" : "Give subadmin rights"}>
+                        <IconButton
+                            disabled={userAuth.publicMetadata.role === "subadmin"}
+                            onClick={() => {
+                                if(user.role === "subadmin") {
+                                    handleUserRole("user", user.id)
+                                } else {
+                                    handleUserRole("subadmin", user.id)
+                                }
+                            }}
+                        >
+                            <RemoveRedEyeIcon color={user.role === "subadmin" ? "error" : "success"} />
+                        </IconButton>
+                    </Tooltip> 
+                </>
+            }
+
+
+            <ButtonWithModal
+                btnTitle={user.locked ? "Unlock user" : "Lock user"}
+                color={user.locked ? "success" : "error"}
+                modalTitle={user.locked ? "Unlock user?" : "Lock user"}
+                iconButton
+                loading={loading}
+                icon={<BlockIcon />}
+                onDelete={handleSetLock}
+            />
+
+            <ButtonWithModal
                 btnTitle="Delete profile image"
+                iconButton
                 modalTitle="Delete user's profile image?"
                 onDelete={handleDeleteImage}
                 loading={loading}
-                icon={<DeleteForeverIcon/>}
+                icon={<HideImageIcon/>}
                 color="error"
             />
 
-            <ButtonWithModal 
+            <ButtonWithModal
                 btnTitle="Delete user"
                 modalTitle="Delete user?"
+                iconButton
                 onDelete={handleDeleteUser}
                 loading={loading}
-                icon={<BlockIcon/>}
+                icon={<DeleteForeverIcon/>}
                 color="error"
             />
 

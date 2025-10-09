@@ -13,6 +13,7 @@ import { Post } from "@/models/Post"
 import { auth } from "@clerk/nextjs/server"
 import { Box, Divider, Typography } from "@mui/material"
 import { notFound } from "next/navigation"
+import { EllipsisText } from "@/components/EllipsisText"
 
 type Props = {
     params: Promise<{ postID: string }>
@@ -61,8 +62,15 @@ export default async function PostPage({ params } : Props) {
                 }
             </Box>
 
-            <Box display="flex" alignItems={{ xs: "start", md: "center" }} justifyContent="space-between" flexDirection={{ xs: "column-reverse", md: "row" }} gap={{ xs: 2, md: 0 }}>
-                <Typography fontSize={16} fontWeight={600}>{post.placeTitle}</Typography>
+            <Box width="100%" display="flex" alignItems={{ xs: "start", md: "center" }} justifyContent="space-between" flexDirection={{ xs: "column-reverse", md: "row" }} gap={{ xs: 2, md: 0 }}>
+                <Box width="100%">
+                    <EllipsisText 
+                        textValue={post.placeTitle}
+                        fontSize={16}
+                        fontBold
+                        maxWidth={{ xs: "100%" }}
+                    />
+                </Box>
                 <UserBadge 
                     userID={post.userID} 
                     county={post.county}

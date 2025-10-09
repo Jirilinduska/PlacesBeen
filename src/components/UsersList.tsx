@@ -1,6 +1,6 @@
 "use client";
 
-import { IClerkUser } from "@/interfaces/interfaces"
+import { IClerkUser, IUserRoles } from "@/interfaces/interfaces"
 import { Box, Button, TextField } from "@mui/material"
 import { useState } from "react"
 import { UserItem } from "./UserItem"
@@ -75,6 +75,8 @@ export const UsersList = ({ initialUsers, inputUserIDClerk, inputUserIDMongo, in
                     lastActiveAt={x.lastActiveAt}
                     showLastTimeActive={showLastTimeActive}
                     redirectTo={redirectTo}
+                    userRole={x.role}
+                    locked={x.locked}
                 />
                 )
             })}

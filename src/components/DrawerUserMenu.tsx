@@ -7,26 +7,40 @@ import DynamicFeedIcon from '@mui/icons-material/DynamicFeed';
 import SettingsIcon from '@mui/icons-material/Settings';
 import LogoutIcon from "@mui/icons-material/Logout"
 import Link from "next/link";
-import { useClerk } from "@clerk/nextjs"
+import { useClerk, useUser } from "@clerk/nextjs"
 import ExploreIcon from '@mui/icons-material/Explore';
 import PlaceIcon from '@mui/icons-material/Place';
 import AppLogo from "./AppLogo"
 import SignalCellularAltIcon from '@mui/icons-material/SignalCellularAlt';
 import SpaceDashboardIcon from '@mui/icons-material/SpaceDashboard';
 import { useIsMobile } from "@/hooks/useIsMobile"
-import GroupIcon from '@mui/icons-material/Group';
+import { useEffect, useState } from "react"
+import { IUserRoles } from "@/interfaces/interfaces"
 
 type Props = {
     open: boolean
     onClose: () => void
-    userID: string
-    isAdmin: boolean
 }
 
-export const DrawerUserMenu = ({ open, onClose, userID, isAdmin } : Props) => {
+export const DrawerUserMenu = ({ open, onClose } : Props) => {
 
     const { signOut } = useClerk()
     const isMobile = useIsMobile()
+    const { user } = useUser()
+
+    const [admin, setAdmin] = useState(false)
+
+    useEffect(() => {
+        if(!user) return 
+        const role = user.publicMetadata.role as IUserRoles | undefined
+        if ((role === "admin") || (role === "subadmin")) {
+            setAdmin(true)
+          } else {
+            setAdmin(false)
+          }
+    }, [user])
+
+    if(!user) return null
 
   return (
     <Drawer anchor="right" open={open} onClose={onClose}>
@@ -50,7 +64,7 @@ export const DrawerUserMenu = ({ open, onClose, userID, isAdmin } : Props) => {
             {!isMobile && 
                 <>
                     <Link 
-                        href={`/profile/${userID}`}
+                        href={`/profile/${user.id}`}
                         onClick={onClose}
                         className="flex items-center gap-3 p-2 cursor-pointer text-white hover:bg-gray-600 hover:rounded-lg"
                     >
@@ -80,7 +94,7 @@ export const DrawerUserMenu = ({ open, onClose, userID, isAdmin } : Props) => {
 
 
             <Link 
-                href={`/profile/${userID}/been`}
+                href={`/profile/${user.id}/been`}
                 onClick={onClose}
                 className="flex items-center gap-3 p-2 cursor-pointer text-white hover:bg-gray-600 hover:rounded-lg"
             >
@@ -89,7 +103,7 @@ export const DrawerUserMenu = ({ open, onClose, userID, isAdmin } : Props) => {
             </Link>
 
             <Link 
-                href={`/profile/${userID}/wants-visit`}
+                href={`/profile/${user.id}/wants-visit`}
                 onClick={onClose}
                 className="flex items-center gap-3 p-2 cursor-pointer text-white hover:bg-gray-600 hover:rounded-lg"
             >
@@ -98,7 +112,7 @@ export const DrawerUserMenu = ({ open, onClose, userID, isAdmin } : Props) => {
             </Link>          
 
             <Link 
-                href={`/profile/${userID}/stats`}
+                href={`/profile/${user.id}/stats`}
                 onClick={onClose}
                 className="flex items-center gap-3 p-2 cursor-pointer text-white hover:bg-gray-600 hover:rounded-lg"
             >
@@ -109,7 +123,7 @@ export const DrawerUserMenu = ({ open, onClose, userID, isAdmin } : Props) => {
             <Divider sx={{ my: 2, borderColor: "rgba(255,255,255,0.3)" }} />
 
             {/* ADMIN BUTTON */}
-            {isAdmin && (
+            {admin && (
                 <Link 
                     href="/app-dashboard"
                     onClick={onClose}
@@ -121,7 +135,7 @@ export const DrawerUserMenu = ({ open, onClose, userID, isAdmin } : Props) => {
             )}
 
             <Link 
-                href={`/profile/${userID}/settings`}
+                href={`/profile/${user.id}/settings`}
                 onClick={onClose}
                 className="flex items-center gap-3 p-2 mb-2 cursor-pointer text-white hover:bg-gray-600 hover:rounded-lg"
             >

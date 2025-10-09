@@ -1,9 +1,8 @@
-import { auth } from "@clerk/nextjs/server"
-import { notFound } from "next/navigation"
-import { getUserFromMongo } from "../actions"
+
+import { redirect } from "next/navigation"
 import { Box } from "@mui/material"
 import AppDashboardNav from "@/components/AppDashboardNav"
-import { requireAuth } from "@/helpers/requireAuth"
+import { isAdminHelper } from "@/helpers/isAdmin"
 
 type Props = {
     children: React.ReactNode
@@ -11,10 +10,9 @@ type Props = {
 
 export default async function AppDashboardLayout({ children } : Props ) {
 
-    const userId = await requireAuth()
-    const result = await getUserFromMongo(userId)
-    if(!result.success) return notFound() // TODO
-    if(!result.isAdmin) return notFound() // TODO
+    const { isAdmin } = await isAdminHelper(true)
+    // TODO - tady ne redirect, ale notfound()
+    if(!isAdmin) redirect("/")
 
   return (
     <Box bgcolor="white" minHeight="100vh" py={16}>

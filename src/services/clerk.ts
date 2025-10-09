@@ -1,6 +1,6 @@
 import { deleteImageFromCloudinary } from "@/app/actions"
 import { handleError } from "@/helpers/handleError"
-import { ISearchClerkUsers } from "@/interfaces/interfaces"
+import { ISearchClerkUsers, IUserRoles } from "@/interfaces/interfaces"
 import { getPublicIdFromUrl } from "@/lib/cloudinary"
 import { connectDB } from "@/lib/mongo"
 import { UserMongo } from "@/models/UserMongo"
@@ -86,73 +86,31 @@ export async function getUsernameFromClerkService(userID: string) : Promise<GetU
     }
 }
 
-export type BanUserServiceType =
+
+export type SetUserLockServiceType =
   | { success: true }
   | { success: false, errMsg: string }
 
-export async function banUserService(userID: string) : Promise<BanUserServiceType> {
+export async function setUserLockService(userID: string) : Promise<SetUserLockServiceType> {
     try {
-
-        // const client = await clerkClient()
-        // const userClerk = await client.users.getUser(userID)
-
-        // if(!userClerk) {
-        //     throw new Error("User not found in clerk database")  
-        // }
-
-        await connectDB()
-
-        const userMongoDB = await UserMongo.findOne({ userIDClerk: userID })
-        if(!userMongoDB) {
-            throw new Error("User not found in mongo database")
+        const client = await clerkClient()
+        const user = await client.users.getUser(userID)
+        if(user.locked) {
+            await client.users.unlockUser(userID)
+        } else {
+            await client.users.lockUser(userID)
         }
-
-        // await client.users.banUser(userID)
-        userMongoDB.isBanned = true
-        await userMongoDB.save()
         return { success: true }
-    } catch (error: unknown) {
+    } catch (error) {
         const { errMsg } = await handleError(error, {
-            action: "Ban User",        
-            component: "banUserService()",
+            action: "Set User Lock",        
+            component: "setUserLockService()",
             input: { userID }
         })
         return { success: false, errMsg }
     }
 }
 
-export type UnbanUserServiceType =
-  | { success: true }
-  | { success: false, errMsg: string }
-
-export async function unbanUserService(userID: string) : Promise<UnbanUserServiceType> {
-    try {
-        // const client = await clerkClient()
-        // const userClerk = await client.users.getUser(userID)
-
-        // if(!userClerk) {
-        //     throw new Error("User not found in clerk database")  
-        // }
-
-        await connectDB()
-        const userMongoDB = await UserMongo.findOne({ userIDClerk: userID })
-        if(!userMongoDB) {
-            throw new Error("User not found in mongo database")
-        }
-
-        // await client.users.unbanUser(userID)
-        userMongoDB.isBanned = false
-        await userMongoDB.save()
-        return { success: true }
-    } catch (error: unknown) {
-        const { errMsg } = await handleError(error, {
-            action: "Unban User",        
-            component: "unbanUserService()",
-            input: { userID }
-        })
-        return { success: false, errMsg }
-    }
-}
 
 export type ChangeUsernameClerkServiceType =
   | { success: true }
@@ -233,6 +191,27 @@ export async function deleteUserImgService(userIdToDelete: string) : Promise<Del
             action: "Delete user profile image",        
             component: "deleteUserImgService()",
             input: { userIdToDelete }
+        })
+        return { success: false, errMsg }
+    }
+}
+
+export type SetUserRoleServiceType =
+  | { success: true }
+  | { success: false, errMsg: string }
+
+export async function setUserRoleService(role: IUserRoles, userId: string) : Promise<SetUserRoleServiceType> {
+    try {
+        const client = await clerkClient()
+        await client.users.updateUser(userId, {
+            publicMetadata: { role }
+        })
+        return { success: true }
+    } catch (error: unknown) {
+        const { errMsg } = await handleError(error, {
+            action: "Set user role",
+            component: "setUserRoleService()",
+            input: { role, userId }
         })
         return { success: false, errMsg }
     }
