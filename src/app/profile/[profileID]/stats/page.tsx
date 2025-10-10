@@ -1,4 +1,4 @@
-import { ProfileStatsItem } from "@/components/ProfileStatsItem"
+import { StatsItem } from "@/components/StatsItem"
 import { IPost } from "@/interfaces/interfaces"
 import { connectDB } from "@/lib/mongo"
 import { Post } from "@/models/Post"
@@ -53,13 +53,13 @@ export default async function ProfileStatsPage({ params } : Props) {
         <Box my={4}>
 
           <Box display="flex" alignItems="center" gap={{ xs: 2, sm: 4 }} mb={{ xs: 2, sm: 4 }} flexDirection={{ xs: "column", sm: "row" }}>
-            <ProfileStatsItem 
+            <StatsItem 
               icon={<CalendarMonthIcon />}
               mainTitle={new Date(user.createdAt).toLocaleDateString()}
               subTitle="Joined on"
               color="blue"
             />
-            <ProfileStatsItem 
+            <StatsItem 
               icon={<AccessTimeIcon />}
               mainTitle={`${dayjs().diff(user.createdAt, "day")} days`}
               subTitle="Member for"
@@ -68,14 +68,14 @@ export default async function ProfileStatsPage({ params } : Props) {
           </Box>
 
           <Box display="flex" alignItems="center" gap={{ xs: 2, sm: 4 }} mb={{ xs: 2, sm: 4 }} flexDirection={{ xs: "column", sm: "row" }}>
-            <ProfileStatsItem 
+            <StatsItem 
               icon={<DynamicFeedIcon />}
               mainTitle={allPostsCount.toString()}
               subTitle="Posts"
               href={`/profile/${profileID}`}
               color="green"
             />
-            <ProfileStatsItem 
+            <StatsItem 
               icon={<EmojiEventsIcon />}
               mainTitle="0"
               subTitle="Achievements"
@@ -85,14 +85,14 @@ export default async function ProfileStatsPage({ params } : Props) {
           </Box>
 
           <Box display="flex" alignItems="center" gap={{ xs: 2, sm: 4 }} mb={{ xs: 2, sm: 4 }} flexDirection={{ xs: "column", sm: "row" }}>
-            <ProfileStatsItem 
+            <StatsItem 
               icon={<PushPinIcon />}
               mainTitle={postsBeenCount.toString()}
               subTitle="Visited places"
               href={`/profile/${profileID}/been`}
               color="orange"
             />
-            <ProfileStatsItem 
+            <StatsItem 
               icon={<LocationPinIcon />}
               mainTitle={postsWantVisitCount.toString()}
               subTitle="Places to visit"

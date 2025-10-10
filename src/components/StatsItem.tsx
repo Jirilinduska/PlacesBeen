@@ -1,16 +1,12 @@
+"use client"
+
 import { borderRadius } from "@/constants/constants"
-import { Box, Typography } from "@mui/material"
+import { Box, Skeleton, Typography, keyframes } from "@mui/material"
 import Link from "next/link"
+import HourglassEmptyIcon from '@mui/icons-material/HourglassEmpty';
+import { ButtonCopy } from "./ButtonCopy"
 
 type Color = "pink" | "blue" | "green" | "orange" | "purple" | "teal" | "yellow" | "red" | "cyan" | "lime"
-
-type Props = {
-    icon: React.ReactNode
-    mainTitle: string
-    subTitle: string
-    href?: string
-    color: Color
-}
 
 const handleProfileStatsItemColor = (color: Color) => {
     let bgColor = "";
@@ -66,7 +62,25 @@ const handleProfileStatsItemColor = (color: Color) => {
     return { bgColor, textColor }
 }
 
-export const ProfileStatsItem = ({ icon, mainTitle, subTitle, href, color } : Props) => {
+type Props = {
+    icon?: React.ReactNode
+    mainTitle?: string
+    subTitle?: string
+    href?: string
+    color: Color
+    loading?: boolean
+    itemWidth?: string | number
+    copyIcon?: boolean
+    copyValue?: string
+    fontSizeSubtitle?: number
+}
+
+const spin = keyframes({
+  "0%": { transform: "rotate(0deg)" },
+  "100%": { transform: "rotate(360deg)" },
+})
+
+export const StatsItem = ({ icon, mainTitle, subTitle, href, color, loading, itemWidth = "230px", copyIcon, copyValue, fontSizeSubtitle = 14 } : Props) => {
 
     const colors = handleProfileStatsItemColor(color)
 
@@ -75,13 +89,14 @@ export const ProfileStatsItem = ({ icon, mainTitle, subTitle, href, color } : Pr
           sx={{
             display: "flex",
             alignItems: "center",
+            justifyContent: copyIcon ? "space-between" : "",
             gap: 2,
             backgroundColor: "#fff",
             borderRadius: borderRadius,
             boxShadow: 3,
             px: 2,
             py: 1.5,
-            width: "200px",
+            width: itemWidth,
             transition: "all 0.2s ease",
             cursor: href ? "pointer" : "default",
             "&:hover": href
@@ -102,19 +117,26 @@ export const ProfileStatsItem = ({ icon, mainTitle, subTitle, href, color } : Pr
               borderRadius: "12px",
               backgroundColor: colors.bgColor,
               color: colors.textColor,
+              animation: loading ? `${spin} 2s linear infinite` : "none"
             }}
           >
-            {icon}
+            {loading ? <HourglassEmptyIcon /> : icon}
           </Box>
     
           <Box>
-            <Typography fontSize={18} fontWeight="bold">
-              {mainTitle}
-            </Typography>
-            <Typography fontSize={14} variant="body2" color="text.secondary">
-              {subTitle}
-            </Typography>
+            {loading
+              ? <Skeleton variant="text" width={50} sx={{ fontSize: 18 }} />
+              : <Typography fontSize={18} fontWeight="bold">{mainTitle}</Typography>
+            }
+
+            {loading
+              ? <Skeleton variant="text" width={100} sx={{ fontSize: 14 }} />
+              : <Typography fontSize={fontSizeSubtitle} variant="body2" color="text.secondary">{subTitle}</Typography>
+            }
+            
           </Box>
+
+          {copyIcon && copyValue && <ButtonCopy copyValue={copyValue} />}
         </Box>
       )
     

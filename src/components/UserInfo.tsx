@@ -4,27 +4,42 @@ import { Box, Divider, IconButton, Tooltip, Typography } from "@mui/material"
 import { useState } from "react"
 import { useSnackbar } from "notistack"
 import { IClerkUser, IUserRoles } from "@/interfaces/interfaces"
-import { TimeAgo } from "./TimeAgo"
-import BlockIcon from '@mui/icons-material/Block';
 import DeleteForeverIcon from '@mui/icons-material/DeleteForever';
-import { deleteUserByAdmin, deleteUserImgByAdmin, getUserFromMongo, setUserLock, setUserRole } from "@/app/actions"
+import { deleteUserByAdmin, deleteUserImgByAdmin, setUserLock, setUserRole } from "@/app/actions"
 import { useRouter } from "next/navigation"
 import { ButtonWithModal } from "./ButtonWithModal"
 import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium'; 
 import RemoveRedEyeIcon from '@mui/icons-material/RemoveRedEye';
 import HideImageIcon from '@mui/icons-material/HideImage';
-import { borderRadius } from "@/constants/constants"
 import { useUser } from "@clerk/nextjs"
-import { EllipsisText } from "./EllipsisText"
-import { ButtonCopy } from "./ButtonCopy"
+import { StatsItem } from "./StatsItem"
+import LockOutlineIcon from '@mui/icons-material/LockOutline'; // Locked
+import LockOpenIcon from '@mui/icons-material/LockOpen'; // Unlocked
+import LightbulbIcon from '@mui/icons-material/Lightbulb';
+import dayjs from "dayjs"
+import relativeTime from "dayjs/plugin/relativeTime";
+import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
+import AccessTimeIcon from '@mui/icons-material/AccessTime';
+import EmojiPeopleIcon from '@mui/icons-material/EmojiPeople';
+import SettingsAccessibilityIcon from '@mui/icons-material/SettingsAccessibility';
+
+const handleRoleText = (role: IUserRoles | null) => {
+    if(role === "user") return 
+    if(role === "admin") {
+        return { text: "Admin", icon: <WorkspacePremiumIcon /> }
+    }
+    if(role === "subadmin") {
+        return { text: "Sub Admin", icon: <RemoveRedEyeIcon/> }
+    }
+}
 
 type Props = {
     userData: IClerkUser
 }
 
-const ITEM_WIDTH = 100
-
 export const UserInfo = ({ userData } : Props) => {
+
+    dayjs.extend(relativeTime)
 
     const { user: userAuth } = useUser()
     const { enqueueSnackbar } = useSnackbar()
@@ -32,6 +47,8 @@ export const UserInfo = ({ userData } : Props) => {
 
     const [user, setUser] = useState<IClerkUser>(userData)
     const [loading, setLoading] = useState(false)
+
+    const roleInfo = handleRoleText(user.role)
 
     const handleSetLock = async() => {
         setLoading(true)
@@ -88,85 +105,88 @@ export const UserInfo = ({ userData } : Props) => {
 
   return (
     <Box>
-        <Box display="flex" alignItems="center" justifyContent="space-between" mb={2}>
+        <Box display="flex" alignItems="center" mb={2}>
             <Box display="flex" gap={2} alignItems="center">
-                <Box height={50} width={50}>
+                <Box height={80} width={80}>
                     <img
                         className="w-full h-full rounded-full"
                         alt={user.username || ""}
                         src={user.imageUrl || "/images/default_avatar.png"}
                     />
                 </Box>
-                <Typography fontWeight={600}>{user.username || "No Username"}</Typography>
-            </Box>
-
-            <Box>
-                {user.role !== "user" && 
-                    <Box p={1} boxShadow={3} borderRadius={borderRadius} bgcolor="mintcream" width={100}>
-                        <Typography textAlign="center" fontWeight={600} fontSize={12}>
-                            {user.role === "admin" && "Admin" }
-                            {user.role === "subadmin" && "Sub Admin" }
-                        </Typography>
-                    </Box>
-                }
+                <Typography fontWeight={600} fontSize={16}>{user.username || "No Username"}</Typography>
             </Box>
         </Box>
+
+        <Box mb={4} display="flex" alignItems="center" gap={2}>
+            <StatsItem
+                color="red"
+                href=""
+                icon={<Typography fontSize={24}>🆔</Typography>}
+                itemWidth="350px"
+                mainTitle="User ID"
+                subTitle={user.id}
+                copyIcon
+                copyValue={user.id}
+                fontSizeSubtitle={10}
+            />
+        </Box>
+
 
         <Box mb={4}>
-            <Box display="flex" alignItems="center">
-                <Typography width={ITEM_WIDTH}>Status:</Typography>
-                <Typography fontWeight={600} color={user.locked ? "error" : "success"}>{user.locked ? "Locked" : "Active"}</Typography>
+
+            <Box display="flex" alignItems="center" gap={{ xs: 2, sm: 4 }} mb={{ xs: 2, sm: 4 }} flexDirection={{ xs: "column", sm: "row" }}>
+                <StatsItem
+                    color={user.locked ? "red" : "green"}
+                    icon={user.locked ? <LockOutlineIcon/> : <LightbulbIcon/>}
+                    mainTitle={user.locked ? "Locked" : "Active"}
+                    subTitle="Status"
+                />
+
+                {user.role !== "user" && 
+                    <StatsItem
+                        color="teal"
+                        icon={roleInfo?.icon}
+                        mainTitle={roleInfo?.text}
+                        subTitle="Role"
+                    />
+                }
             </Box>
 
-            <Divider sx={{ my: 1 }} />
+            <Box display="flex" alignItems="center" gap={{ xs: 2, sm: 4 }} mb={{ xs: 2, sm: 4 }} flexDirection={{ xs: "column", sm: "row" }}>
+                <StatsItem 
+                    icon={<EmojiPeopleIcon />}
+                    mainTitle={user.firstName || "___"}
+                    subTitle="First name"
+                    color="orange"
+                />
 
-            <Box display="flex" alignItems="center">
-                <Typography width={ITEM_WIDTH}>UserID:</Typography>
-                <Box display="flex" alignItems="center" justifyContent="space-between" width="100%">
-                    <EllipsisText textValue={user.id} maxWidth={{ xs: 150, sm: "100%" }}/>
-                    <ButtonCopy copyValue={user.id} />
-                </Box>
-                {/* <EllipsisText textValue={user.id} maxWidth={{ xs: 200 }}/> */}
-                {/* <Typography>{user.id}</Typography> */}
+                <StatsItem 
+                    icon={<SettingsAccessibilityIcon />}
+                    mainTitle={user.lastName || "___"}
+                    subTitle="Last name"
+                    color="purple"
+                />
             </Box>
 
-            <Divider sx={{ my: 1 }} />
+            <Box display="flex" alignItems="center" gap={{ xs: 2, sm: 4 }} mb={{ xs: 2, sm: 4 }} flexDirection={{ xs: "column", sm: "row" }}>
+                <StatsItem 
+                    icon={<CalendarMonthIcon />}
+                    mainTitle={new Date(user.createdAt).toLocaleDateString()}
+                    subTitle="Joined on"
+                    color="blue"
+                />
 
-            <Box display="flex" alignItems="center">
-                <Typography width={ITEM_WIDTH}>First name:</Typography>
-                <Typography>{user.firstName}</Typography>
+                <StatsItem 
+                    icon={<AccessTimeIcon />}
+                    mainTitle={`${dayjs().diff(user.createdAt, "day")} days`}
+                    subTitle="Member for"
+                    color="cyan"
+                />
             </Box>
-
-            <Divider sx={{ my: 1 }} />
-
-            <Box display="flex" alignItems="center">
-                <Typography width={ITEM_WIDTH}>Last name:</Typography>
-                <Typography>{user.lastName}</Typography>
-            </Box>
-
-            <Divider sx={{ my: 1 }} />
-
-            <Box display="flex" alignItems="center">
-                <Typography width={ITEM_WIDTH}>Created:</Typography>
-                {user.createdAt && <TimeAgo date={new Date(user.createdAt)}/>}
-            </Box>
-
-            <Divider sx={{ my: 1 }} />
-
-            <Box display="flex" alignItems="center">
-                <Typography width={ITEM_WIDTH}>Last active:</Typography>
-                {user.lastActiveAt && <TimeAgo date={new Date(user.lastActiveAt)}/>}
-            </Box>
-
-            <Divider sx={{ my: 1 }} />
-
-            <Box display="flex" alignItems="center">
-                <Typography width={ITEM_WIDTH}>Last sign in:</Typography>
-                {user.lastSignInAt && <TimeAgo date={new Date(user.lastSignInAt)}/>}
-            </Box>
-
-            <Divider sx={{ my: 1 }} />
         </Box>
+
+        <Divider sx={{ my: 2 }}/>
 
         <Box display="flex" alignItems="center" gap={1}>
             {!user.locked && 
@@ -210,7 +230,7 @@ export const UserInfo = ({ userData } : Props) => {
                 modalTitle={user.locked ? "Unlock user?" : "Lock user"}
                 iconButton
                 loading={loading}
-                icon={<BlockIcon />}
+                icon={!user.locked ? <LockOutlineIcon/> : <LockOpenIcon/>}
                 onDelete={handleSetLock}
             />
 

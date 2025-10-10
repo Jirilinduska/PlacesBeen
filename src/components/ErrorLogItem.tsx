@@ -2,13 +2,13 @@
 
 import { borderRadius } from "@/constants/constants"
 import { Box, Divider, Typography } from "@mui/material";
-import { useRouter } from "next/navigation"
 import { TimeAgo } from "./TimeAgo"
 import { ButtonWithModal } from "./ButtonWithModal"
 import { useState } from "react"
 import DoneAllIcon from '@mui/icons-material/DoneAll';
 import { markErrLogAsSolved } from "@/app/actions"
 import { useSnackbar } from "notistack"
+import Link from "next/link"
 
 const ITEM_WIDHT = 100
 
@@ -45,12 +45,9 @@ const ItemText = ({ leftValue, rightValue } : ItemTextProps) => {
 
 export const ErrorLogItem = ({ _id, createdAt, env, message, action, component, input, route, url, userID, isSolved, showFull } : Props) => {
 
-    const router = useRouter()
     const { enqueueSnackbar } = useSnackbar()
     const [loading, setLoading] = useState(false)
     const [solved, setSolved] = useState(isSolved)
-
-    const handleRedirect = () => router.push(`/app-dashboard/errors/${_id}`)
 
     const handleSolve = async() => {
         setLoading(true)
@@ -69,12 +66,13 @@ export const ErrorLogItem = ({ _id, createdAt, env, message, action, component, 
     if(!showFull) {
         return (
             <Box 
-                onClick={handleRedirect} 
                 sx={{ cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "space-between" }} 
                 boxShadow={3} 
                 borderRadius={borderRadius} 
                 p={2} 
                 mb={2}
+                component={Link}
+                href={`/app-dashboard/errors/${_id}`}
             >
                 <Box>
                     <Typography>{message}</Typography>

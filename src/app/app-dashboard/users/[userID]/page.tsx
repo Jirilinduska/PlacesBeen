@@ -2,7 +2,6 @@ import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
 import { UserInfo } from "@/components/UserInfo"
 import { IClerkUser, IUserRoles } from "@/interfaces/interfaces"
 import { clerkClient } from "@clerk/nextjs/server"
-import { Typography } from "@mui/material"
 import { notFound } from "next/navigation"
 
 type Props = {
@@ -37,7 +36,6 @@ export default async function AppDashboardUserPage({ params } : Props) {
 
   return (
     <AppDashboardWrapper>
-        <Typography mb={2} variant="h6" fontWeight={600}>{user.username || "No Username"}</Typography>
         <UserInfo userData={userData} />
     </AppDashboardWrapper>
   );

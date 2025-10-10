@@ -4,10 +4,10 @@ import { Box, Tooltip, Typography } from "@mui/material"
 import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 import RemoveRedEyeIcon from '@mui/icons-material/RemoveRedEye';
 import { borderRadius } from "@/constants/constants"
-import { useRouter } from "next/navigation"
 import { TimeAgo } from "./TimeAgo"
 import { IUserRoles } from "@/interfaces/interfaces"
 import BlockIcon from '@mui/icons-material/Block';
+import Link from "next/link"
 
 type Props = {
     username: string
@@ -40,15 +40,10 @@ const adminIcon = (role: IUserRoles) => {
 
 export const UserItem = ({ username, imgUrl, userIDClerk, lastActiveAt, showLastTimeActive, redirectTo, userRole, locked } : Props) => {
 
-    const router = useRouter()
-
-    const handleRedirect = () => {
-        if(redirectTo === "profile") {
-            router.push(`/profile/${userIDClerk}`)
-        } else if (redirectTo === "userinfo") {
-            router.push(`/app-dashboard/users/${userIDClerk}`)
-        }
-    }
+    const href =
+        redirectTo === "profile" 
+            ? `/profile/${userIDClerk}`
+            : `/app-dashboard/users/${userIDClerk}`
 
   return (
     <Box 
@@ -58,8 +53,9 @@ export const UserItem = ({ username, imgUrl, userIDClerk, lastActiveAt, showLast
         alignItems="center" 
         justifyContent="space-between" 
         borderRadius={borderRadius}
-        onClick={handleRedirect}
         sx={{ cursor: "pointer" }}
+        component={Link}
+        href={href}
     >
         
         <Box display="flex" gap={2} alignItems="center">

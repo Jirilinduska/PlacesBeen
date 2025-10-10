@@ -10,9 +10,9 @@ import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import DynamicFeedIcon from '@mui/icons-material/DynamicFeed';
 import AssignmentIcon from '@mui/icons-material/Assignment';
-import { useRouter } from "next/navigation"
 import { Menu } from "@mui/icons-material"
 import React, { useState } from "react"
+import Link from "next/link"
 
 const navItems = [
   { id: 1, title: "App Dashboard", icon: <DashboardIcon/>, navPath: "/app-dashboard" },
@@ -28,10 +28,9 @@ const navItems = [
 
 const DrawerListMobile = () => {
 
-  const router = useRouter()
   const [isOpen, setIsOpen] = useState(false)
-
   const onClose = () => setIsOpen(false)
+
 
   return (
     <>
@@ -56,10 +55,11 @@ const DrawerListMobile = () => {
             <List>
               {navItems.map((x) => (
                 <ListItem key={x.id} >
-                  <ListItemButton onClick={() => {
-                    router.push(x.navPath)
-                    onClose()
-                  }}>
+                  <ListItemButton 
+                    LinkComponent={Link}
+                    href={x.navPath}
+                    onClick={onClose}
+                  >
                     <ListItemIcon>
                       {React.cloneElement(x.icon, { sx: { color: "white" } })}
                     </ListItemIcon>
@@ -76,7 +76,6 @@ const DrawerListMobile = () => {
 }
 
 const DrawerListDesktop = () => {
-  const router = useRouter()
   return (
     <Box 
       sx={{ width: 300, p: 4, color: "black" }} 
@@ -85,7 +84,10 @@ const DrawerListDesktop = () => {
       <List>
         {navItems.map((x) => (
           <ListItem key={x.id} disablePadding>
-            <ListItemButton onClick={() => router.push(x.navPath)}>
+            <ListItemButton
+              LinkComponent={Link}
+              href={x.navPath}
+            >
               <ListItemIcon>
                 {x.icon}
               </ListItemIcon>
@@ -99,6 +101,7 @@ const DrawerListDesktop = () => {
 }
 
 export default function AppDashboardNav() {
+
     return (
       <Box>  
 

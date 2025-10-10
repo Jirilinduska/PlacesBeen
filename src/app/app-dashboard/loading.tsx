@@ -1,4 +1,5 @@
 import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
+import { StatsItem } from "@/components/StatsItem"
 import { Box, Skeleton, Typography } from "@mui/material"
 
 export default async function AppDashboardPageLoading() {
@@ -9,10 +10,26 @@ export default async function AppDashboardPageLoading() {
       <Typography mb={2} variant="h6" fontWeight={600}>App stats</Typography>
 
       <Box display="flex" alignItems="center" gap={2} flexWrap="wrap">
-        <Skeleton variant="rectangular" width={275} height={250} />
-        <Skeleton variant="rectangular" width={275} height={250} />
-        <Skeleton variant="rectangular" width={275} height={250} />
-        <Skeleton variant="rectangular" width={275} height={250} />
+
+        <StatsItem
+            color="blue"
+            loading
+        />
+
+        <StatsItem
+          color="cyan"
+          loading
+        />
+
+        <StatsItem
+          color="orange"
+          loading
+        />
+
+        <StatsItem
+          color="red"
+          loading
+        />
       </Box>
 
       <Typography mb={2} variant="h6" fontWeight={600}>Recently</Typography>
