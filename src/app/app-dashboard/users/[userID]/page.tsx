@@ -1,4 +1,5 @@
 import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
+import BreadcrumbsAdminPanel from "@/components/BreadcrumbsAdminPanel"
 import { UserInfo } from "@/components/UserInfo"
 import { IClerkUser, IUserRoles } from "@/interfaces/interfaces"
 import { clerkClient } from "@clerk/nextjs/server"
@@ -36,6 +37,7 @@ export default async function AppDashboardUserPage({ params } : Props) {
 
   return (
     <AppDashboardWrapper>
+        <BreadcrumbsAdminPanel />
         <UserInfo userData={userData} />
     </AppDashboardWrapper>
   );

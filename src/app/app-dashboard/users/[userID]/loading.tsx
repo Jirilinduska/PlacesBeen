@@ -8,6 +8,8 @@ export default async function AppDashboardUserIDPageLoading() {
   return (
     <AppDashboardWrapper>
 
+        <Skeleton variant="text" width={340} />
+
         <Box display="flex" alignItems="center" mb={2}>
           <Box display="flex" gap={2} alignItems="center">
             <Skeleton width={80} height={80} variant="circular"/>

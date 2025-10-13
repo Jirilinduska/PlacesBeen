@@ -6,7 +6,7 @@ export default async function AppDashboardReportIDPageLoading() {
   return (
     <AppDashboardWrapper>
 
-      <Skeleton width={200} height={40} variant="text"/>
+      <Skeleton variant="text" width={340} />
 
       <Box>
         <Box display="flex" alignItems="center" justifyContent="space-between" mb={2}>

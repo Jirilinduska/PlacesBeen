@@ -1,12 +1,12 @@
 import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
-import { Box, Skeleton, Typography } from "@mui/material"
+import { Box, Skeleton } from "@mui/material"
 
 export default async function AppDashboardErrorsPageLoading() {
 
   return (
     <AppDashboardWrapper>
 
-      <Typography mb={2} variant="h6" fontWeight={600}>Error Logs</Typography>
+      <Skeleton variant="text" width={200} sx={{ mb: 4 }} />
 
       <Box>
         <Box>

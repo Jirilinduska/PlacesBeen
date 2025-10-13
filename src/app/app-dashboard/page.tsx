@@ -5,10 +5,8 @@ import { Box, Button, Divider, Typography } from "@mui/material"
 import { ActivityItem } from "@/components/ActivityItem"
 import { IActivityWithID } from "@/interfaces/interfaces"
 import { Activity } from "@/models/Activity"
-import { AppDashboardItem } from "@/components/AppDashboardItem"
 import SupervisedUserCircleIcon from '@mui/icons-material/SupervisedUserCircle';
 import FeedIcon from '@mui/icons-material/Feed';
-import ReportProblemIcon from '@mui/icons-material/ReportProblem';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
 import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
 import { ErrorLog } from "@/models/ErrorLog"
@@ -39,7 +37,7 @@ export default async function AppDashboardPage() {
   return (
     <AppDashboardWrapper>
 
-      <Typography mb={2} variant="h6" fontWeight={600}>App stats</Typography>
+      <Typography mb={2} variant="h6" fontWeight={600}>App dashboard</Typography>
 
       <Box display="flex" alignItems="center" justifyContent={{ xs: "center", md: "start" }} gap={2} flexWrap="wrap">
 

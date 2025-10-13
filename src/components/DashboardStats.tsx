@@ -58,7 +58,7 @@ export const DashboardStats = ({ placesBeen, placesWantVisit, loading, placesBee
         />
 
         <StatsItem 
-          color="green"
+          color="red"
           href={`/profile/${userId}/wants-visit`}
           mainTitle={placesWantVisit?.toString() || "0"}
           loading={loading}

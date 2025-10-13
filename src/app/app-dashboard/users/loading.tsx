@@ -1,13 +1,13 @@
 import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
 import { StatsItem } from "@/components/StatsItem"
-import { Box, Skeleton, Typography } from "@mui/material"
+import { Box, Skeleton } from "@mui/material"
 
 export default async function AppDashboardUsersPageLoading() {
 
   return (
     <AppDashboardWrapper>
 
-      <Typography variant="h6" fontWeight={600}>Users</Typography>
+      <Skeleton variant="text" width={200} />
 
       <Box my={2} display="flex" alignItems="center" gap={2} flexWrap="wrap">
           <StatsItem

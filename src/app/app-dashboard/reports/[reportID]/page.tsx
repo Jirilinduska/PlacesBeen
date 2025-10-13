@@ -1,4 +1,5 @@
 import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
+import BreadcrumbsAdminPanel from "@/components/BreadcrumbsAdminPanel"
 import { ReportItem } from "@/components/ReportItem"
 import { IReport } from "@/interfaces/interfaces"
 import { Report } from "@/models/Report"
@@ -28,6 +29,7 @@ export default async function AppDashboardReportIDPage({ params } : Props) {
 
   return (
     <AppDashboardWrapper>
+      <BreadcrumbsAdminPanel />
       <Box>
         {report && 
             <ReportItem

@@ -7,7 +7,7 @@ export default async function AppDashboardPageLoading() {
   return (
     <AppDashboardWrapper>
 
-      <Typography mb={2} variant="h6" fontWeight={600}>App stats</Typography>
+      <Typography mb={2} variant="h6" fontWeight={600}>App dashboard</Typography>
 
       <Box display="flex" alignItems="center" gap={2} flexWrap="wrap">
 

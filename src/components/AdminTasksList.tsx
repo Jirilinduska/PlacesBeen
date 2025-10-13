@@ -43,10 +43,6 @@ export const AdminTasksList = ({ initialArr } : { initialArr: ITask[] }) => {
 
   return (
     <Box>
-        {/* <Box>
-            <></>
-        </Box> */}
-
         <Box display="flex" justifyContent="flex-end" mb={2}>
             <ButtonCreateAdminTask addTask={pushToArray} />
         </Box>

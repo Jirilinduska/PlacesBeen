@@ -1,4 +1,5 @@
 import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
+import BreadcrumbsAdminPanel from "@/components/BreadcrumbsAdminPanel"
 import { ReportList } from "@/components/ReportList"
 import { IReport } from "@/interfaces/interfaces"
 import { Report } from "@/models/Report"
@@ -25,7 +26,7 @@ export default async function AppDashboardReportsPage() {
 
   return (
     <AppDashboardWrapper>
-      <Typography mb={2} variant="h6" fontWeight={600}>Reports</Typography>
+      <BreadcrumbsAdminPanel />
       <ReportList initialReports={reports} />
     </AppDashboardWrapper>
   );

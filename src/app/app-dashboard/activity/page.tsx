@@ -1,8 +1,8 @@
 import { ActivityList } from "@/components/ActivityList"
 import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
+import BreadcrumbsAdminPanel from "@/components/BreadcrumbsAdminPanel"
 import { IActivityWithID } from "@/interfaces/interfaces"
 import { Activity } from "@/models/Activity"
-import { Typography } from "@mui/material"
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -23,7 +23,7 @@ export default async function AppDashboardActivityPage() {
 
   return (
     <AppDashboardWrapper>
-        <Typography mb={2} variant="h6" fontWeight={600}>Activity</Typography>
+        <BreadcrumbsAdminPanel />
         <ActivityList initialActivity={activity} />
     </AppDashboardWrapper>
   );

@@ -1,5 +1,6 @@
 import { getErrorLogs } from "@/app/actions"
 import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
+import BreadcrumbsAdminPanel from "@/components/BreadcrumbsAdminPanel"
 import { ErrorLogList } from "@/components/ErrorLogList"
 import { Typography } from "@mui/material"
 import { Metadata } from "next"
@@ -14,7 +15,6 @@ export default async function AppDashboardErrorsPage() {
     if (!result.success) {
       return (
         <AppDashboardWrapper>
-          <Typography mb={2} variant="h6" fontWeight={600}>Error Logs</Typography>
           <Typography color="error">{result.errMsg}</Typography>
         </AppDashboardWrapper>
       )
@@ -22,7 +22,7 @@ export default async function AppDashboardErrorsPage() {
   
     return (
       <AppDashboardWrapper>
-        <Typography mb={2} variant="h6" fontWeight={600}>Error Logs</Typography>
+        <BreadcrumbsAdminPanel />
         <ErrorLogList initialErrors={result.errs} />
       </AppDashboardWrapper>
     )

@@ -5,6 +5,8 @@ import { Box, CircularProgress, TextField, Typography } from "@mui/material"
 import debounce from "lodash.debounce"
 import { useCallback, useState } from "react"
 import { PostItem } from "./PostItem"
+import { StatsItem } from "./StatsItem"
+import DynamicFeedIcon from '@mui/icons-material/DynamicFeed';
 
 type Props = {
     postsCount: number
@@ -65,9 +67,26 @@ export const PostInfo = ({ postsCount, postsBeen, postsWantVisit } : Props) => {
 
   return (
     <Box>
-        <Typography>Posts: {postsCount}</Typography>
-        <Typography>Posts been: {postsBeen}</Typography>
-        <Typography>Posts want visit: {postsWantVisit}</Typography>
+        <Box display="flex" alignItems="center" justifyContent={{ xs: "center", md: "start" }} gap={2} flexWrap="wrap" my={4}>
+            <StatsItem
+                color="orange"
+                icon={<DynamicFeedIcon />}
+                mainTitle={postsCount.toString()}
+                subTitle="Posts"
+            />
+            <StatsItem
+                color="green"
+                imgUrl="/images/red_pin.png"
+                mainTitle={postsBeen.toString()}
+                subTitle="Visited places"
+            />
+            <StatsItem
+                color="red"
+                imgUrl="/images/black_pin.png"
+                mainTitle={postsWantVisit.toString()}
+                subTitle="Places to visit"
+            />
+        </Box>
         
         <Box px={2} py={4} display="flex" alignItems="center" justifyContent="space-between" gap={2} position="sticky" top={70} bgcolor="white">
             <TextField

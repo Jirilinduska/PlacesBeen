@@ -6,7 +6,7 @@ export default async function AppDashboardActivityPageLoading() {
   return (
     <AppDashboardWrapper>
 
-      <Typography>Activity</Typography>
+      <Skeleton variant="text" width={200} />
 
       <Box>
         <Box display="flex" alignItems="center" justifyContent="space-between" mb={2}>

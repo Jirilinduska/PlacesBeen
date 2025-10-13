@@ -5,7 +5,6 @@ import { AppDashboardItem } from "./AppDashboardItem"
 import { IAppSettings } from "@/interfaces/interfaces"
 import EngineeringIcon from '@mui/icons-material/Engineering';
 import { useState } from "react"
-import { AppDashboardWrapper } from "./AppDashboardWrapper"
 import { AppSettingsBgImages } from "./AppSettingsBgImages"
 
 type Props = {
@@ -17,7 +16,7 @@ export const AppSettings = ({ appSettings } : Props) => {
     const [data, setData] = useState<IAppSettings>(appSettings)
 
   return (
-    <AppDashboardWrapper>
+    <Box>
         
         <Box display="flex" alignItems="center" gap={2} flexWrap="wrap">
 
@@ -42,5 +41,5 @@ export const AppSettings = ({ appSettings } : Props) => {
             <AppSettingsBgImages images={appSettings.profileBgImages} />
         </Box>
 
-    </AppDashboardWrapper>
+    </Box>
 )}

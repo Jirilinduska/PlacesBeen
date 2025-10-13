@@ -1,9 +1,9 @@
 import { AdminTasksList } from "@/components/AdminTasksList"
 import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
+import BreadcrumbsAdminPanel from "@/components/BreadcrumbsAdminPanel"
 import { ITask } from "@/interfaces/interfaces"
 import { connectDB } from "@/lib/mongo"
 import { AdminTask } from "@/models/AdminTask"
-import { Typography } from "@mui/material"
 
 
 export default async function ComponentName() {
@@ -27,7 +27,7 @@ export default async function ComponentName() {
 
   return (
     <AppDashboardWrapper>
-        <Typography mb={2} variant="h6" fontWeight={600}>Tasks</Typography>
+        <BreadcrumbsAdminPanel />
         <AdminTasksList initialArr={tasks} />
     </AppDashboardWrapper>
   );
