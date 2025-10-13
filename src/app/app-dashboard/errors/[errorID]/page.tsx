@@ -1,4 +1,5 @@
 import { AppDashboardWrapper } from "@/components/AppDashboardWrapper";
+import BreadcrumbsAdminPanel from "@/components/BreadcrumbsAdminPanel"
 import { ErrorLogItem } from "@/components/ErrorLogItem";
 import { IErrorLog } from "@/interfaces/interfaces";
 import { ErrorLog } from "@/models/ErrorLog";
@@ -28,6 +29,7 @@ export default async function AppDashboardErrorIDPage({ params }: Props) {
 
   return (
     <AppDashboardWrapper>
+      <BreadcrumbsAdminPanel />
       <ErrorLogItem
         _id={errorLog._id || ""}
         createdAt={errorLog.createdAt}

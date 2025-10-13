@@ -12,6 +12,7 @@ import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import ReportProblemIcon from '@mui/icons-material/ReportProblem';
 import SettingsApplicationsIcon from '@mui/icons-material/SettingsApplications';
 import AssignmentIcon from '@mui/icons-material/Assignment';
+import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 
 const labelsMap: Record<string, { label: string; icon: React.ReactNode }> = {
   "app-dashboard": { label: "App Dashboard", icon: <DashboardIcon fontSize="small" /> },
@@ -19,6 +20,7 @@ const labelsMap: Record<string, { label: string; icon: React.ReactNode }> = {
   posts: { label: "Posts", icon: <DynamicFeedIcon fontSize="small" /> },
   activity: { label: "Activity", icon: <AccessTimeIcon fontSize="small" /> },
   reports: { label: "Reports", icon: <ReportProblemIcon fontSize="small" /> },
+  achievements: { label: "Achievements", icon: <EmojiEventsIcon fontSize="small" /> },
   errors: { label: "Errors", icon: <ErrorOutlineIcon fontSize="small" /> },
   settings: { label: "Settings", icon: <SettingsApplicationsIcon fontSize="small" /> },
   tasks: { label: "Tasks", icon: <AssignmentIcon fontSize="small" /> },
