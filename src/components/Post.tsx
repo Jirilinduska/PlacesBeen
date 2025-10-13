@@ -54,9 +54,11 @@ export const Post = ({ data, fullWidth } : Props) => {
           />
         </Box>
 
-        <Box px={2}> 
-          <TripDate tripDate={data.tripDate}/>
-        </Box>
+        {data.beenThere && 
+          <Box px={2}> 
+            <TripDate tripDate={data.tripDate}/>
+          </Box>
+        }
 
         <Box px={2} my={2} fontWeight={600} width="100%">
           <EllipsisText 

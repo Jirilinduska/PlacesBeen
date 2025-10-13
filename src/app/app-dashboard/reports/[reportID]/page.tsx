@@ -2,7 +2,7 @@ import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
 import { ReportItem } from "@/components/ReportItem"
 import { IReport } from "@/interfaces/interfaces"
 import { Report } from "@/models/Report"
-import { Box, Typography } from "@mui/material"
+import { Box } from "@mui/material"
 import { notFound } from "next/navigation"
 
 type Props = {
@@ -28,9 +28,6 @@ export default async function AppDashboardReportIDPage({ params } : Props) {
 
   return (
     <AppDashboardWrapper>
-
-      <Typography mb={2} variant="h6" fontWeight={600}>Report: {report._id}</Typography>
-
       <Box>
         {report && 
             <ReportItem

@@ -23,7 +23,15 @@ export const UsersList = ({ initialUsers, inputUserIDClerk, inputUserIDMongo, in
     const [loading, setLoading] = useState(false)
     const [noMore, setNoMore] = useState(false)
 
-    const handleSearchUsernameClerk = async() => {}
+    const [search, setSearch] = useState({
+        inputUserIDClerk: "",
+        inputUserIDMongo: "",
+        inputUsername: ""
+    })
+
+    const handleSearchUsernameClerk = async() => {
+
+    }
 
     const handleSearchUserIDMongo = async() => {}
     const handleSearchUserIDClerk = async() => {}
@@ -43,6 +51,7 @@ export const UsersList = ({ initialUsers, inputUserIDClerk, inputUserIDMongo, in
                     fullWidth 
                     size="small" 
                     label="Username" 
+                    value={search.inputUsername}
                 />
             }
 
@@ -51,6 +60,7 @@ export const UsersList = ({ initialUsers, inputUserIDClerk, inputUserIDMongo, in
                     fullWidth 
                     size="small" 
                     label="UserID (mongoDB)" 
+                    value={search.inputUserIDMongo}
                 />
             }
 
@@ -59,6 +69,7 @@ export const UsersList = ({ initialUsers, inputUserIDClerk, inputUserIDMongo, in
                     fullWidth 
                     size="small" 
                     label="UserID (clerk)" 
+                    value={search.inputUserIDClerk}
                 />
             }
 

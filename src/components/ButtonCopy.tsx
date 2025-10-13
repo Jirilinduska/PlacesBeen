@@ -6,17 +6,17 @@ import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 
 type Props = {
     copyValue: string
-    copyValueName?: string
+    copyValueMsg?: string
 }
 
-export const ButtonCopy = ({ copyValue, copyValueName = "UserID" } : Props) => {
+export const ButtonCopy = ({ copyValue, copyValueMsg = "UserID" } : Props) => {
 
     const { enqueueSnackbar } = useSnackbar()
 
     const handleCopy = async() => {
         try {
             await navigator.clipboard.writeText(copyValue)
-            enqueueSnackbar(`${copyValueName} copied`, { variant: "success" })
+            enqueueSnackbar(`${copyValueMsg} copied`, { variant: "success" })
         } catch (error) {
             console.log(error)
             enqueueSnackbar("Something went wrong", { variant: "error" })

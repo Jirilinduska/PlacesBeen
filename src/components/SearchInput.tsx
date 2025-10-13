@@ -15,9 +15,10 @@ type Props = {
     handleSetCoords: (lat: string, lon: string, name: string, countryCode: string, municipality: string, county: string) => void
     state: FormState
     setState: React.Dispatch<React.SetStateAction<FormState>> 
+    disabled?: boolean
 }
 
-export const SearchInput = ({ value, setInputValue, state, setState, handleSetCoords } : Props) => {
+export const SearchInput = ({ value, setInputValue, state, setState, handleSetCoords, disabled } : Props) => {
 
     const [searchResults, setSearchResults] = useState<ISearchResultAPI[]>([])
 
@@ -55,6 +56,7 @@ export const SearchInput = ({ value, setInputValue, state, setState, handleSetCo
         error={state.error === "placeName"}
         helperText={state.error === "placeName" ? "Please enter place name" : ""}
         fullWidth
+        disabled={disabled}
         value={value}
         onChange={(e) => {
             setInputValue(e.target.value)

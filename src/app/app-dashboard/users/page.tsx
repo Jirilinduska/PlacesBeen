@@ -1,9 +1,11 @@
 import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
+import { StatsItem } from "@/components/StatsItem"
 import { UsersList } from "@/components/UsersList"
 import { IClerkUser, IUserRoles } from "@/interfaces/interfaces"
 import { clerkClient } from "@clerk/nextjs/server"
-import { Typography } from "@mui/material"
+import { Box, Typography } from "@mui/material"
 import { Metadata } from "next"
+import GroupIcon from '@mui/icons-material/Group';
 
 export const metadata: Metadata = {
   title: "Users",
@@ -12,6 +14,9 @@ export const metadata: Metadata = {
 export default async function AppDashboardUsersPage() {
 
   const client = await clerkClient()
+  const usersCount = await client.users.getCount()
+
+
   const usersClerk = (await client.users.getUserList({
     limit: 5,
   }))
@@ -34,7 +39,17 @@ export default async function AppDashboardUsersPage() {
 
   return (
     <AppDashboardWrapper>
-        <Typography mb={2} variant="h6" fontWeight={600}>Users</Typography>
+        <Typography variant="h6" fontWeight={600}>Users</Typography>
+
+        <Box my={2} display="flex" alignItems="center" gap={2} flexWrap="wrap">
+          <StatsItem
+            color="blue"
+            subTitle="Users"
+            mainTitle={usersCount.toString()}
+            icon={<GroupIcon/>}
+          />
+        </Box>
+
         <UsersList 
           initialUsers={users} 
           inputUserIDClerk

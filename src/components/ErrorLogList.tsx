@@ -1,7 +1,7 @@
 "use client"
 
 import { IErrorLog } from "@/interfaces/interfaces"
-import { Box, Button } from "@mui/material"
+import { Box, Button, Divider } from "@mui/material"
 import { useState } from "react"
 import { ErrorLogItem } from "./ErrorLogItem"
 import { getErrorLogs } from "@/app/actions"
@@ -42,20 +42,22 @@ export const ErrorLogList = ({ initialErrors } : Props) => {
   return (
     <Box>
         {errs.map(x => 
-            <ErrorLogItem 
-                key={x._id} 
-                _id={x._id || ""}
-                createdAt={x.createdAt}
-                env={x.env}
-                message={x.message}
-                action={x.context.action}
-                component={x.context.component}
-                input={x.context.input}
-                route={x.context.route}
-                url={x.context.url}
-                userID={x.context.userID}
-                isSolved={x.isSolved}
-            />
+            <Box key={x._id}>
+                <ErrorLogItem 
+                    _id={x._id || ""}
+                    createdAt={x.createdAt}
+                    env={x.env}
+                    message={x.message}
+                    action={x.context.action}
+                    component={x.context.component}
+                    input={x.context.input}
+                    route={x.context.route}
+                    url={x.context.url}
+                    userID={x.context.userID}
+                    isSolved={x.isSolved}
+                />
+                <Divider sx={{ my: 2 }}/>
+            </Box>
         )}
 
         <Button

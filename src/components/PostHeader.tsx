@@ -8,6 +8,7 @@ import LockIcon from '@mui/icons-material/Lock';
 import { UserBadge } from "./UserBadge"
 import { PostMenu } from "./PostMenu"
 import { ButtonOpenInNewTab } from "./ButtonOpenInNewTab"
+import { ButtonMarkAsVisited } from "./ButtonMarkAsVisited"
 
 type Props = {
     data: IPost
@@ -36,6 +37,10 @@ export const PostHeader = ({ data, onDelete, loading } : Props) => {
             <Box mr={2} display={{ xs: "none", sm: "block" }}>
                 <TimeAgo date={data.createdAt} />
             </Box>
+
+            {!data.beenThere &&
+                <ButtonMarkAsVisited postCreatedBy={data.userID} postID={data._id} />
+            }
         
             {data.isPublic 
                 ? (

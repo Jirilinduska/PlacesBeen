@@ -55,3 +55,23 @@ export async function getActivitiesService(limit: number, skip: number) : Promis
         return { success: false, errMsg }
     }
 }
+
+export type DeleteOldActivitiesServiceType =
+  | { success: true  }
+  | { success: false, errMsg: string }
+
+export async function deleteOldActivitiesService() : Promise<DeleteOldActivitiesServiceType> {
+    try {
+        await connectDB()
+        const now = new Date();
+        const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1)
+        await Activity.deleteMany({ createdAt: { $lt: startOfMonth } })
+        return { success: true }
+    } catch (error: unknown) {
+        const { errMsg } = await handleError(error, {
+            action: "Delete Activities",
+            component: "deleteOldActivitiesService()",
+        })
+        return { success: false, errMsg }
+    }
+}

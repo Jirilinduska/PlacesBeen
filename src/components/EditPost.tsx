@@ -97,7 +97,12 @@ export const EditPost = ({ data } : { data: IPost }) => {
             return
         }
         setState((prev) => ({...prev, loading: true}))
-        const result = await UpdatePost(post)
+        const updatedPost = { 
+            ...post, 
+            tripDate: tripDate ? tripDate.toDate() : new Date()
+        }
+        setPost(updatedPost)
+        const result = await UpdatePost(updatedPost)
         if(result.success) {
             enqueueSnackbar("Post saved", { variant: "success" })
             router.push(`/post/${post._id}`)

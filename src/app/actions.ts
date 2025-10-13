@@ -2,7 +2,7 @@
 
 import { isAdminHelper } from "@/helpers/isAdmin"
 import { ActitivyReason, IPost, ISubTask, IUserRoles, ReportReason, ResolveReport, TaskPriority, TaskState } from "@/interfaces/interfaces"
-import { CreateActivityServiceType, GetActivitiesServiceType, createActivityService, getActivitiesService } from "@/services/activities"
+import { CreateActivityServiceType, DeleteOldActivitiesServiceType, GetActivitiesServiceType, createActivityService, deleteOldActivitiesService, getActivitiesService } from "@/services/activities"
 import { ChangeAdminTaskStateServiceType, CheckSubTaskServiceType, CreateAdminTaskServerType, CreateSubTaskServiceType, DeleteAdminTaskServiceType, TogglePinnedAdminTaskServiceType, changeAdminTaskStateService, checkSubTaskService, createAdminTaskService, createSubTaskService, deleteAdminTaskService, togglePinnedAdminTaskService } from "@/services/admin-tasks"
 import { DeletePostByAdminServiceType, DeletePostImageAdminServiceType, GetAdminAppSettingsServiceType, GetProfileBackgroundsServiceType, RemoveAdminProfileBgImageServiceType, UploadAdminProfileBgImageServiceType, deletePostByAdminService, deletePostImageByAdminService, getAdminAppSettingsService, getProfileBackgroundsService, removeAdminProfileBgImageService, uploadAdminProfileBgImageService } from "@/services/app-settings"
 import { ChangeImageClerkServiceType, ChangeUsernameClerkServiceType, DeleteUserImgServiceType, GetUserFromClerkServiceType, GetUserNameFromClerkServiceType, SearchUsersFromClerkServiceType, SetUserLockServiceType, SetUserRoleServiceType, changeImageClerkService, changeUsernameClerkService, deleteUserImgService, getUserFromClerkService, getUsernameFromClerkService, searchUsersFromClerkService, setUserLockService, setUserRoleService } from "@/services/clerk"
@@ -96,6 +96,12 @@ export async function createActivity(userID: string, activity: ActitivyReason, r
 
 export async function getActivities(limit: number, skip: number): Promise<GetActivitiesServiceType>  {
     return getActivitiesService(limit, skip)
+}
+
+export async function deleteOldActivities(): Promise<DeleteOldActivitiesServiceType>  {
+    const { errorMsg, isAdmin } = await isAdminHelper()
+    if(!isAdmin) return { success: false, errMsg: errorMsg! }
+    return deleteOldActivitiesService()
 }
 
 // ========== APP SETTINGS x ADMIN STUFF ==========

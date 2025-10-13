@@ -1,7 +1,7 @@
 "use client";
 
 import { IReport } from "@/interfaces/interfaces"
-import { Box, Button } from "@mui/material"
+import { Box, Button, Divider } from "@mui/material"
 import { useState } from "react"
 import { ReportItem } from "./ReportItem"
 import { getReports } from "@/app/actions"
@@ -35,14 +35,16 @@ export const ReportList = ({ initialReports } : Props) => {
   return (
     <Box>
         {reports.map(x => 
-            <ReportItem 
-                key={x._id} 
-                reportID={x._id}
-                createdAt={x.createdAt.toString()}
-                isSolved={x.isSolved} 
-                reason={x.reason}   
-                isJustPreview
-            />
+            <Box key={x._id}>
+                <ReportItem 
+                    reportID={x._id}
+                    createdAt={x.createdAt.toString()}
+                    isSolved={x.isSolved} 
+                    reason={x.reason}   
+                    isJustPreview
+                />
+                <Divider sx={{ my: 2 }}/>
+            </Box>
         )}
 
         <Button

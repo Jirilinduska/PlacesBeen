@@ -2,7 +2,6 @@ import { AppDashboardWrapper } from "@/components/AppDashboardWrapper";
 import { ErrorLogItem } from "@/components/ErrorLogItem";
 import { IErrorLog } from "@/interfaces/interfaces";
 import { ErrorLog } from "@/models/ErrorLog";
-import { Typography } from "@mui/material";
 import { notFound } from "next/navigation";
 
 type Props = {
@@ -29,10 +28,6 @@ export default async function AppDashboardErrorIDPage({ params }: Props) {
 
   return (
     <AppDashboardWrapper>
-      <Typography mb={2} variant="h6" fontWeight={600}>
-        Error: {errorLog._id}
-      </Typography>
-
       <ErrorLogItem
         _id={errorLog._id || ""}
         createdAt={errorLog.createdAt}

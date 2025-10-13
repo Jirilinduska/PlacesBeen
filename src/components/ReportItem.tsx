@@ -3,13 +3,16 @@
 import { ReportReason, ResolveReport } from "@/interfaces/interfaces"
 import { Box, Button, TextField, Typography } from "@mui/material"
 import { TimeAgo } from "./TimeAgo"
-import { borderRadius } from "@/constants/constants"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { resolveReport } from "@/app/actions"
 import { useSnackbar } from "notistack"
 import { UserBadge } from "./UserBadge"
 import { useAuth } from "@clerk/nextjs"
+import { StatsItem } from "./StatsItem"
+import ReportGmailerrorredIcon from '@mui/icons-material/ReportGmailerrorred'; // SOLVED
+import ReportIcon from '@mui/icons-material/Report'; // PENDING
+import { borderRadius } from "@/constants/constants"
 
 type Props = {
     reportID: string
@@ -59,30 +62,30 @@ export const ReportItem = ({ reportID, createdAt, isSolved, reason, isJustPrevie
 
   return (
     <Box 
-        boxShadow={3} 
-        mb={2} 
-        p={2} 
-        borderRadius={borderRadius}
-        sx={{ cursor: isJustPreview ? "pointer" : "" }}
+        sx={{ 
+            cursor: isJustPreview ? "pointer" : "", 
+            p: 1,
+            borderRadius: borderRadius,
+              "&:hover": {
+                boxShadow: isJustPreview ? 3 : 0  
+            }
+        }}
         onClick={(e) => {
             e.stopPropagation()
             handleClick()
         }}
     >
-        <Box display="flex" alignItems="center" justifyContent="space-between">
+        <Box display="flex" alignItems="center" justifyContent="space-between" flexDirection={{ xs: "column", sm: "row" }} gap={1}>
             <Box>
-                <Typography fontSize={{ xs: 10, sm: 14 }}>Report ID: {reportID}</Typography>
-                <Typography fontWeight={600} fontSize={{ xs: 10, sm: 14 }}>Reason: {reason}</Typography>
+                <Typography fontWeight={600} fontSize={16}>{reason}</Typography>
+                <TimeAgo date={new Date(createdAt)}/>
             </Box>
-            <Box>
-                {!data.solved &&
-                    <Box component="span" fontSize={12} display={{ xs: "none", md: "flex" }} alignItems="center" gap={0.5}>
-                        Reported 
-                        <TimeAgo date={new Date(createdAt)}/>
-                    </Box>
-                }
-                <Typography fontWeight={600} color={data.solved ? "success" : "error"}>{data.solved ? "SOLVED" : "UNSOLVED"}</Typography>
-            </Box>
+            <StatsItem
+                color={isSolved ? "green" : "red"}
+                icon={isSolved ? <ReportGmailerrorredIcon/> : <ReportIcon/> }
+                mainTitle={isSolved ? "SOLVED" : "PENDING"}
+                subTitle="Status"
+            />
         </Box>
 
         {!isJustPreview && (
@@ -101,16 +104,12 @@ export const ReportItem = ({ reportID, createdAt, isSolved, reason, isJustPrevie
                             size="small"
                             variant="outlined"
                         >
-                            Reported Post
+                            Show Reported Post
                         </Button>
-                        <Button
-                            href={`/profile/${reportedBy}`}
-                            target="_blank"
-                            size="small"
-                            variant="outlined"
-                        >
-                            Reported By
-                        </Button>
+                        <Box>
+                            <Typography fontSize={12}>Reported by</Typography>
+                            <UserBadge hideImg userID={reportedBy} />
+                        </Box>
                     </Box>
 
                     {!data.solved && 

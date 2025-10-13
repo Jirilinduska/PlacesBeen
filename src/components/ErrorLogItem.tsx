@@ -9,6 +9,9 @@ import DoneAllIcon from '@mui/icons-material/DoneAll';
 import { markErrLogAsSolved } from "@/app/actions"
 import { useSnackbar } from "notistack"
 import Link from "next/link"
+import { StatsItem } from "./StatsItem"
+import ReportGmailerrorredIcon from '@mui/icons-material/ReportGmailerrorred'; // SOLVED
+import ReportIcon from '@mui/icons-material/Report'; // PENDING
 
 const ITEM_WIDHT = 100
 
@@ -75,10 +78,10 @@ export const ErrorLogItem = ({ _id, createdAt, env, message, action, component, 
                 href={`/app-dashboard/errors/${_id}`}
             >
                 <Box>
-                    <Typography>{message}</Typography>
+                    <Typography fontSize={{ xs: 10, sm: 12, md: 14 }}>{message}</Typography>
                     <TimeAgo date={createdAt}/>
                 </Box>
-                <Typography fontWeight={600} color={isSolved ? "success" : "error"}>{isSolved ? "SOLVED" : "UNSOLVED"}</Typography>
+                <Typography fontWeight={600} color={isSolved ? "success" : "error"}>{isSolved ? "SOLVED" : "PENDING"}</Typography>
             </Box>
         )
     }
@@ -86,17 +89,25 @@ export const ErrorLogItem = ({ _id, createdAt, env, message, action, component, 
   return (
     <Box p={2} mb={4}>
 
-        <Box display="flex" alignItems="center" justifyContent="space-between">
-            <Box display="flex" alignItems="center">
-                <Typography width={ITEM_WIDHT} fontWeight={600} fontSize={{ xs: 10, sm: 12 }}>
-                    ErrorLog ID:
-                </Typography>
-                <Typography fontSize={{ xs: 10, sm: 12 }}>{_id}</Typography>
-            </Box>
-            <Typography color={solved ? "success" : "error"} fontWeight={600} fontSize={{ xs: 10, sm: 12 }}>
-                {solved ? "SOLVED": "UNSOLVED"}
-            </Typography>
-        </Box>
+      <Box mb={2} display="flex" alignItems="center" justifyContent="space-between" gap={2} flexDirection={{ xs: "column", md: "row" }}> 
+        <StatsItem
+          color="red"
+          icon={<Typography fontSize={24}>🆔</Typography>}
+          itemWidth="350px"
+          mainTitle="Error ID"
+          subTitle={_id}
+          copyIcon
+          copyValue={_id}
+          copyValueMsg="Error ID"
+          fontSizeSubtitle={10}
+        />
+        <StatsItem
+          color={isSolved ? "green" : "red"}
+          icon={isSolved ? <ReportGmailerrorredIcon/> : <ReportIcon/> }
+          mainTitle={isSolved ? "SOLVED" : "PENDING"}
+          subTitle="Status"
+        />
+      </Box>
 
       <Divider sx={{ my: 1 }} />
       <ItemText leftValue="Message" rightValue={message} />

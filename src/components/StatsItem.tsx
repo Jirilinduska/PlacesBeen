@@ -73,6 +73,8 @@ type Props = {
     copyIcon?: boolean
     copyValue?: string
     fontSizeSubtitle?: number
+    copyValueMsg?: string
+    imgUrl?: string
 }
 
 const spin = keyframes({
@@ -80,9 +82,16 @@ const spin = keyframes({
   "100%": { transform: "rotate(360deg)" },
 })
 
-export const StatsItem = ({ icon, mainTitle, subTitle, href, color, loading, itemWidth = "230px", copyIcon, copyValue, fontSizeSubtitle = 14 } : Props) => {
+export const StatsItem = ({ icon, mainTitle, subTitle, href, color, loading, itemWidth = "230px", copyIcon, copyValue, copyValueMsg, fontSizeSubtitle = 14, imgUrl } : Props) => {
 
     const colors = handleProfileStatsItemColor(color)
+
+    const handleIcon = () => {
+      if(loading) return <HourglassEmptyIcon />
+      if(!loading && icon) return icon 
+      if(!loading && imgUrl) return <img className="w-full h-full" src={imgUrl} alt={imgUrl} />
+      return null   
+    }
 
     const content = (
         <Box
@@ -120,7 +129,7 @@ export const StatsItem = ({ icon, mainTitle, subTitle, href, color, loading, ite
               animation: loading ? `${spin} 2s linear infinite` : "none"
             }}
           >
-            {loading ? <HourglassEmptyIcon /> : icon}
+            {handleIcon()}
           </Box>
     
           <Box>
@@ -136,7 +145,7 @@ export const StatsItem = ({ icon, mainTitle, subTitle, href, color, loading, ite
             
           </Box>
 
-          {copyIcon && copyValue && <ButtonCopy copyValue={copyValue} />}
+          {copyIcon && copyValue && <ButtonCopy copyValue={copyValue} copyValueMsg={copyValueMsg} />}
         </Box>
       )
     

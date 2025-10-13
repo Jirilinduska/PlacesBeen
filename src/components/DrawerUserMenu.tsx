@@ -16,6 +16,7 @@ import SpaceDashboardIcon from '@mui/icons-material/SpaceDashboard';
 import { useIsMobile } from "@/hooks/useIsMobile"
 import { useEffect, useState } from "react"
 import { IUserRoles } from "@/interfaces/interfaces"
+import TravelExploreIcon from '@mui/icons-material/TravelExplore';
 
 type Props = {
     open: boolean
@@ -109,6 +110,15 @@ export const DrawerUserMenu = ({ open, onClose } : Props) => {
             >
                 <PlaceIcon />
                 <Typography fontWeight={500}>Places to visit</Typography>
+            </Link>    
+
+            <Link 
+                href={`/browse`}
+                onClick={onClose}
+                className="flex items-center gap-3 p-2 cursor-pointer text-white hover:bg-gray-600 hover:rounded-lg"
+            >
+                <TravelExploreIcon />
+                <Typography fontWeight={500}>Browse</Typography>
             </Link>          
 
             <Link 

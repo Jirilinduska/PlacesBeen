@@ -23,6 +23,12 @@ type Props = {
 }
 
 export const ModalAreYouSure = ({ open, title, onClose, onSubmit, onDecline, loading } : Props) => {
+
+    const handleSubmitClick = () => {
+        onSubmit()
+        onClose()
+    }
+
   return (
     <Modal open={open} onClose={onClose}>
         <Box sx={style}>
@@ -32,7 +38,7 @@ export const ModalAreYouSure = ({ open, title, onClose, onSubmit, onDecline, loa
                     fullWidth
                     color="success"
                     variant="contained"
-                    onClick={onSubmit}
+                    onClick={handleSubmitClick}
                     loading={loading}
                 >
                     Yes

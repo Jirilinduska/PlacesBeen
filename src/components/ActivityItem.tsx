@@ -67,7 +67,7 @@ export const ActivityItem = ({ data } : { data: IActivityWithID }) => {
                     variant="outlined"
                     fullWidth
                 >
-                    User
+                    Show user
                 </Button> 
             )
         }

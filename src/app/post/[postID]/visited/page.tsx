@@ -1,0 +1,33 @@
+import { MarkPostAsVisited } from "@/components/MarkPostAsVisited"
+import { IPost } from "@/interfaces/interfaces"
+import { Post } from "@/models/Post"
+import { auth } from "@clerk/nextjs/server"
+import { Box } from "@mui/material"
+import { notFound, redirect } from "next/navigation"
+
+
+type Props = {
+    params: Promise<{ postID: string }>
+}
+
+export default async function MarkAsVisitedPostPage({ params } : Props) {
+
+    const { userId } = await auth()
+    const { postID } = await params
+    const post = await Post.findById(postID).lean<IPost>()
+
+    if(!post) return notFound()
+    if(post.userID !== userId) return notFound() // TODO not_found, loading
+    if(post.beenThere) redirect(`/post/${postID}`)
+
+    const postData = {
+        ...post,
+        _id: post._id.toString()
+    }
+
+  return (
+    <Box minHeight="100vh">
+        <MarkPostAsVisited data={postData}/>
+    </Box>
+  );
+}

@@ -1,4 +1,5 @@
 import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
+import { StatsItem } from "@/components/StatsItem"
 import { Box, Skeleton, Typography } from "@mui/material"
 
 export default async function AppDashboardUsersPageLoading() {
@@ -6,7 +7,14 @@ export default async function AppDashboardUsersPageLoading() {
   return (
     <AppDashboardWrapper>
 
-      <Typography mb={2} variant="h6" fontWeight={600}>Users</Typography>
+      <Typography variant="h6" fontWeight={600}>Users</Typography>
+
+      <Box my={2} display="flex" alignItems="center" gap={2} flexWrap="wrap">
+          <StatsItem
+            loading
+            color="blue"
+          />
+        </Box>
 
       <Box>
         <Box display="flex" justifyContent="space-between" gap={4} my={4}>

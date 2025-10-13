@@ -1,8 +1,8 @@
 "use client";
 
-import { Box, Skeleton, Typography } from "@mui/material"
-import { DashboardItem } from "./DashboardItem"
+import { Box, Typography } from "@mui/material"
 import { useAuth, useUser } from "@clerk/nextjs"
+import { StatsItem } from "./StatsItem"
 
 type Props = {
     placesBeen: number | null
@@ -20,52 +20,54 @@ export const DashboardStats = ({ placesBeen, placesWantVisit, loading, placesBee
   const thisYear = new Date().getFullYear()
   const lastYear = new Date().getFullYear() - 1
 
-  if(loading) {
-    return (
-      <Box color="black">
-        <Skeleton variant="text" sx={{ fontSize: 20, mb: 1 }} />
-        <Skeleton variant="text" sx={{ fontSize: 20, mb: 1 }} />
-        <Skeleton variant="text" sx={{ fontSize: 20, mb: 1 }} />
-        <Skeleton variant="text" sx={{ fontSize: 20, mb: 1 }} />
-      </Box>
-    )
-  }
-
   return (
     <Box color="black">
 
       <Typography textAlign="center" mb={2} fontWeight={600}>Welcome back, {user?.username}!</Typography>
 
-      <DashboardItem
-        amount={placesBeen || 0}
-        href={`/profile/${userId}/been`}
-        pinColor="red"
-        title="Places visited"
-        openButtonTitle="Show visited posts"
-      />
+      <Box display="flex" flexDirection="column" gap={2}>
 
-      <DashboardItem
-        amount={placesBeenThisYear || 0}
-        href={`/profile/${userId}/been/${thisYear}`}
-        pinColor="red"
-        title={`Places visited (${thisYear})`}
-        openButtonTitle={`Show visited posts (${thisYear})`}
-      />
+        <StatsItem 
+          color="green"
+          href={`/profile/${userId}/been`}
+          mainTitle={placesBeen?.toString() || "0"}
+          loading={loading}
+          subTitle="Places visited"
+          itemWidth="100%"
+          imgUrl="/images/red_pin.png"
+        />
 
-      <DashboardItem
-        amount={placesBeenLastYear || 0}
-        href={`/profile/${userId}/been/${lastYear}`}
-        pinColor="red"
-        title={`Places visited (${lastYear})`}
-        openButtonTitle={`Show visited posts (${lastYear})`}
-      />
+        <StatsItem 
+          color="green"
+          href={`/profile/${userId}/been/${thisYear}`}
+          mainTitle={placesBeenThisYear?.toString() || "0"}
+          subTitle={`Places visited (${thisYear})`}
+          loading={loading}
+          itemWidth="100%"
+          imgUrl="/images/red_pin.png"
+        />
 
-      <DashboardItem
-        amount={placesWantVisit || 0}
-        href={`/profile/${userId}/been`}
-        pinColor="black"
-        title="Places to visit"
-      />
+        <StatsItem 
+          color="green"
+          href={`/profile/${userId}/been/${lastYear}`}
+          mainTitle={placesBeenLastYear?.toString() || "0"}
+          subTitle={`Places visited (${lastYear})`}
+          loading={loading}
+          itemWidth="100%"
+          imgUrl="/images/red_pin.png"
+        />
+
+        <StatsItem 
+          color="green"
+          href={`/profile/${userId}/wants-visit`}
+          mainTitle={placesWantVisit?.toString() || "0"}
+          loading={loading}
+          subTitle="Places to visit"
+          itemWidth="100%"
+          imgUrl="/images/black_pin.png"
+        />
+
+      </Box>
 
     </Box>
   );
