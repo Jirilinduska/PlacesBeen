@@ -7,9 +7,10 @@ import { useUser } from "@clerk/nextjs"
 type Props = {
     postCreatedBy: string
     postID: string
+    fontSize?: "small" | "medium" | "large"
 }
 
-export const ButtonMarkAsVisited = ({ postCreatedBy, postID } : Props) => {
+export const ButtonMarkAsVisited = ({ postCreatedBy, postID, fontSize = "small" } : Props) => {
 
     const { user } = useUser()
 
@@ -19,7 +20,7 @@ export const ButtonMarkAsVisited = ({ postCreatedBy, postID } : Props) => {
   return (
     <Tooltip title="Mark as visited">
         <IconButton href={`/post/${postID}/visited`}>
-            <BeenhereIcon fontSize="small" color="success" />
+            <BeenhereIcon fontSize={fontSize} color="success" />
         </IconButton>
     </Tooltip>
   );

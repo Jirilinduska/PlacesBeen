@@ -14,6 +14,8 @@ import { auth } from "@clerk/nextjs/server"
 import { Box, Divider, Typography } from "@mui/material"
 import { notFound } from "next/navigation"
 import { EllipsisText } from "@/components/EllipsisText"
+import { ButtonMarkAsVisited } from "@/components/ButtonMarkAsVisited"
+import { NotFound } from "@/components/NotFound"
 
 type Props = {
     params: Promise<{ postID: string }>
@@ -33,6 +35,12 @@ export default async function PostPage({ params } : Props) {
         return (
             <Box bgcolor="white" minHeight="100vh" display="flex" alignItems="center" justifyContent="center">
                 <Typography>This post is private.</Typography>
+                <NotFound
+                    message="This post is private"
+                    btnTitle="Feed"
+                    href="/feed"
+                    showBtn
+                />
             </Box>
         )
     }
@@ -49,6 +57,14 @@ export default async function PostPage({ params } : Props) {
                 />
                 {userId && isContentMine(userId, post.userID) && 
                     <>
+                        {!post.beenThere && 
+                            <ButtonMarkAsVisited 
+                                postCreatedBy={post.userID} 
+                                postID={postID} 
+                                fontSize="medium" 
+                            />
+                        }
+
                         <ButtonEditPost
                             postID={postID}
                         />
@@ -107,7 +123,7 @@ export default async function PostPage({ params } : Props) {
 
             <Divider />
 
-            <Box mt={4}>
+            <Box mt={4} display="flex" alignItems="center" justifyContent="space-between">
                 <Emoji postID={postID} />
             </Box>
         </Box>

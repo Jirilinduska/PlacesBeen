@@ -17,8 +17,11 @@ export default async function MarkAsVisitedPostPage({ params } : Props) {
     const post = await Post.findById(postID).lean<IPost>()
 
     if(!post) return notFound()
-    if(post.userID !== userId) return notFound() // TODO not_found, loading
-    if(post.beenThere) redirect(`/post/${postID}`)
+    if(post.beenThere) {
+        redirect(`/post/${postID}`)
+        return  
+    }
+    if(post.userID !== userId) return notFound()
 
     const postData = {
         ...post,

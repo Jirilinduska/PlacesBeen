@@ -88,6 +88,10 @@ export const EditPost = ({ data } : { data: IPost }) => {
 
 
     const handleSubmit = async() => {
+        if(post.images.length === 0) {
+            enqueueSnackbar("Upload at least one image", { variant: "error" })
+            return
+        }
         if(!post.placeTitle) {
             setState((prev) => ({...prev, error: "placeTitle"}))
             return
