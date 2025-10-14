@@ -191,6 +191,12 @@ export interface ITask extends INewTask {
     
 }
 
+export type CloudinaryResource = {
+    secure_url: string
+    public_id: string
+    bytes: number
+}
+
 export type AppDashboardData = {
     usersCount: number
     postsCount: number

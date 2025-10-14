@@ -1,5 +1,5 @@
 import { handleError } from "@/helpers/handleError"
-import { IAppSettings } from "@/interfaces/interfaces"
+import { CloudinaryResource, IAppSettings } from "@/interfaces/interfaces"
 import cloudinary from "@/lib/cloudinary"
 import { connectDB } from "@/lib/mongo"
 import { AppSettings } from "@/models/AppSettings"
@@ -171,7 +171,7 @@ export async function scanUnusedImagesService() : Promise<ScanUnusedImagesServic
         })
 
         const allCloudinaryUrls: string[] = cloudinaryImages.resources.map(
-            (r: any) => r.secure_url
+            (r: CloudinaryResource) => r.secure_url
         )
 
         const posts = await Post.find({}, { images: 1 }) 
