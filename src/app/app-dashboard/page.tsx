@@ -1,17 +1,13 @@
-import { Post } from "@/models/Post"
-import { Report } from "@/models/Report"
-import { clerkClient } from "@clerk/nextjs/server"
 import { Box, Button, Divider, Typography } from "@mui/material"
 import { ActivityItem } from "@/components/ActivityItem"
-import { IActivityWithID } from "@/interfaces/interfaces"
-import { Activity } from "@/models/Activity"
-import SupervisedUserCircleIcon from '@mui/icons-material/SupervisedUserCircle';
-import FeedIcon from '@mui/icons-material/Feed';
-import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
+import { AppDashboardData, IActivityWithID } from "@/interfaces/interfaces"
 import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
-import { ErrorLog } from "@/models/ErrorLog"
 import { Metadata } from "next"
-import { StatsItem } from "@/components/StatsItem"
+import { getAppDashobardData } from "../actions"
+import { notFound } from "next/navigation"
+import { AppDashboardStats } from "@/components/AppDashboardStats"
+import { AppDashboardStatsCloudinary } from "@/components/AppDashboardStatsCloudinary"
+import { AppDashboardStatsMongo } from "@/components/AppDashboardStatsMongo"
 
 const APP_DASHBOARD = "/app-dashboard"
 
@@ -21,17 +17,28 @@ export const metadata: Metadata = {
 
 export default async function AppDashboardPage() {
 
-  const client = await clerkClient()
-  const usersCount = await client.users.getCount()
-  const postsCount = (await Post.find()).length
-  const unresolvedReportsCount = (await Report.find({ isSolved: false })).length
-  const unsolvedErrorsCount = (await ErrorLog.find({ isSolved: false })).length
+  let dashboardData: AppDashboardData = {
+    usersCount: 0,
+    postsCount: 0,
+    unresolvedReportsCount: 0,
+    unsolvedErrorsCount: 0,
+    activities: [],
+    cloudinaryImagesCount: 0,
+    cloudinaryUsedGB: "",
+    cloudinarLimitGB: "",
+    cloudinaryUsedPercent: "",
+    mongoCollectionsCount: 0,
+    mongoDocumentsCount: 0,
+    mongoPercentUsed: "",
+    mongoStatus: false
+  }
 
-  const activities = await Activity.find().lean<IActivityWithID[]>().limit(3).sort({ createdAt: -1 })
-  const activitiesPlain = activities.map(x => ({
-    ...x,
-    _id: x._id.toString(),
-}))
+  const result = await getAppDashobardData()
+  if (result.success) {
+    dashboardData = result.data
+  } else {
+    return notFound()
+  }
 
 
   return (
@@ -39,48 +46,41 @@ export default async function AppDashboardPage() {
 
       <Typography mb={2} variant="h6" fontWeight={600}>App dashboard</Typography>
 
-      <Box display="flex" alignItems="center" justifyContent={{ xs: "center", md: "start" }} gap={2} flexWrap="wrap">
+      <AppDashboardStats
+          postsCount={dashboardData.postsCount}
+          unresolvedReportsCount={dashboardData.unresolvedReportsCount}
+          unsolvedErrorsCount={dashboardData.unsolvedErrorsCount}
+          usersCount={dashboardData.usersCount}
+      />
 
-        <StatsItem
-          color="blue"
-          icon={<SupervisedUserCircleIcon />}
-          mainTitle={usersCount.toString()}
-          subTitle="Users"
-          href={`${APP_DASHBOARD}/users`}
-        />
+      <Divider sx={{ mt: 4, mb: 2 }}/>
 
-        <StatsItem
-          color="cyan"
-          icon={<FeedIcon />}
-          mainTitle={postsCount.toString()}
-          subTitle="Posts"
-          href={`${APP_DASHBOARD}/posts`}
-        />
+      <Typography mb={2} variant="h6" fontWeight={600}>Cloudinary</Typography>
 
-        <StatsItem
-          color="orange"
-          icon={<ErrorOutlineIcon />}
-          mainTitle={unresolvedReportsCount.toString()}
-          subTitle="New reports"
-          href={`${APP_DASHBOARD}/reports`}
-        />
+      <AppDashboardStatsCloudinary
+        imagesCount={dashboardData.cloudinaryImagesCount}
+        usedGB={dashboardData.cloudinaryUsedGB}
+        limitGB={dashboardData.cloudinarLimitGB}
+        percentUsed={dashboardData.cloudinaryUsedPercent}
+      />
 
-        <StatsItem
-          color="red"
-          icon={<ErrorOutlineIcon />}
-          mainTitle={unsolvedErrorsCount.toString()}
-          subTitle="New errors"
-          href={`${APP_DASHBOARD}/errors`}
-        />
-      
-      </Box>
+      <Divider sx={{ mt: 4, mb: 2 }}/>
 
-      <Divider sx={{ my: 4  }}/>
+      <Typography mb={2} variant="h6" fontWeight={600}>Mongo Database</Typography>
+
+      <AppDashboardStatsMongo
+        collectionsCount={dashboardData.mongoCollectionsCount}
+        dbStatus={dashboardData.mongoStatus}
+        documentsCount={dashboardData.mongoDocumentsCount}
+        percentUsed={dashboardData.mongoPercentUsed}
+      />
+
+      <Divider sx={{ mt: 4, mb: 2 }}/>
 
       <Typography mb={2} variant="h6" fontWeight={600}>Recently:</Typography>
 
       <Box>
-        {activitiesPlain.map((x: IActivityWithID) => <ActivityItem key={x._id} data={x} /> )}
+        {dashboardData.activities.map((x: IActivityWithID) => <ActivityItem key={x._id} data={x} /> )}
         <Button
           sx={{ mt: 2 }}
           href={`${APP_DASHBOARD}/activity`}

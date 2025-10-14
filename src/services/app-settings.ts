@@ -1,11 +1,10 @@
 import { handleError } from "@/helpers/handleError"
-import { IAppSettings, IUserRoles } from "@/interfaces/interfaces"
+import { IAppSettings } from "@/interfaces/interfaces"
 import cloudinary from "@/lib/cloudinary"
 import { connectDB } from "@/lib/mongo"
 import { AppSettings } from "@/models/AppSettings"
 import { deleteImageFromCloudinaryService, deleteMultipleImagesFromCloudinaryService } from "./cloudinary"
 import { Post } from "@/models/Post"
-import { clerkClient } from "@clerk/nextjs/server"
 
 
 export type GetAdminAppSettingsServiceType =
@@ -23,7 +22,8 @@ export async function getAdminAppSettingsService() : Promise<GetAdminAppSettings
 
         const appSettings: IAppSettings = {
             maintenance: appSettingsDB?.maintenance || false,
-            profileBgImages: appSettingsDB?.profileBgImages || []
+            profileBgImages: appSettingsDB?.profileBgImages || [],
+            unusedImagesLastScan: appSettingsDB?.unusedImagesLastScan || new Date()
         }
 
         return { success: true, appSettings }
@@ -44,7 +44,9 @@ export async function uploadAdminProfileBgImageService(base64data: string) : Pro
     try {
         await connectDB()
         const appSettings = await AppSettings.findOne()
-        const uploaded = await cloudinary.uploader.upload(base64data)
+        const uploaded = await cloudinary.uploader.upload(base64data, {
+            folder: "places_been", 
+        })
         const imgUrl = uploaded.secure_url 
         appSettings.profileBgImages.push(imgUrl)
         await appSettings.save()
@@ -149,6 +151,59 @@ export async function deletePostImageByAdminService(imgUrl: string, postID: stri
             action: "Delete post image by admin",
             component: "deletePostImageByAdminService()",
             input: { imgUrl, postID }
+        })
+        return { success: false, errMsg }
+    }
+}
+
+export type ScanUnusedImagesServiceType =
+  | { success: true, images: string[] }
+  | { success: false, errMsg: string }
+
+export async function scanUnusedImagesService() : Promise<ScanUnusedImagesServiceType> {
+    try {
+        await connectDB()
+        const cloudinaryImages = await cloudinary.api.resources({
+            type: "upload",
+            resource_type: "image",
+            prefix: "places_been/",
+            max_results: 500,
+        })
+
+        const allCloudinaryUrls: string[] = cloudinaryImages.resources.map(
+            (r: any) => r.secure_url
+        )
+
+        const posts = await Post.find({}, { images: 1 }) 
+        const usedPostImages: string[] = posts.flatMap((post) => post.images || [])
+        const appSettings = await AppSettings.findOne()
+        const usedAppImages: string[] = appSettings?.profileBgImages || []
+        const allUsedImages = [...usedPostImages, ...usedAppImages]
+        const unusedImages = allCloudinaryUrls.filter((url) => !allUsedImages.includes(url))
+        appSettings.unusedImagesLastScan = new Date()
+        await appSettings.save()
+        return { success: true, images: unusedImages }
+    } catch (error: unknown) {
+        const { errMsg } = await handleError(error, {
+            action: "Scan unused images",
+            component: "scanUnusedImagesService()",
+        })
+        return { success: false, errMsg }
+    }
+}
+export type DeleteUnusedImagesServiceType =
+  | { success: true }
+  | { success: false, errMsg: string }
+
+export async function deleteUnusedImagesService(imgArr: string[]) : Promise<DeleteUnusedImagesServiceType> {
+    try {
+        await deleteMultipleImagesFromCloudinaryService(imgArr)
+        return { success: true }
+    } catch (error: unknown) {
+        const { errMsg } = await handleError(error, {
+            action: "Delete unused images",
+            component: "deleteUnusedImagesService()",
+            input: { imgArr }
         })
         return { success: false, errMsg }
     }

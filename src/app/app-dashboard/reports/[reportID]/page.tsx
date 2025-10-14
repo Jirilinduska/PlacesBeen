@@ -2,6 +2,7 @@ import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
 import BreadcrumbsAdminPanel from "@/components/BreadcrumbsAdminPanel"
 import { ReportItem } from "@/components/ReportItem"
 import { IReport } from "@/interfaces/interfaces"
+import { connectDB } from "@/lib/mongo"
 import { Report } from "@/models/Report"
 import { Box } from "@mui/material"
 import { notFound } from "next/navigation"
@@ -13,7 +14,7 @@ type Props = {
 export default async function AppDashboardReportIDPage({ params } : Props) {
 
     const { reportID } = await params
-
+    await connectDB()
     const reportDB = await Report.findById(reportID).lean<IReport>()
 
     if(!reportDB) {

@@ -6,6 +6,7 @@ import { IAppSettings } from "@/interfaces/interfaces"
 import EngineeringIcon from '@mui/icons-material/Engineering';
 import { useState } from "react"
 import { AppSettingsBgImages } from "./AppSettingsBgImages"
+import { AppSettingsUnusedImages } from "./AppSettingsUnusedImages"
 
 type Props = {
     appSettings: IAppSettings
@@ -39,6 +40,10 @@ export const AppSettings = ({ appSettings } : Props) => {
         {/* Profile Bg Images */}
         <Box my={4}>
             <AppSettingsBgImages images={appSettings.profileBgImages} />
+        </Box>
+
+        <Box my={4}>
+            <AppSettingsUnusedImages lastScan={appSettings.unusedImagesLastScan} />
         </Box>
 
     </Box>

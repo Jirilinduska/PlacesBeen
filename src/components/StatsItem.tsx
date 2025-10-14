@@ -6,7 +6,8 @@ import Link from "next/link"
 import HourglassEmptyIcon from '@mui/icons-material/HourglassEmpty';
 import { ButtonCopy } from "./ButtonCopy"
 
-type Color = "pink" | "blue" | "green" | "orange" | "purple" | "teal" | "yellow" | "red" | "cyan" | "lime"
+type Color = 
+  "pink" | "blue" | "green" | "orange" | "purple" | "teal" | "yellow" | "red" | "cyan" | "lime" | "mongoDB" | "cloudinary"
 
 const handleProfileStatsItemColor = (color: Color) => {
     let bgColor = "";
@@ -53,6 +54,14 @@ const handleProfileStatsItemColor = (color: Color) => {
             bgColor = "#F9FBE7";
             textColor = "#AFB42B";
             break;
+        case "mongoDB":
+            bgColor = "#E8F5E9";
+            textColor = "#47A248"; 
+            break;
+        case "cloudinary":
+            bgColor = "#BBDEFB"; 
+            textColor = "#1976D2";
+              break;
         default:
             bgColor = "#F5F5F5";
             textColor = "#424242";

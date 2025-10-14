@@ -12,7 +12,7 @@ type Props = {
 export default async function AppDashboardUserPage({ params } : Props) {
 
     const { userID } = await params
-
+    
     let user
     try {
         const client = await clerkClient()
@@ -20,7 +20,6 @@ export default async function AppDashboardUserPage({ params } : Props) {
     } catch (error) {
         return notFound()
     }
-
 
     const userData: IClerkUser = {
         createdAt: user.createdAt,

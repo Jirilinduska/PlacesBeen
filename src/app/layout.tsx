@@ -4,6 +4,7 @@ import "./globals.css";
 import { Providers } from "@/components/Providers"
 import { AppBar } from "@/components/AppBar"
 import TopLoader from "@/components/TopLoader"
+import EmotionRegistry from "@/components/EmotionRegistry"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,11 +38,13 @@ export default async function RootLayout({
         <body
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
-          <Providers>
-              <AppBar />
-              <TopLoader />
-              {children}
-          </Providers>
+          <EmotionRegistry>
+            <Providers>
+                <AppBar />
+                <TopLoader />
+                {children}
+            </Providers>
+          </EmotionRegistry>
         </body>
       </html>
   );

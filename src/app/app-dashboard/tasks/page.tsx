@@ -9,7 +9,6 @@ import { AdminTask } from "@/models/AdminTask"
 export default async function ComponentName() {
 
     await connectDB()
-
     const tasksDB = await AdminTask
       .find()
       .sort({ pinned: 1 })

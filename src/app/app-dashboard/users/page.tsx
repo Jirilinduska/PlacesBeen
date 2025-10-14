@@ -16,8 +16,6 @@ export default async function AppDashboardUsersPage() {
 
   const client = await clerkClient()
   const usersCount = await client.users.getCount()
-
-
   const usersClerk = (await client.users.getUserList({
     limit: 5,
   }))

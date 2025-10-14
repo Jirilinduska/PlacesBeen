@@ -1,6 +1,6 @@
 import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
 import { StatsItem } from "@/components/StatsItem"
-import { Box, Skeleton, Typography } from "@mui/material"
+import { Box, Divider, Skeleton, Typography } from "@mui/material"
 
 export default async function AppDashboardPageLoading() {
 
@@ -10,26 +10,30 @@ export default async function AppDashboardPageLoading() {
       <Typography mb={2} variant="h6" fontWeight={600}>App dashboard</Typography>
 
       <Box display="flex" alignItems="center" gap={2} flexWrap="wrap">
+        <StatsItem color="blue" loading/>
+        <StatsItem color="cyan" loading/>
+        <StatsItem color="orange" loading/>
+        <StatsItem color="red" loading/>
+      </Box>
 
-        <StatsItem
-            color="blue"
-            loading
-        />
+      <Divider sx={{ mt: 4, mb: 2 }}/>
+      <Typography mb={2} variant="h6" fontWeight={600}>Cloudinary</Typography>
 
-        <StatsItem
-          color="cyan"
-          loading
-        />
+      <Box display="flex" alignItems="center" gap={2} flexWrap="wrap">
+        <StatsItem color="cloudinary" loading/>
+        <StatsItem color="cloudinary" loading/>
+        <StatsItem color="cloudinary" loading/>
+        <StatsItem color="cloudinary" loading/>
+      </Box>
 
-        <StatsItem
-          color="orange"
-          loading
-        />
+      <Divider sx={{ mt: 4, mb: 2 }}/>
+      <Typography mb={2} variant="h6" fontWeight={600}>Mongo Database</Typography>
 
-        <StatsItem
-          color="red"
-          loading
-        />
+      <Box display="flex" alignItems="center" gap={2} flexWrap="wrap">
+        <StatsItem color="mongoDB" loading/>
+        <StatsItem color="mongoDB" loading/>
+        <StatsItem color="mongoDB" loading/>
+        <StatsItem color="mongoDB" loading/>
       </Box>
 
       <Typography mb={2} variant="h6" fontWeight={600}>Recently</Typography>

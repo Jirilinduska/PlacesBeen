@@ -120,6 +120,7 @@ export type ResolveReport = "delete_post" | "keep_post"
 export interface IAppSettings {
     maintenance: boolean
     profileBgImages: string[]
+    unusedImagesLastScan: Date
 }
 
 export type ISearchClerkUsers = {
@@ -188,4 +189,20 @@ export interface INewTask {
 export interface ITask extends INewTask {
     _id: string
     
+}
+
+export type AppDashboardData = {
+    usersCount: number
+    postsCount: number
+    unresolvedReportsCount: number
+    unsolvedErrorsCount: number
+    activities: IActivityWithID[]
+    cloudinaryImagesCount: number
+    cloudinaryUsedGB: string
+    cloudinarLimitGB: string
+    cloudinaryUsedPercent: string
+    mongoStatus: boolean
+    mongoPercentUsed: string
+    mongoCollectionsCount: number
+    mongoDocumentsCount: number
 }

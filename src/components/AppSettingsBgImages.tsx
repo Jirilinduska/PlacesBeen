@@ -113,11 +113,11 @@ export const AppSettingsBgImages = ({ images } : Props) => {
                     <Box display="flex" alignItems="center" flexWrap="wrap" gap={2} my={4}>
                         {data.map((x, i) => (
                             <Box
-                            width={200}
-                            height={100}
-                            position="relative"
-                            key={i}
-                            border="1px solid black"
+                                width={200}
+                                height={100}
+                                position="relative"
+                                key={i}
+                                border="1px solid black"
                             >
                                 <Box width="100%" height="100%" overflow="hidden">
                                     <img

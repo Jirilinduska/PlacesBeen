@@ -2,8 +2,8 @@ import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
 import BreadcrumbsAdminPanel from "@/components/BreadcrumbsAdminPanel"
 import { ReportList } from "@/components/ReportList"
 import { IReport } from "@/interfaces/interfaces"
+import { connectDB } from "@/lib/mongo"
 import { Report } from "@/models/Report"
-import { Typography } from "@mui/material"
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 
 export default async function AppDashboardReportsPage() {
 
+    await connectDB()
     const reportsDB = await Report.find()
         .select("_id reason isSolved createdAt") 
         .lean<IReport[]>()

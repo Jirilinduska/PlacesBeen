@@ -1,5 +1,6 @@
 import { MarkPostAsVisited } from "@/components/MarkPostAsVisited"
 import { IPost } from "@/interfaces/interfaces"
+import { connectDB } from "@/lib/mongo"
 import { Post } from "@/models/Post"
 import { auth } from "@clerk/nextjs/server"
 import { Box } from "@mui/material"
@@ -14,6 +15,8 @@ export default async function MarkAsVisitedPostPage({ params } : Props) {
 
     const { userId } = await auth()
     const { postID } = await params
+    
+    await connectDB()
     const post = await Post.findById(postID).lean<IPost>()
 
     if(!post) return notFound()

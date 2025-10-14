@@ -4,7 +4,8 @@ import { isAdminHelper } from "@/helpers/isAdmin"
 import { ActitivyReason, IPost, ISubTask, IUserRoles, ReportReason, ResolveReport, TaskPriority, TaskState } from "@/interfaces/interfaces"
 import { CreateActivityServiceType, DeleteOldActivitiesServiceType, GetActivitiesServiceType, createActivityService, deleteOldActivitiesService, getActivitiesService } from "@/services/activities"
 import { ChangeAdminTaskStateServiceType, CheckSubTaskServiceType, CreateAdminTaskServerType, CreateSubTaskServiceType, DeleteAdminTaskServiceType, TogglePinnedAdminTaskServiceType, changeAdminTaskStateService, checkSubTaskService, createAdminTaskService, createSubTaskService, deleteAdminTaskService, togglePinnedAdminTaskService } from "@/services/admin-tasks"
-import { DeletePostByAdminServiceType, DeletePostImageAdminServiceType, GetAdminAppSettingsServiceType, GetProfileBackgroundsServiceType, RemoveAdminProfileBgImageServiceType, UploadAdminProfileBgImageServiceType, deletePostByAdminService, deletePostImageByAdminService, getAdminAppSettingsService, getProfileBackgroundsService, removeAdminProfileBgImageService, uploadAdminProfileBgImageService } from "@/services/app-settings"
+import { GetAppDashobardDataServiceType, getAppDashobardDataService } from "@/services/app-dashboard"
+import { DeletePostByAdminServiceType, DeletePostImageAdminServiceType, DeleteUnusedImagesServiceType, GetAdminAppSettingsServiceType, GetProfileBackgroundsServiceType, RemoveAdminProfileBgImageServiceType, ScanUnusedImagesServiceType, UploadAdminProfileBgImageServiceType, deletePostByAdminService, deletePostImageByAdminService, deleteUnusedImagesService, getAdminAppSettingsService, getProfileBackgroundsService, removeAdminProfileBgImageService, scanUnusedImagesService, uploadAdminProfileBgImageService } from "@/services/app-settings"
 import { ChangeImageClerkServiceType, ChangeUsernameClerkServiceType, DeleteUserImgServiceType, GetUserFromClerkServiceType, GetUserNameFromClerkServiceType, SearchUsersFromClerkServiceType, SetUserLockServiceType, SetUserRoleServiceType, changeImageClerkService, changeUsernameClerkService, deleteUserImgService, getUserFromClerkService, getUsernameFromClerkService, searchUsersFromClerkService, setUserLockService, setUserRoleService } from "@/services/clerk"
 import { DeleteImageFromCloudinaryServiceType, deleteImageFromCloudinaryService } from "@/services/cloudinary"
 import { GetErrLogsServiceType, MarkErrLogAsSolvedServiceType, getErrLogsService, logErrorService, markErrLogAsSolvedService } from "@/services/error-logs"
@@ -157,6 +158,24 @@ export async function deletePostImageByAdmin(imgUrl: string, postID: string) : P
     const { errorMsg, isAdmin } = await isAdminHelper()
     if(!isAdmin) return { success: false, errMsg: errorMsg! }
     return await deletePostImageByAdminService(imgUrl, postID)
+}
+
+export async function scanUnusedImages() : Promise<ScanUnusedImagesServiceType> {
+    const { errorMsg, isAdmin } = await isAdminHelper(true) // SUBADMIN
+    if(!isAdmin) return { success: false, errMsg: errorMsg! }
+    return await scanUnusedImagesService()
+}
+
+export async function deleteUnusedImages(imgArr: string[]) : Promise<DeleteUnusedImagesServiceType> {
+    const { errorMsg, isAdmin } = await isAdminHelper(true) // SUBADMIN
+    if(!isAdmin) return { success: false, errMsg: errorMsg! }
+    return await deleteUnusedImagesService(imgArr)
+}
+
+export async function getAppDashobardData() : Promise<GetAppDashobardDataServiceType> {
+    const { errorMsg, isAdmin } = await isAdminHelper(true) // SUBADMIN
+    if(!isAdmin) return { success: false, errMsg: errorMsg! }
+    return await getAppDashobardDataService()
 }
 
 
