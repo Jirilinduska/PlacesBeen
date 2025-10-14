@@ -38,13 +38,13 @@ export default async function RootLayout({
         <body
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
-          <EmotionRegistry>
+          {/* <EmotionRegistry> */}
             <Providers>
                 <AppBar />
                 <TopLoader />
                 {children}
             </Providers>
-          </EmotionRegistry>
+          {/* </EmotionRegistry> */}
         </body>
       </html>
   );
