@@ -2,6 +2,7 @@ import { AppDashboardWrapper } from "@/components/AppDashboardWrapper";
 import BreadcrumbsAdminPanel from "@/components/BreadcrumbsAdminPanel"
 import { ErrorLogItem } from "@/components/ErrorLogItem";
 import { IErrorLog } from "@/interfaces/interfaces";
+import { connectDB } from "@/lib/mongo"
 import { ErrorLog } from "@/models/ErrorLog";
 import { notFound } from "next/navigation";
 
@@ -12,6 +13,7 @@ type Props = {
 export default async function AppDashboardErrorIDPage({ params }: Props) {
   const { errorID } = await params;
 
+  await connectDB()
   const errorLogDB = await ErrorLog.findById(errorID).lean<IErrorLog>();
 
   if (!errorLogDB) {
