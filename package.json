@@ -19,6 +19,7 @@
     "@mui/x-date-pickers": "^8.11.2",
     "@mui/x-date-pickers-pro": "^8.11.2",
     "cloudinary": "^2.7.0",
+    "d3-geo": "^3.1.1",
     "dayjs": "^1.11.18",
     "framer-motion": "^12.23.22",
     "leaflet": "^1.9.4",
@@ -30,8 +31,10 @@
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-leaflet": "^5.0.0",
+    "react-simple-maps": "^3.0.0",
     "react-swipeable": "^7.0.2",
     "react-world-flags": "^1.6.0",
+    "topojson-client": "^3.1.0",
     "tss-react": "^4.9.19"
   },
   "devDependencies": {

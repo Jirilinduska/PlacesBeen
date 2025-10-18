@@ -21,6 +21,7 @@ export const AppDashboardStatsMongo = ({ collectionsCount, dbStatus, documentsCo
             icon={dbStatus ? <CheckCircleIcon /> : <WarningIcon />}
             mainTitle={dbStatus ? "OK" : "Error"}
             subTitle="Database"
+            highlighted={!dbStatus}
         />
 
         <StatsItem

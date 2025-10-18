@@ -91,6 +91,7 @@ export interface IUserMongo {
     userIDClerk: string
     profileBgImg: string
     isBanned: boolean
+    geogeoapifyPlaceIDs: string[]
 }
 
 export type ActitivyReason = 
@@ -211,4 +212,72 @@ export type AppDashboardData = {
     mongoPercentUsed: string
     mongoCollectionsCount: number
     mongoDocumentsCount: number
+}
+
+export type PlaceRaw = {
+    type: "Feature";
+    geometry: {
+      type: "Point";
+      coordinates: [number, number]; // [lon, lat]
+    };
+    properties: {
+      name: string;
+      name_international?: {
+        de?: string;
+        [key: string]: string | undefined;
+      };
+      address_line1?: string;
+      address_line2?: string;
+      building?: {
+        levels?: number;
+        type?: string;
+        flats?: number;
+      };
+      categories?: string[];
+      city?: string;
+      district?: string;
+      municipality?: string;
+      country?: string;
+      country_code?: string;
+      county?: string;
+      state?: string;
+      postcode?: string;
+      street?: string;
+      housenumber?: string;
+      suburb?: string;
+      lat: number;
+      lon: number;
+      contact?: {
+        phone?: string | number;
+        email?: string;
+      };
+      opening_hours?: string;
+      description?: string;
+      website?: string;
+      historic?: {
+        type?: string;
+        castle_type?: string;
+      };
+      wiki_and_media?: {
+        wikidata?: string;
+        wikipedia?: string;
+        [key: string]: string | undefined;
+      };
+      details?: string[];
+      place_id: string;
+      formatted?: string;
+      iso3166_2?: string;
+      iso3166_2_sublevel?: string;
+    };
+};
+
+
+export type PlaceWikiData = {
+    name: string,
+    lat: number,
+    lon: number,
+    imageUrl: string,
+    wiki: string,
+    countryCode: string
+    placeID: string
 }

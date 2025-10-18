@@ -28,6 +28,7 @@ export default async function FeedPage() {
         initialPosts={posts}
         isPublic="yes"
         userID={null}
+        paddingY={16}
       />
     </Box>
   )

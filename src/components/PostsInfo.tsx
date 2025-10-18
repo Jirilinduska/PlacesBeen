@@ -3,10 +3,11 @@
 import { IPost } from "@/interfaces/interfaces"
 import { Box, CircularProgress, TextField, Typography } from "@mui/material"
 import debounce from "lodash.debounce"
-import { useCallback, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { PostItem } from "./PostItem"
 import { StatsItem } from "./StatsItem"
 import DynamicFeedIcon from '@mui/icons-material/DynamicFeed';
+import { useRouter, useSearchParams } from "next/navigation"
 
 type Props = {
     postsCount: number
@@ -16,10 +17,13 @@ type Props = {
 
 export const PostInfo = ({ postsCount, postsBeen, postsWantVisit } : Props) => {
 
+    const searchParams = useSearchParams()
+    const router = useRouter()
+
     const [results, setResults] = useState<IPost[]>([])
     const [loading, setLoading] = useState(false)
     const [searchValueLocation, setSearchValueLocation] = useState("")
-    const [searchValuePostID, setSearchValuePostID] = useState("")
+    const [searchValuePostID, setSearchValuePostID] = useState(searchParams.get("postId") || "")
     const [searchValueUserID, setSearchValueUserID] = useState("")
 
     const fetchLocation = async (search: string) => {
@@ -65,6 +69,10 @@ export const PostInfo = ({ postsCount, postsBeen, postsWantVisit } : Props) => {
         }
     }
 
+    useEffect(() => {
+        if (searchValuePostID) fetchPostID(searchValuePostID)
+      }, [])
+
   return (
     <Box>
         <Box display="flex" alignItems="center" justifyContent={{ xs: "center", md: "start" }} gap={2} flexWrap="wrap" my={4}>
@@ -99,16 +107,26 @@ export const PostInfo = ({ postsCount, postsBeen, postsWantVisit } : Props) => {
                 size="small"
                 fullWidth
             />
+
             <TextField
                 label="Post ID"
                 onChange={(e) => {
-                    setSearchValuePostID(e.target.value)
-                    fetchPostID(e.target.value)
+                    const value = e.target.value
+                    setSearchValuePostID(value)
+                    const params = new URLSearchParams(searchParams)
+                    if (value) {
+                        params.set("postId", value)
+                    } else {
+                        params.delete("postId")
+                    }
+                    router.replace(`?${params.toString()}`)
+                    fetchPostID(value)
                 }}
                 value={searchValuePostID}
                 size="small"
                 fullWidth
             />
+
             <TextField
                 label="User ID"
                 onChange={(e) => {

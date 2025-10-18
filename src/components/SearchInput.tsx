@@ -39,7 +39,6 @@ export const SearchInput = ({ value, setInputValue, state, setState, handleSetCo
             }
           );
           const data = await res.json()
-          console.log(data)
           setSearchResults(data)
         } catch (err) {
           console.error(err)

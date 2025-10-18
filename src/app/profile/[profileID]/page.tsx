@@ -24,6 +24,7 @@ export default async function ProfilePage({ params }: Props) {
                 initialPosts={allPosts}
                 isPublic={isPublic ? "both" : "no"}
                 userID={profileID}
+                paddingY={4}
             />
         </Box>
     )

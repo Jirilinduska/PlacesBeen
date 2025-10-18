@@ -84,6 +84,7 @@ type Props = {
     fontSizeSubtitle?: number
     copyValueMsg?: string
     imgUrl?: string
+    highlighted?: boolean
 }
 
 const spin = keyframes({
@@ -91,7 +92,7 @@ const spin = keyframes({
   "100%": { transform: "rotate(360deg)" },
 })
 
-export const StatsItem = ({ icon, mainTitle, subTitle, href, color, loading, itemWidth = "230px", copyIcon, copyValue, copyValueMsg, fontSizeSubtitle = 14, imgUrl } : Props) => {
+export const StatsItem = ({ icon, mainTitle, subTitle, href, color, loading, itemWidth = "230px", copyIcon, copyValue, copyValueMsg, fontSizeSubtitle = 14, imgUrl, highlighted } : Props) => {
 
     const colors = handleProfileStatsItemColor(color)
 
@@ -111,7 +112,7 @@ export const StatsItem = ({ icon, mainTitle, subTitle, href, color, loading, ite
             gap: 2,
             backgroundColor: "#fff",
             borderRadius: borderRadius,
-            boxShadow: 3,
+            boxShadow: highlighted ? "0 0 10px 2px rgba(255, 0, 0, 0.6)" : 3,
             px: 2,
             py: 1.5,
             width: itemWidth,
@@ -120,7 +121,9 @@ export const StatsItem = ({ icon, mainTitle, subTitle, href, color, loading, ite
             "&:hover": href
               ? {
                   transform: "translateY(-3px)",
-                  boxShadow: "0px 4px 14px rgba(0,0,0,0.15)",
+                  boxShadow: highlighted
+                    ? "0 0 18px 3px rgba(255, 0, 0, 0.75)"
+                    : "0px 4px 14px rgba(0,0,0,0.15)",
                 }
               : {},
           }}

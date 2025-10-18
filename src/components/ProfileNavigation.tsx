@@ -26,7 +26,9 @@ export const ProfileNavigation = ({ profileID, userID } : Props) => {
     const handleToggleViewMode = () => {
         toggleViewMode()
         setViewMode(getViewMode())
-      }
+    }
+
+    const isWantsVisit = pathname.includes("wants-visit")
 
     useEffect(() => {
         setViewMode(getViewMode())
@@ -52,14 +54,16 @@ export const ProfileNavigation = ({ profileID, userID } : Props) => {
 
             <Box display="flex" alignItems="center" flexDirection={{ xs: "column", sm: "row" }} gap={{ xs: 0.25, sm: 2 }} px={{ xs: 0.5, sm: 2 }}>
 
-                <Tooltip title={viewMode === "feed" ? "Feed" : "Grid"}>
-                    <IconButton onClick={handleToggleViewMode}>
-                        {viewMode === "feed"
-                            ? <DynamicFeedIcon />
-                            : <CalendarViewMonthIcon />
-                        }
-                    </IconButton>
-                </Tooltip>
+                {!isWantsVisit && 
+                    <Tooltip title={viewMode === "feed" ? "Feed" : "Grid"}>
+                        <IconButton onClick={handleToggleViewMode}>
+                            {viewMode === "feed"
+                                ? <DynamicFeedIcon />
+                                : <CalendarViewMonthIcon />
+                            }
+                        </IconButton>
+                    </Tooltip>
+                }
 
                 {isContentMine(userID, profileID) && isMobile && (
                     <IconButton

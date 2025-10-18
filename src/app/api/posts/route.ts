@@ -3,6 +3,7 @@ import { IPost } from "@/interfaces/interfaces"
 import { connectDB } from "@/lib/mongo"
 import { Post } from "@/models/Post"
 import { Reactions } from "@/models/Reactions"
+import { UserMongo } from "@/models/UserMongo"
 import { auth } from "@clerk/nextjs/server"
 import { FilterQuery } from "mongoose"
 import { NextRequest, NextResponse } from "next/server"
@@ -28,14 +29,28 @@ export async function POST(req: NextRequest) {
     if(body.beenThere && body.images.length === 0) {
         return NextResponse.json({ error: "Please upload at least one image" }, { status: 500 })
     }
+
+    const tripDate =
+        body.tripDate && !isNaN(new Date(body.tripDate).getTime())
+            ? new Date(body.tripDate)
+            : new Date()
         
     try {
         await connectDB()
         const newPost = await Post.create({
             ...body,
-            tripDate: new Date(body.tripDate),
+            tripDate,
             userID: userId,
         })
+
+        if(body.placeID) {
+            const userMongoDB = await UserMongo.findOne({ userIDClerk: userId })
+            if(userMongoDB.geogeoapifyPlaceIDs.includes(body.placeID)) {
+                return NextResponse.json({ success: true }, { status: 201 })
+            }
+            userMongoDB.geogeoapifyPlaceIDs.push(body.placeID)
+            await userMongoDB.save()
+        }
 
         await Reactions.create({ postID: newPost._id })
         await createActivity(userId, "upload_post", "", newPost._id)

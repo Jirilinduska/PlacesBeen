@@ -40,6 +40,7 @@ export const AppDashboardStats = ({ usersCount, postsCount, unresolvedReportsCou
             mainTitle={unresolvedReportsCount.toString()}
             subTitle="New reports"
             href={`${APP_DASHBOARD}/reports`}
+            highlighted={unresolvedReportsCount > 0}
         />
 
         <StatsItem
@@ -48,6 +49,7 @@ export const AppDashboardStats = ({ usersCount, postsCount, unresolvedReportsCou
             mainTitle={unsolvedErrorsCount.toString()}
             subTitle="New errors"
             href={`${APP_DASHBOARD}/errors`}
+            highlighted={unsolvedErrorsCount > 0}
         />
   
   </Box>

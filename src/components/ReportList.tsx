@@ -1,10 +1,12 @@
 "use client";
 
 import { IReport } from "@/interfaces/interfaces"
-import { Box, Button, Divider } from "@mui/material"
+import { Box, Button, Divider, Typography } from "@mui/material"
 import { useState } from "react"
-import { ReportItem } from "./ReportItem"
 import { getReports } from "@/app/actions"
+import { TimeAgo } from "./TimeAgo"
+import { borderRadius } from "@/constants/constants"
+import Link from "next/link"
 
 type Props = {
     initialReports: IReport[]
@@ -36,13 +38,34 @@ export const ReportList = ({ initialReports } : Props) => {
     <Box>
         {reports.map(x => 
             <Box key={x._id}>
-                <ReportItem 
-                    reportID={x._id}
-                    createdAt={x.createdAt.toString()}
-                    isSolved={x.isSolved} 
-                    reason={x.reason}   
-                    isJustPreview
-                />
+                <Box
+                    component={Link}
+                    href={`/app-dashboard/reports/${x._id}`}
+                    display="flex"
+                    alignItems="center"
+                    justifyContent="space-between"
+                    borderRadius={borderRadius}
+                    sx={{
+                        cursor: "pointer",
+                        padding: 1,
+                        textDecoration: "none",
+                        "&:hover": {
+                            boxShadow: 3,
+                            bgcolor: "rgba(0,0,0,0.02)",
+                        },
+                    }}
+                >
+                    <Box>
+                        <Typography>{x.reason}</Typography>
+                        <TimeAgo date={new Date(x.createdAt)} />
+                    </Box>
+                    <Typography
+                        fontWeight={600}
+                        color={x.isSolved ? "success.main" : "error.main"}
+                    >
+                        {x.isSolved ? "SOLVED" : "PENDING"}
+                    </Typography>
+                </Box>
                 <Divider sx={{ my: 2 }}/>
             </Box>
         )}

@@ -47,7 +47,7 @@ export const AdminTasksList = ({ initialArr } : { initialArr: ITask[] }) => {
             <ButtonCreateAdminTask addTask={pushToArray} />
         </Box>
 
-        <Typography mb={2} fontWeight={600}>In Progress</Typography>
+        <Typography mb={2} fontWeight={600}>In Progress ({inProgressTasks.length})</Typography>
 
         {inProgressTasks.length === 0
             ? <Typography fontSize={12}>No ongoing tasks</Typography>
@@ -65,7 +65,7 @@ export const AdminTasksList = ({ initialArr } : { initialArr: ITask[] }) => {
 
         <Divider sx={{ my: 4 }}/>
 
-        <Typography mb={2} fontWeight={600}>Not Started</Typography>
+        <Typography mb={2} fontWeight={600}>Not Started ({toDoTasks.length})</Typography>
 
         {toDoTasks.length === 0
             ? <Typography fontSize={12}>No unstarted tasks</Typography>
@@ -83,7 +83,7 @@ export const AdminTasksList = ({ initialArr } : { initialArr: ITask[] }) => {
 
         <Divider sx={{ my: 4 }}/>
 
-        <Typography mb={2} fontWeight={600}>Finished</Typography>
+        <Typography mb={2} fontWeight={600}>Finished ({finishedTasks.length})</Typography>
 
         {finishedTasks.length === 0
             ? <Typography fontSize={12}>No finished tasks</Typography>
@@ -101,7 +101,7 @@ export const AdminTasksList = ({ initialArr } : { initialArr: ITask[] }) => {
 
         <Divider sx={{ my: 4 }}/>
 
-        <Typography mb={2} fontWeight={600}>Canceled</Typography>
+        <Typography mb={2} fontWeight={600}>Canceled ({canceledTasks.length})</Typography>
 
         {canceledTasks.length === 0
             ? <Typography fontSize={12}>No canceled tasks</Typography>

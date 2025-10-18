@@ -2,6 +2,8 @@
 
 import { isAdminHelper } from "@/helpers/isAdmin"
 import { ActitivyReason, IPost, ISubTask, IUserRoles, ReportReason, ResolveReport, TaskPriority, TaskState } from "@/interfaces/interfaces"
+import { connectDB } from "@/lib/mongo"
+import { UserMongo } from "@/models/UserMongo"
 import { CreateActivityServiceType, DeleteOldActivitiesServiceType, GetActivitiesServiceType, createActivityService, deleteOldActivitiesService, getActivitiesService } from "@/services/activities"
 import { ChangeAdminTaskStateServiceType, CheckSubTaskServiceType, CreateAdminTaskServerType, CreateSubTaskServiceType, DeleteAdminTaskServiceType, TogglePinnedAdminTaskServiceType, changeAdminTaskStateService, checkSubTaskService, createAdminTaskService, createSubTaskService, deleteAdminTaskService, togglePinnedAdminTaskService } from "@/services/admin-tasks"
 import { GetAppDashobardDataServiceType, getAppDashobardDataService } from "@/services/app-dashboard"
@@ -13,6 +15,18 @@ import { DeletePostServiceType, UpdatePostServiceType, deletePostService, update
 import { CreateReportServiceType, GetReportsServiceType, ResolveReportServiceType, createReportService, getReportsService, resolveReportService } from "@/services/reports"
 import { DeleteUserForoverServiceType, GetUserFromMongoServiceType, UpdateProfileBgServiceType, deleteUserForoverService, getUserFromMongoService, updateProfileBgService } from "@/services/users"
 
+// TODO - test action
+export async function justTestAction() {
+    try {
+        await connectDB()
+        await UserMongo.updateMany(
+            { geogeoapifyPlaceIDs: { $exists: false } },
+            { $set: { geogeoapifyPlaceIDs: [] } }
+          )
+    } catch (error) {
+        console.log(error)
+    }
+}
 
 // ========== CLERK ==========
 export async function getUserFromClerk(userID: string) : Promise<GetUserFromClerkServiceType> {

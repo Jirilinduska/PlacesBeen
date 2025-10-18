@@ -25,6 +25,7 @@ export default async function PlacesWantsVisitPage({ params }: Props) {
                 initialPosts={allPosts}
                 isPublic={isPublic ? "both" : "no"}
                 userID={profileID}
+                paddingY={4}
             />
         </Box>
     )

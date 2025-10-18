@@ -1,6 +1,6 @@
 "use client";
 
-import { Box, Tooltip } from "@mui/material"
+import { Box, Tooltip, Typography } from "@mui/material"
 import { IPost } from "@/interfaces/interfaces"
 import { TimeAgo } from "./TimeAgo"
 import PublicIcon from '@mui/icons-material/Public';
@@ -20,6 +20,7 @@ export const PostHeader = ({ data, onDelete, loading } : Props) => {
 
   return (
     <Box display="flex" alignItems="center" justifyContent="space-between">
+
 
         <UserBadge 
             userID={data.userID} 

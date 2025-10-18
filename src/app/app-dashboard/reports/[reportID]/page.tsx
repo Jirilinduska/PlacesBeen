@@ -1,11 +1,11 @@
 import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
 import BreadcrumbsAdminPanel from "@/components/BreadcrumbsAdminPanel"
-import { ReportItem } from "@/components/ReportItem"
 import { IReport } from "@/interfaces/interfaces"
 import { connectDB } from "@/lib/mongo"
 import { Report } from "@/models/Report"
-import { Box } from "@mui/material"
 import { notFound } from "next/navigation"
+import { ReportInfo } from "@/components/ReportInfo"
+
 
 type Props = {
     params: Promise<{ reportID: string }>
@@ -31,22 +31,17 @@ export default async function AppDashboardReportIDPage({ params } : Props) {
   return (
     <AppDashboardWrapper>
       <BreadcrumbsAdminPanel />
-      <Box>
-        {report && 
-            <ReportItem
-                reportID={report._id}
-                createdAt={report.createdAt}
-                isSolved={report.isSolved}
-                reason={report.reason}
-                postID={report.postID}
-                reportedBy={report.reportedBy}
-                comment={report.comment}
-                commentSolvedBy={report.commentSolvedBy}
-                solvedByUserID={report.solvedBy}
-            />
-        }
-      </Box>   
-
+      <ReportInfo
+        isSolved={report.isSolved}
+        reportID={report._id}
+        reason={report.reason}
+        commentFromUser={report.comment}
+        reportedBy={report.reportedBy}
+        solvedBy={report.solvedBy}
+        commentSolvedBy={report.commentSolvedBy}
+        reportedAt={report.createdAt}
+        postID={report.postID}
+      />
     </AppDashboardWrapper>
   );
 }

@@ -14,10 +14,11 @@ type Props = {
     initialPosts: IPost[],
     userID: string | null
     beenThere: "yes" | "no" | "both",
-    isPublic: "yes" | "no" | "both"
+    isPublic: "yes" | "no" | "both",
+    paddingY: number
 }
 
-export default function PostsList({ initialPosts, beenThere, isPublic, userID } : Props) {
+export default function PostsList({ initialPosts, beenThere, isPublic, userID, paddingY } : Props) {
 
     const pathname = usePathname()
 
@@ -45,7 +46,7 @@ export default function PostsList({ initialPosts, beenThere, isPublic, userID } 
           display="grid"
           gridTemplateColumns="repeat(3, 1fr)"
           gap={{ xs: 0.25, sm: 1 }}
-          p={2}
+          py={paddingY}
         >
           {initialPosts.length === 0 && <NoPostsFound />}
     
@@ -77,7 +78,7 @@ export default function PostsList({ initialPosts, beenThere, isPublic, userID } 
     <Box
       width="100%"
       height="100%"
-      py={4}
+      py={paddingY}
       display="flex"
       flexDirection="column"
       alignItems="center"
