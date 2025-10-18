@@ -27,8 +27,8 @@ export const Emoji = ({ postID } : Props) => {
                 if(!res.ok) {} // TODO
                 const data = await res.json()
                 setReactions(data.reactions)
-            } catch (error) {
-                console.log(error)
+            } catch (err: unknown) {
+                console.log(err)
             }
         }
         fetchData()
@@ -45,8 +45,8 @@ export const Emoji = ({ postID } : Props) => {
             if(!res.ok) {}// TODO 
             const data = await res.json()
             setReactions(data.reactions)
-        } catch (error) {
-            console.log(error)
+        } catch (err: unknown) {
+            console.log(err)
         }
     }
 
@@ -64,7 +64,7 @@ export const Emoji = ({ postID } : Props) => {
 
     if(userId) {
         return (
-            <Box my={2} display="flex" alignItems="center" gap={1}>
+            <Box my={1} display="flex" alignItems="center" gap={1}>
         
 
                 <IconButton onClick={() => handleReaction(REACTION_HEARTS, reactions.hearts.includes(userId))}>

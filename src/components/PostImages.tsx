@@ -24,7 +24,7 @@ export const PostImages = ({ images, height }:{ images: string[], height: string
       alignItems="center"
       justifyContent={images.length === 1 ? "center" : "space-between"}
       gap={images.length === 1 ? 0 : 1}
-      my={4}
+      my={2}
     >
       <Box 
         width={images.length === 1 ? "100%" : "50%"}
@@ -81,7 +81,6 @@ export const PostImages = ({ images, height }:{ images: string[], height: string
                 src={images[imgIndex]}
                 alt={images[imgIndex]}
               />
-
               {images.length > 1 && (
                 <Box
                   sx={{

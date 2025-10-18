@@ -42,7 +42,6 @@ export const PostMenu = ({ postID, createdBy, onDelete, loading } : Props) => {
             enqueueSnackbar("Post URL copied", { variant: "success" })
             handleClose()
         } catch (error) {
-            console.log(error)
             enqueueSnackbar("Something went wrong.", { variant: "error" })
         }
     }

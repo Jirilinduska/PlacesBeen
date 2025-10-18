@@ -11,7 +11,6 @@ import CancelIcon from '@mui/icons-material/Cancel';
 import { UpdatePost, deleteImageFromCloudinary } from "@/app/actions"
 import { useSnackbar } from "notistack"
 import { Stars } from "./Stars"
-import { SearchInput } from "./SearchInput"
 import { FormState } from "@/hooks/useAddNewPost"
 import { useRouter } from "next/navigation"
 import PublicIcon from '@mui/icons-material/Public';
@@ -48,14 +47,13 @@ export const MarkPostAsVisited = ({ data } : { data: IPost }) => {
                 body: JSON.stringify({ image: base64data })
             })
             const data = await res.json()
-            console.log("Uploaded URL:", data.url)
         
             setPost(prev => ({
                 ...prev,
                 images: [...prev.images, data.url]
             }))
-        } catch (error) {
-            console.error("Upload failed", error)
+        } catch (err: unknown) {
+            console.log(err)
         } finally {
             setState((prev) => ({...prev, loading: false}))
         }

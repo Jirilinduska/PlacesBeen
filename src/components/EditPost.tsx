@@ -61,14 +61,12 @@ export const EditPost = ({ data } : { data: IPost }) => {
                 body: JSON.stringify({ image: base64data })
             })
             const data = await res.json()
-            console.log("Uploaded URL:", data.url)
-        
             setPost(prev => ({
                 ...prev,
                 images: [...prev.images, data.url]
             }))
-        } catch (error) {
-            console.error("Upload failed", error)
+        } catch (err: unknown) {
+            console.log(err)
         } finally {
             setState((prev) => ({...prev, loading: false}))
         }

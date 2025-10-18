@@ -31,14 +31,12 @@ export const UploadImages = ({ imgArray, setNewPlace } : { imgArray: string[], s
                 body: JSON.stringify({ image: base64data })
             })
             const data = await res.json()
-            console.log("Uploaded URL:", data.url)
-        
             setNewPlace(prev => ({
                 ...prev,
                 images: [...prev.images, data.url]
             }))
-        } catch (error) {
-            console.error("Upload failed", error)
+        } catch (err: unknown) {
+            console.log(err)
         } finally {
             setState((prev) => ({...prev, loading: false}))
         }

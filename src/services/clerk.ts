@@ -2,8 +2,6 @@ import { deleteImageFromCloudinary } from "@/app/actions"
 import { handleError } from "@/helpers/handleError"
 import { ISearchClerkUsers, IUserRoles } from "@/interfaces/interfaces"
 import { getPublicIdFromUrl } from "@/lib/cloudinary"
-import { connectDB } from "@/lib/mongo"
-import { UserMongo } from "@/models/UserMongo"
 import { auth, clerkClient } from "@clerk/nextjs/server"
 import { createActivityService } from "./activities"
 

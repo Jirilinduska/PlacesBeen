@@ -81,8 +81,7 @@ export const BrowsePlaces = ({ userPlaceIDs } : { userPlaceIDs: string[] }) => {
         const res = await fetch(url)
         const data = await res.json()
         setPlaces(Array.isArray(data) ? data : [])
-    } catch (err) {
-        console.log(err)
+    } catch (err: unknown) {
         setPlaces([])
     } finally {
         setLoading(false)

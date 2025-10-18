@@ -31,16 +31,17 @@ type Props = {
     municipality: string
     county: string
     countryCode: string
+    hideIcon?: boolean
 }
 
-export const PostLocation = ({ lat, lon, placeName, municipality, county, countryCode } : Props) => {
+export const PostLocation = ({ lat, lon, placeName, municipality, county, countryCode, hideIcon } : Props) => {
 
     const [open, setOpen] = useState(false)
 
   return (
     <Box>
         <Box display="flex" alignItems="center" fontSize={12}>
-            <PlaceIcon fontSize="small" />
+            {hideIcon || <PlaceIcon fontSize="small" />}
             <Box display="flex" alignItems="center" gap={1}>
                 <Tooltip title="Show on map">
                     <Box display="flex" alignItems="center" gap={1}>

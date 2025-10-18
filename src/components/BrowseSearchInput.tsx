@@ -55,18 +55,18 @@ export const BrowseSearchInput = ({ countryCode, onSelect, loading }: Props) => 
         onChange={(_, newValue) => {
           if (newValue) onSelect(parseFloat(newValue.lat), parseFloat(newValue.lon))
         }}
-        renderOption={(props, option) => {
-            const { key, ...otherProps } = props
-            return (
-              <Box
-                key={key}      
-                component="li"
-                {...otherProps}    
-              >
-                {option.display_name}
-              </Box>
-            )
-          }}
+        renderOption={(props, option, { index }) => {
+          const { key, ...otherProps } = props
+          return (
+            <Box
+              key={`${option.lat}-${option.lon}-${index}`}
+              component="li"
+              {...otherProps}    
+            >
+              {option.display_name}
+            </Box>
+          );
+        }}
         renderInput={(params) => (
           <TextField
             {...params}

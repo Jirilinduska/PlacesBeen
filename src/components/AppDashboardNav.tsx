@@ -1,6 +1,6 @@
 "use client"
 
-import { Box, Button, Drawer, Fab, IconButton, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from "@mui/material"
+import { Box, Button, Drawer, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from "@mui/material"
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import GroupIcon from '@mui/icons-material/Group';
@@ -10,10 +10,8 @@ import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import DynamicFeedIcon from '@mui/icons-material/DynamicFeed';
 import AssignmentIcon from '@mui/icons-material/Assignment';
-import { Menu } from "@mui/icons-material"
 import React, { useState } from "react"
 import Link from "next/link"
-import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 import NavigationIcon from '@mui/icons-material/Navigation';
 
 const navItems = [

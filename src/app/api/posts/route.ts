@@ -1,4 +1,5 @@
 import { createActivity } from "@/app/actions"
+import { handleError } from "@/helpers/handleError"
 import { IPost } from "@/interfaces/interfaces"
 import { connectDB } from "@/lib/mongo"
 import { Post } from "@/models/Post"
@@ -56,8 +57,12 @@ export async function POST(req: NextRequest) {
         await createActivity(userId, "upload_post", "", newPost._id)
         return NextResponse.json({ success: true }, { status: 201 })
 
-    } catch (error) {
-        console.log(error)
+    } catch (error: unknown) {
+        handleError(error,{
+            action: "Create post",
+            input: { body },
+            route: "/api/posts",
+        })
         return NextResponse.json({ error: "Creating post failed" }, { status: 500 })
     }
 }

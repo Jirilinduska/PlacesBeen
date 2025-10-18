@@ -1,4 +1,5 @@
 import { Box, Typography } from "@mui/material"
+import Image from "next/image"
 import Link from "next/link"
 
 
@@ -11,12 +12,12 @@ export default function AppLogo({ hideLink } : Props) {
     if(hideLink) return (
         <Box>
             <Box className="flex items-center gap-2">
-                <img 
-                    width={40} 
-                    height={40}
-                    className="rounded-full"
+                <Image
                     src="/images/earth_logo.png"
                     alt="PlacesBeen"
+                    width={40}
+                    height={40}
+                    className="rounded-full"
                 />
                 <Typography fontWeight={600}>PlacesBeen</Typography>
             </Box>
@@ -26,12 +27,12 @@ export default function AppLogo({ hideLink } : Props) {
   return (
     <Box>
         <Link href="/" className="flex items-center gap-2">
-            <img 
-                width={40} 
-                height={40}
-                className="rounded-full"
+            <Image
                 src="/images/earth_logo.png"
                 alt="PlacesBeen"
+                width={40}
+                height={40}
+                className="rounded-full"
             />
             <Typography fontWeight={600}>PlacesBeen</Typography>
         </Link>

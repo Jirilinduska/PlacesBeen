@@ -68,7 +68,6 @@ export const Dashboard = () => {
     // TODO - Tohle udelat celoplošně přes celou aplikaci :)
     useEffect(() =>{
         if(!user) return
-        console.log("USER: ", user )
         if(!user.username) {
             setShowComplete(true)
         }

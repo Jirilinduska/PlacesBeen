@@ -11,7 +11,6 @@ import { useState } from "react"
 import { resolveReport } from "@/app/actions"
 import { useSnackbar } from "notistack"
 import { TimeAgo } from "./TimeAgo"
-import { useRouter } from "next/navigation"
 
 type Props = {
     reportID: string
@@ -29,7 +28,6 @@ export const ReportInfo = ({ reportID, isSolved, reason, commentFromUser, report
 
     const { userId } = useAuth()
     const { enqueueSnackbar } = useSnackbar()
-    const router = useRouter()
 
     const [data, setData] = useState({
         solved: isSolved,
