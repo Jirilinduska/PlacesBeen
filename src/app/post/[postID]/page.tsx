@@ -16,6 +16,23 @@ import { notFound } from "next/navigation"
 import { EllipsisText } from "@/components/EllipsisText"
 import { ButtonMarkAsVisited } from "@/components/ButtonMarkAsVisited"
 import { NotFound } from "@/components/NotFound"
+import { Metadata } from "next"
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { postID } = await params
+    try {
+        const decodedPostID = decodeURIComponent(postID)
+        const post = await Post.findById(decodedPostID).lean<IPost>()
+  
+      return {
+        title: `${post?.placeTitle}`,
+      }
+    } catch {
+      return {
+        title: "Post not found",
+      }
+    }
+}
 
 type Props = {
     params: Promise<{ postID: string }>

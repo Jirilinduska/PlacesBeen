@@ -125,12 +125,14 @@ export const PostMenu = ({ postID, createdBy, onDelete, loading } : Props) => {
                 </MenuItem>
             }
 
-            <MenuItem onClick={handleReportClick}>
-                <ListItemIcon>
-                    <Report fontSize="small" color="error" />
-                </ListItemIcon>
-                <ListItemText className="text-red-500">Report</ListItemText>
-            </MenuItem>
+            {userId && !isContentMine(userId, createdBy) &&  
+                <MenuItem onClick={handleReportClick}>
+                    <ListItemIcon>
+                        <Report fontSize="small" color="error" />
+                    </ListItemIcon>
+                    <ListItemText className="text-red-500">Report</ListItemText>
+                </MenuItem>
+            }
       </Menu>
     </>
   );

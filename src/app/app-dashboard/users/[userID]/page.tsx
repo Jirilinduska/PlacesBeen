@@ -3,7 +3,26 @@ import BreadcrumbsAdminPanel from "@/components/BreadcrumbsAdminPanel"
 import { UserInfo } from "@/components/UserInfo"
 import { IClerkUser, IUserRoles } from "@/interfaces/interfaces"
 import { clerkClient } from "@clerk/nextjs/server"
+import { Metadata } from "next"
 import { notFound } from "next/navigation"
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { userID } = await params
+    try {
+      const client = await clerkClient()
+      const user = await client.users.getUser(userID)
+  
+      const username = user.username  || userID
+  
+      return {
+        title: `@${username} - user info`,
+      }
+    } catch {
+      return {
+        title: "User not found",
+      }
+    }
+}
 
 type Props = {
     params: Promise<{ userID: string }>

@@ -3,7 +3,11 @@ import { requireAuth } from "@/helpers/requireAuth"
 import { connectDB } from "@/lib/mongo"
 import { UserMongo } from "@/models/UserMongo"
 import { Box } from "@mui/material"
+import { Metadata } from "next"
 
+export const metadata: Metadata = {
+  title: "Browse places"
+}
 
 export default async function BrowsePage() {
 

@@ -1,5 +1,4 @@
 
-// TODO - nepotřebuji 
 type WikiData = {
     query?: {
       pages?: {

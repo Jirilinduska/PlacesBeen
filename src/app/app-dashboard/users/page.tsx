@@ -3,13 +3,13 @@ import { StatsItem } from "@/components/StatsItem"
 import { UsersList } from "@/components/UsersList"
 import { IClerkUser, IUserRoles } from "@/interfaces/interfaces"
 import { clerkClient } from "@clerk/nextjs/server"
-import { Box, Typography } from "@mui/material"
+import { Box } from "@mui/material"
 import { Metadata } from "next"
 import GroupIcon from '@mui/icons-material/Group';
 import BreadcrumbsAdminPanel from "@/components/BreadcrumbsAdminPanel"
 
 export const metadata: Metadata = {
-  title: "Users",
+  title: "Users"
 }
 
 export default async function AppDashboardUsersPage() {

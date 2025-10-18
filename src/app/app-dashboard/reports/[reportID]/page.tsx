@@ -5,7 +5,13 @@ import { connectDB } from "@/lib/mongo"
 import { Report } from "@/models/Report"
 import { notFound } from "next/navigation"
 import { ReportInfo } from "@/components/ReportInfo"
+import { Metadata } from "next"
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { reportID } = await params
+  return {
+    title: `Report ID: ${reportID}`,
+}}
 
 type Props = {
     params: Promise<{ reportID: string }>

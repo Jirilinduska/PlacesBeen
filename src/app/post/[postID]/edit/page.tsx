@@ -4,8 +4,24 @@ import { connectDB } from "@/lib/mongo"
 import { Post } from "@/models/Post"
 import { auth } from "@clerk/nextjs/server"
 import { Box } from "@mui/material"
+import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { postID } = await params
+  try {
+      const decodedPostID = decodeURIComponent(postID)
+      const post = await Post.findById(decodedPostID).lean<IPost>()
+
+    return {
+      title: `${post?.placeTitle} - edit post`,
+    }
+  } catch {
+    return {
+      title: "Post not found",
+    }
+  }
+}
 
 type Props = {
     params: Promise<{ postID: string }>

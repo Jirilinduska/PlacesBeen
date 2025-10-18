@@ -4,7 +4,15 @@ import { ErrorLogItem } from "@/components/ErrorLogItem";
 import { IErrorLog } from "@/interfaces/interfaces";
 import { connectDB } from "@/lib/mongo"
 import { ErrorLog } from "@/models/ErrorLog";
+import { Metadata } from "next"
 import { notFound } from "next/navigation";
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { errorID } = await params
+  return {
+    title: `Error ID: ${errorID}`,
+  }
+}
 
 type Props = {
   params: Promise<{ errorID: string }>;

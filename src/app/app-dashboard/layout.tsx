@@ -1,5 +1,5 @@
 
-import { redirect } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
 import { Box } from "@mui/material"
 import AppDashboardNav from "@/components/AppDashboardNav"
 import { isAdminHelper } from "@/helpers/isAdmin"
@@ -11,8 +11,9 @@ type Props = {
 export default async function AppDashboardLayout({ children } : Props ) {
 
     const { isAdmin } = await isAdminHelper(true)
-    // TODO - tady ne redirect, ale notfound()
-    if(!isAdmin) redirect("/")
+    if(!isAdmin) {
+      return notFound()
+    }
 
   return (
     <Box bgcolor="white" minHeight="100vh" py={16}>

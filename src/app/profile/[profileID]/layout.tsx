@@ -5,6 +5,25 @@ import { getProfileBackgrounds, getUserFromMongo } from "@/app/actions"
 import { ProfileHeader } from "@/components/ProfileHeader"
 import { requireAuth } from "@/helpers/requireAuth"
 import { notFound } from "next/navigation"
+import { Metadata } from "next"
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { profileID } = await params
+    try {
+      const client = await clerkClient()
+      const user = await client.users.getUser(profileID)
+  
+      const username = user.username  || profileID
+  
+      return {
+        title: `@${username}`,
+      }
+    } catch {
+      return {
+        title: "User not found",
+      }
+    }
+}
 
 type Props = {
     children: React.ReactNode

@@ -14,9 +14,6 @@ export const isAdminHelper = async (allowSubadmin = false): Promise<IsAdminResul
     if(!role) return { succ: false, errorMsg: `Not Allowed`}
     if (role === "admin") return { succ: true, isAdmin: true }
     if (allowSubadmin && role === "subadmin") return { succ: true, isAdmin: true }
-
-    // TODO - smazat 
-    // const result = await getUserFromMongo(userId)
-
+    
     return { succ: false, errorMsg: `Not Allowed` }
 }

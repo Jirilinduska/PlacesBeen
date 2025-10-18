@@ -5,7 +5,11 @@ import { clerkClient } from "@clerk/nextjs/server"
 import { Box } from "@mui/material"
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import FiberNewIcon from '@mui/icons-material/FiberNew';
+import { Metadata } from "next"
 
+export const metadata: Metadata = {
+    title: "Achievements",
+  }
 
 export default async function AchievementsPage() {
 

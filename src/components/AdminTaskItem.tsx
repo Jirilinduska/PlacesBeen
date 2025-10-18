@@ -38,17 +38,8 @@ export const AdminTaskItem = ({ data } : Props) => {
 
     const subTasksTotal = item.subtasks.length
     const subTasksDone = item.subtasks.filter(x => x.done).length
-    // const subTasksToDo = item.subtasks.filter(x => !x.done).length
 
     const toggleLoading = () => setLoading(prev => !prev)
-
-
-    const togglePinned = async() => {
-        const result = await togglePinnedAdminTask(item._id)
-        if(result.success) {
-            setItem((prev) => ({...prev, pinned: !prev.pinned}))
-        }
-    }
 
     // CHANGE TASK STATE
     const handleTaskState = async(newState: TaskState) => {

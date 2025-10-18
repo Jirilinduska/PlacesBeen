@@ -4,9 +4,13 @@ import BreadcrumbsAdminPanel from "@/components/BreadcrumbsAdminPanel"
 import { ITask } from "@/interfaces/interfaces"
 import { connectDB } from "@/lib/mongo"
 import { AdminTask } from "@/models/AdminTask"
+import { Metadata } from "next"
 
+export const metadata: Metadata = {
+  title: "Admin Tasks",
+}
 
-export default async function ComponentName() {
+export default async function AdminTaskPage() {
 
     await connectDB()
     const tasksDB = await AdminTask
