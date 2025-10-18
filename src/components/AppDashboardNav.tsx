@@ -1,6 +1,6 @@
 "use client"
 
-import { Box, Drawer, IconButton, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from "@mui/material"
+import { Box, Button, Drawer, Fab, IconButton, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from "@mui/material"
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import GroupIcon from '@mui/icons-material/Group';
@@ -13,6 +13,8 @@ import AssignmentIcon from '@mui/icons-material/Assignment';
 import { Menu } from "@mui/icons-material"
 import React, { useState } from "react"
 import Link from "next/link"
+import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
+import NavigationIcon from '@mui/icons-material/Navigation';
 
 const navItems = [
   { id: 1, title: "App Dashboard", icon: <DashboardIcon/>, navPath: "/app-dashboard" },
@@ -34,9 +36,16 @@ const DrawerListMobile = () => {
 
   return (
     <>
-      <IconButton onClick={() => setIsOpen(prev => !prev)}>
-        <Menu fontSize="large" sx={{ color: "black" }} />
-      </IconButton>
+        <Box display="flex" justifyContent="center">
+            <Button
+              variant="contained"
+              color="info"
+              startIcon={<NavigationIcon />}
+              onClick={() => setIsOpen(true)}
+            >
+              Admin navigation
+            </Button>
+        </Box>
 
         <Drawer anchor="left" open={isOpen} onClose={() => setIsOpen(false)}>
 

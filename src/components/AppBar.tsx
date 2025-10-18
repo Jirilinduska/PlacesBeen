@@ -30,7 +30,7 @@ export const AppBar = () => {
         justifyContent="space-between"
         gap={4}
         px={2}
-        zIndex={100}
+        zIndex={1000}
     >
         <AppLogo />
         <AppNavigation />

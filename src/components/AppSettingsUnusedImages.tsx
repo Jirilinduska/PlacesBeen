@@ -68,7 +68,7 @@ export const AppSettingsUnusedImages = ({ lastScan } : Props) => {
     
         <AccordionDetails>
 
-            <Box display="flex" alignItems="center" gap={1} mb={4}>
+            <Box display="flex" alignItems="center" gap={0.5} mb={4}>
                 <Typography fontSize={12}>Last scan</Typography>
                 <TimeAgo date={lastScan} />
             </Box>

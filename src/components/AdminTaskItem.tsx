@@ -38,7 +38,7 @@ export const AdminTaskItem = ({ data } : Props) => {
 
     const subTasksTotal = item.subtasks.length
     const subTasksDone = item.subtasks.filter(x => x.done).length
-    const subTasksToDo = item.subtasks.filter(x => !x.done).length
+    // const subTasksToDo = item.subtasks.filter(x => !x.done).length
 
     const toggleLoading = () => setLoading(prev => !prev)
 
@@ -267,7 +267,7 @@ export const AdminTaskItem = ({ data } : Props) => {
                         {item.subtasks
                             .sort((a, b) => Number(a.done) - Number(b.done))
                             .map((x, i) => (
-                            <Box key={x._id} display="flex" alignItems="center">
+                            <Box key={x._id} display="flex" alignItems="center" mb={{ xs: 2, sm: 1 }}>
                                  <Checkbox 
                                     {...label} 
                                     checked={x.done} 
@@ -316,6 +316,7 @@ export const AdminTaskItem = ({ data } : Props) => {
 
 
                 <Divider sx={{ mb: 1 }} />
+
                 <Box display="flex" alignItems="center" gap={2}>
                     <AssignmentIndIcon />
                     <AdminTaskStateInfo taskState="TODO" createdAt={item.createdAt} userId={item.createdBy} />

@@ -3,7 +3,7 @@
 import { isAdminHelper } from "@/helpers/isAdmin"
 import { ActitivyReason, IPost, ISubTask, IUserRoles, ReportReason, ResolveReport, TaskPriority, TaskState } from "@/interfaces/interfaces"
 import { connectDB } from "@/lib/mongo"
-import { UserMongo } from "@/models/UserMongo"
+import { AppSettings } from "@/models/AppSettings"
 import { CreateActivityServiceType, DeleteOldActivitiesServiceType, GetActivitiesServiceType, createActivityService, deleteOldActivitiesService, getActivitiesService } from "@/services/activities"
 import { ChangeAdminTaskStateServiceType, CheckSubTaskServiceType, CreateAdminTaskServerType, CreateSubTaskServiceType, DeleteAdminTaskServiceType, TogglePinnedAdminTaskServiceType, changeAdminTaskStateService, checkSubTaskService, createAdminTaskService, createSubTaskService, deleteAdminTaskService, togglePinnedAdminTaskService } from "@/services/admin-tasks"
 import { GetAppDashobardDataServiceType, getAppDashobardDataService } from "@/services/app-dashboard"
@@ -19,10 +19,9 @@ import { DeleteUserForoverServiceType, GetUserFromMongoServiceType, UpdateProfil
 export async function justTestAction() {
     try {
         await connectDB()
-        await UserMongo.updateMany(
-            { geogeoapifyPlaceIDs: { $exists: false } },
-            { $set: { geogeoapifyPlaceIDs: [] } }
-          )
+        const AppSettingsDB = await AppSettings.findOne()
+        AppSettingsDB.unusedImagesLastScan = new Date()
+        await AppSettingsDB.save()
     } catch (error) {
         console.log(error)
     }
