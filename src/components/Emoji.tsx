@@ -52,12 +52,12 @@ export const Emoji = ({ postID } : Props) => {
 
     if(!reactions) {
         return (
-            <Box display="flex" gap={2}>
-                <Skeleton variant="circular" width={30} height={30} />
-                <Skeleton variant="circular" width={30} height={30} />
-                <Skeleton variant="circular" width={30} height={30} />
-                <Skeleton variant="circular" width={30} height={30} />
-                <Skeleton variant="circular" width={30} height={30} />
+            <Box display="flex" gap={1} my={2}>
+                <Skeleton variant="circular" width={20} height={20} />
+                <Skeleton variant="circular" width={20} height={20} />
+                <Skeleton variant="circular" width={20} height={20} />
+                <Skeleton variant="circular" width={20} height={20} />
+                <Skeleton variant="circular" width={20} height={20} />
             </Box>
         )
     }
@@ -68,23 +68,23 @@ export const Emoji = ({ postID } : Props) => {
         
 
                 <IconButton onClick={() => handleReaction(REACTION_HEARTS, reactions.hearts.includes(userId))}>
-                    <FavoriteIcon className={reactions.hearts.includes(userId) ? "text-red-500" : "text-black"} />
+                    <FavoriteIcon sx={{ fontSize: 16 }} className={reactions.hearts.includes(userId) ? "text-red-500" : "text-black"} />
                 </IconButton>
         
                 <IconButton onClick={() => handleReaction(REACTION_TREES, reactions.trees.includes(userId))}>
-                    <ForestIcon className={reactions.trees.includes(userId) ? "text-green-800" : "text-black"} />
+                    <ForestIcon sx={{ fontSize: 16 }} className={reactions.trees.includes(userId) ? "text-green-800" : "text-black"} />
                 </IconButton>
         
                 <IconButton onClick={() => handleReaction(REACTION_MOUNTAINS, reactions.mountains.includes(userId))}>
-                    <LandscapeIcon className={reactions.mountains.includes(userId) ? "text-gray-300" : "text-black"} />
+                    <LandscapeIcon sx={{ fontSize: 16 }}  className={reactions.mountains.includes(userId) ? "text-gray-300" : "text-black"} />
                 </IconButton>
         
                 <IconButton onClick={() => handleReaction(REACTION_WATER, reactions.water.includes(userId))}>
-                    <KayakingIcon className={reactions.water.includes(userId) ? "text-blue-400" : "text-black"} />
+                    <KayakingIcon sx={{ fontSize: 16 }}  className={reactions.water.includes(userId) ? "text-blue-400" : "text-black"} />
                 </IconButton>
         
                 <IconButton onClick={() => handleReaction(REACTION_BIKES, reactions.bikes.includes(userId))}>
-                    <DirectionsBikeIcon className={reactions.bikes.includes(userId) ? "text-orange-400" : "text-black"} />
+                    <DirectionsBikeIcon sx={{ fontSize: 16 }}  className={reactions.bikes.includes(userId) ? "text-orange-400" : "text-black"} />
                 </IconButton>
         
             </Box>

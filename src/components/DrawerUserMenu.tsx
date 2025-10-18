@@ -118,7 +118,7 @@ export const DrawerUserMenu = ({ open, onClose } : Props) => {
                 className="flex items-center gap-3 p-2 cursor-pointer text-white hover:bg-gray-600 hover:rounded-lg"
             >
                 <TravelExploreIcon />
-                <Typography fontWeight={500}>Browse</Typography>
+                <Typography fontWeight={500}>Browse places</Typography>
             </Link>          
 
             <Link 

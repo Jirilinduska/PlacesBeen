@@ -107,7 +107,7 @@ export const BrowsePlaces = ({ userPlaceIDs } : { userPlaceIDs: string[] }) => {
             />
         }
 
-        {(coords.lat && coords.lon) &&
+        {(coords.lat && coords.lon && country.countryCode )&&
             <Box display="flex" justifyContent="center">
                 <BrowseSliderRadius
                     radius={radius}
