@@ -100,3 +100,22 @@ export async function resolveReportService(reportID: string, resolved: ResolveRe
     }  
 
 }
+
+export type DeleteSolvedReportsServiceType =
+  | { success: true}
+  | { success: false, errMsg: string }
+
+export async function deleteSolvedReportsService() : Promise<DeleteSolvedReportsServiceType> {
+
+    try {
+        await connectDB()
+        await Report.deleteMany({ isSolved: true })
+        return { success: true }
+    } catch (error: unknown) {
+        const { errMsg } = await handleError(error, {
+            action: "Delete solved reports",
+            component: "deleteSolvedReportsService()",
+        })
+        return { success: false, errMsg }
+    }
+}

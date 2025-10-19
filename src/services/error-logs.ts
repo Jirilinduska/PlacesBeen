@@ -95,3 +95,22 @@ export async function markErrLogAsSolvedService(errLogID: string) : Promise<Mark
     return { errMsg, success: false }
   }
 }
+
+export type DeleteSolvedErrorsServiceType =
+  | { success: true}
+  | { success: false, errMsg: string }
+
+export async function deleteSolvedErrorsService() : Promise<DeleteSolvedErrorsServiceType> {
+
+    try {
+        await connectDB()
+        await ErrorLog.deleteMany({ isSolved: true })
+        return { success: true }
+    } catch (error: unknown) {
+        const { errMsg } = await handleError(error, {
+            action: "Delete solved errors",
+            component: "deleteSolvedErrorsService()",
+        })
+        return { success: false, errMsg }
+    }
+}

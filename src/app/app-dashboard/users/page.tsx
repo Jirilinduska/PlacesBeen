@@ -1,7 +1,7 @@
 import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
 import { StatsItem } from "@/components/StatsItem"
 import { UsersList } from "@/components/UsersList"
-import { IClerkUser, IUserRoles } from "@/interfaces/interfaces"
+import { IClerkUser, ISearchClerkUsers, IUserRoles } from "@/interfaces/interfaces"
 import { clerkClient } from "@clerk/nextjs/server"
 import { Box } from "@mui/material"
 import { Metadata } from "next"
@@ -22,18 +22,13 @@ export default async function AppDashboardUsersPage() {
     .data
     .sort((a,b) => b.lastActiveAt! - a.lastActiveAt!)
 
-  const users: IClerkUser[] = usersClerk.map((x) => ({
+  const users: ISearchClerkUsers[] = usersClerk.map((x) => ({
     id: x.id,
-    banned: x.banned,
-    createdAt: x.createdAt,
     locked: x.locked,
-    firstName: x.firstName,
     imageUrl: x.imageUrl,
     lastActiveAt: x.lastActiveAt,
     role: x.publicMetadata.role as IUserRoles ?? null,
-    lastName: x.lastName,
-    lastSignInAt: x.lastSignInAt,
-    username: x.username,
+    username: x.username ?? "",
   }))
 
   return (
@@ -52,7 +47,6 @@ export default async function AppDashboardUsersPage() {
         <UsersList 
           initialUsers={users} 
           inputUserIDClerk
-          inputUserIDMongo
           inputUsername
           showLastTimeActive
           redirectTo="userinfo"

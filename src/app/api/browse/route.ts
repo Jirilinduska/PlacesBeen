@@ -57,8 +57,10 @@ export async function GET(req: NextRequest) {
       await Promise.all(
         data.features.map(async (x: PlaceRaw) => {
           const wikipedia = x.properties.wiki_and_media?.wikipedia
+          const placeID = x.properties.place_id
           const name = x.properties.name
-          if (!wikipedia || !name) return null
+          const city = x.properties.city
+          if (!wikipedia || !name || !city || !placeID) return null
 
           const wikiResult = await fetchWikipediaImageService(wikipedia)
           if (!wikiResult.success || !wikiResult.imageUrl) return null

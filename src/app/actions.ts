@@ -10,9 +10,9 @@ import { GetAppDashobardDataServiceType, getAppDashobardDataService } from "@/se
 import { DeletePostByAdminServiceType, DeletePostImageAdminServiceType, DeleteUnusedImagesServiceType, GetAdminAppSettingsServiceType, GetProfileBackgroundsServiceType, RemoveAdminProfileBgImageServiceType, ScanUnusedImagesServiceType, UploadAdminProfileBgImageServiceType, deletePostByAdminService, deletePostImageByAdminService, deleteUnusedImagesService, getAdminAppSettingsService, getProfileBackgroundsService, removeAdminProfileBgImageService, scanUnusedImagesService, uploadAdminProfileBgImageService } from "@/services/app-settings"
 import { ChangeImageClerkServiceType, ChangeUsernameClerkServiceType, DeleteUserImgServiceType, GetUserFromClerkServiceType, GetUserNameFromClerkServiceType, SearchUsersFromClerkServiceType, SetUserLockServiceType, SetUserRoleServiceType, changeImageClerkService, changeUsernameClerkService, deleteUserImgService, getUserFromClerkService, getUsernameFromClerkService, searchUsersFromClerkService, setUserLockService, setUserRoleService } from "@/services/clerk"
 import { DeleteImageFromCloudinaryServiceType, deleteImageFromCloudinaryService } from "@/services/cloudinary"
-import { GetErrLogsServiceType, MarkErrLogAsSolvedServiceType, getErrLogsService, logErrorService, markErrLogAsSolvedService } from "@/services/error-logs"
+import { DeleteSolvedErrorsServiceType, GetErrLogsServiceType, MarkErrLogAsSolvedServiceType, deleteSolvedErrorsService, getErrLogsService, logErrorService, markErrLogAsSolvedService } from "@/services/error-logs"
 import { DeletePostServiceType, UpdatePostServiceType, deletePostService, updatePostService } from "@/services/posts"
-import { CreateReportServiceType, GetReportsServiceType, ResolveReportServiceType, createReportService, getReportsService, resolveReportService } from "@/services/reports"
+import { CreateReportServiceType, DeleteSolvedReportsServiceType, GetReportsServiceType, ResolveReportServiceType, createReportService, deleteSolvedReportsService, getReportsService, resolveReportService } from "@/services/reports"
 import { DeleteUserForoverServiceType, GetUserFromMongoServiceType, UpdateProfileBgServiceType, deleteUserForoverService, getUserFromMongoService, updateProfileBgService } from "@/services/users"
 
 // TODO - test action
@@ -99,6 +99,12 @@ export async function createReport(postID: string, reason: ReportReason, comment
 
 export async function getReports(limit: number, skip: number) : Promise<GetReportsServiceType> {
     return getReportsService(limit, skip)
+}
+
+export async function deleteSolvedReports() : Promise<DeleteSolvedReportsServiceType> {
+    const { errorMsg, isAdmin } = await isAdminHelper()
+    if(!isAdmin) return { success: false, errMsg: errorMsg! }
+    return await deleteSolvedReportsService()
 }
 
 // ========== ACTIVITIES ==========
@@ -244,4 +250,10 @@ export async function getErrorLogs(limit: number, skip: number) : Promise<GetErr
 
 export async function markErrLogAsSolved(errLogID: string) : Promise<MarkErrLogAsSolvedServiceType> {
     return await markErrLogAsSolvedService(errLogID)
+}
+
+export async function deleteSolvedErrors() : Promise<DeleteSolvedErrorsServiceType> {
+    const { errorMsg, isAdmin } = await isAdminHelper()
+    if(!isAdmin) return { success: false, errMsg: errorMsg! }
+    return await deleteSolvedErrorsService()
 }

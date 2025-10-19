@@ -128,6 +128,9 @@ export type ISearchClerkUsers = {
     id: string
     username: string 
     imageUrl: string
+    locked: boolean
+    role: IUserRoles | null
+    lastActiveAt: number | null
 }
 
 export type IUserRoles = "admin" | "subadmin" | "user"

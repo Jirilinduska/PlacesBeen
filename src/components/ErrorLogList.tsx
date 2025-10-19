@@ -1,10 +1,10 @@
 "use client"
 
 import { IErrorLog } from "@/interfaces/interfaces"
-import { Box, Button, Divider } from "@mui/material"
+import { Box, Button, Divider, Typography } from "@mui/material"
 import { useState } from "react"
 import { ErrorLogItem } from "./ErrorLogItem"
-import { getErrorLogs } from "@/app/actions"
+import { deleteSolvedErrors, getErrorLogs } from "@/app/actions"
 import { useSnackbar } from "notistack"
 
 
@@ -19,6 +19,19 @@ export const ErrorLogList = ({ initialErrors } : Props) => {
     const [skip, setSkip] = useState(initialErrors.length)
     const [loading, setLoading] = useState(false)
     const [noMore, setNoMore] = useState(false)
+
+
+    const handleDeleteSolved = async() => {
+        setLoading(true)
+        const result = await deleteSolvedErrors()
+        if(result.success) {
+            const newArr = errs.filter(x => !x.isSolved)
+            setErrs(newArr)
+        } else {
+            enqueueSnackbar(result.errMsg, { variant: "error" })
+        }
+        setLoading(false)
+    }
 
     const handleShowMore = async () => {
         setLoading(true)
@@ -41,6 +54,7 @@ export const ErrorLogList = ({ initialErrors } : Props) => {
 
   return (
     <Box>
+        {errs.length === 0 && <Typography fontWeight={600} textAlign="center">No new errors</Typography>}
         {errs.map(x => 
             <Box key={x._id}>
                 <ErrorLogItem 
@@ -60,16 +74,31 @@ export const ErrorLogList = ({ initialErrors } : Props) => {
             </Box>
         )}
 
-        <Button
-            variant="contained"
-            onClick={handleShowMore}
-            disabled={noMore}
-            loading={loading}
-            sx={{ mt: 2 }}
-            size="small"
-        >
-            {loading ? "Loading..." : "Show more"}
-        </Button>
+        {errs.length > 0 &&
+                <Box my={4} display="flex" alignItems={{ xs: "start", sm: "center" }} justifyContent="space-between" flexDirection={{ xs: "column", sm: "row" }} gap={2}>
+                    <Button
+                        variant="contained"
+                        onClick={handleShowMore}
+                        disabled={noMore}
+                        loading={loading}
+                        sx={{ mt: 2 }}
+                        size="small"
+                    >
+                        {loading ? "Loading..." : "Show more"}
+                    </Button>
+
+                    <Button
+                        variant="contained"
+                        onClick={handleDeleteSolved}
+                        loading={loading}
+                        disabled={errs.filter(x => !x.isSolved).length > 0}
+                        size="small"
+                        color="error"
+                    >
+                        Delete solved error logs
+                    </Button>
+                </Box>
+            }
     </Box> 
   );
 };

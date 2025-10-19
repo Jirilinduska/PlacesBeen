@@ -6,7 +6,7 @@ import { auth, clerkClient } from "@clerk/nextjs/server"
 import { createActivityService } from "./activities"
 
 export type GetUserFromClerkServiceType =
-  | { success: true, username: string, imageUrl: string}
+  | { success: true, username: string, imageUrl: string, id: string, locked: boolean, role: IUserRoles | null, lastActiveAt: number | null }
   | { success: false, errMsg: string }
 
 
@@ -14,9 +14,18 @@ export async function getUserFromClerkService(userID: string) : Promise<GetUserF
     try {
         const client = await clerkClient()
         const user = await client.users.getUser(userID)
-        const username = user.username || ""
-        const imageUrl = user.imageUrl || ""
-        return { success: true, imageUrl, username }
+
+        return { 
+            success: true, 
+            imageUrl: user.imageUrl || "", 
+            username: user.username ?? "(no username)",
+            id: user.id,
+            locked: user.locked,
+            role: user.publicMetadata.role as IUserRoles ?? null,
+            lastActiveAt: user.lastActiveAt || null
+        }
+
+
     } catch (error) {
         const { errMsg } = await handleError(error, {
             action: "Get user from clerk",        
@@ -51,7 +60,10 @@ export async function searchUsersFromClerkService(searchValue: string) : Promise
             .map(u => ({
                 id: u.id,
                 username: u.username ?? "(no username)",
-                imageUrl: u.imageUrl
+                imageUrl: u.imageUrl,
+                locked: u.locked,
+                role: u.publicMetadata.role as IUserRoles ?? null,
+                lastActiveAt: u.lastActiveAt
         }))
  
         return { success: true, users: filtered }
