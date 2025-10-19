@@ -32,9 +32,14 @@ export const UserSettings = () => {
 
   return (
     <Box width={{ xs: "100%", sm: "70%", md: "30%" }} my={6}>
-        <ChangeUserName />
+        
+        <Box mb={2}>
+          <ChangeUserName />
+        </Box>
+
         <ChangeProfileImage />
-        <Box my={4}>
+
+        <Box my={4} textAlign="center">
             <ButtonWithModal 
               btnTitle="Delete account"
               color="error"

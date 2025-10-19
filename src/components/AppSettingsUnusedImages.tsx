@@ -18,6 +18,7 @@ export const AppSettingsUnusedImages = ({ lastScan } : Props) => {
 
     const { enqueueSnackbar } = useSnackbar()
 
+    const [lastScanDate, setLastScanDate] = useState(lastScan)
     const [loading, setLoading] = useState(false)
     const [finished, setFinished] = useState(false)
     const [unusedImages, setUnusedImages] = useState<string[]>([])
@@ -27,6 +28,7 @@ export const AppSettingsUnusedImages = ({ lastScan } : Props) => {
         const result = await scanUnusedImages()
         if(result.success) {
             setUnusedImages(result.images)
+            setLastScanDate(new Date())
             setFinished(true)
         } else {
             enqueueSnackbar(result.errMsg, { variant: "error" })
@@ -70,7 +72,7 @@ export const AppSettingsUnusedImages = ({ lastScan } : Props) => {
 
             <Box display="flex" alignItems="center" gap={0.5} mb={4}>
                 <Typography fontSize={12}>Last scan</Typography>
-                <TimeAgo date={lastScan} />
+                <TimeAgo date={lastScanDate} />
             </Box>
 
             <Box display="flex" alignItems="center" gap={2} flexWrap="wrap" mb={4}>
