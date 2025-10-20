@@ -4,7 +4,7 @@ import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet"
 import L, { LatLngExpression } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { IPinsWithPopup, MapIDType } from "@/interfaces/interfaces"
-import { Box, Button, Typography } from "@mui/material"
+import { Box, Button, IconButton, Tooltip, Typography } from "@mui/material"
 import PlaceIcon from '@mui/icons-material/Place';
 import dayjs from "dayjs"
 import { useEffect, useState } from "react"
@@ -13,6 +13,7 @@ import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerShadow from "leaflet/dist/images/marker-shadow.png";
 import { useUser } from "@clerk/nextjs"
+import MapIcon from '@mui/icons-material/Map';
 
 interface IconDefaultWithGetIconUrl extends L.Icon.Default {
   _getIconUrl?: () => string;
@@ -47,6 +48,7 @@ export type AppMapProps = {
   zoom: number
   pins?: [number, number][]
   pinsWithPopup?: IPinsWithPopup[]
+  showSettingsButton?: boolean
 }
 
 const MapTileLayer = (mapType: MapIDType) => {
@@ -86,7 +88,7 @@ const MapController = ({ center, zoom }: { center: LatLngExpression; zoom: numbe
   return null
 }
 
-export const AppMap = ({ center, height, zoom, pins, pinsWithPopup }: AppMapProps) => {
+export const AppMap = ({ center, height, zoom, pins, pinsWithPopup, showSettingsButton }: AppMapProps) => {
 
   const { user } = useUser()
   const [mapStyle, setMapStyle] = useState<MapIDType | "">("")
@@ -106,6 +108,33 @@ export const AppMap = ({ center, height, zoom, pins, pinsWithPopup }: AppMapProp
       <MapController center={center} zoom={zoom} />
 
       {MapTileLayer(mapStyle)}
+
+      {showSettingsButton && user && (
+        <Box
+          sx={{
+            position: "absolute",
+            top: 16,
+            right: 16,
+            zIndex: 1000,
+          }}
+        >
+          <Tooltip title="Change map" placement="top-end">
+            <IconButton
+              href={`/profile/${user.id}/settings/maps`}
+              target="_blank"
+              sx={{
+                backgroundColor: "white",
+                boxShadow: 2,
+                "&:hover": {
+                  backgroundColor: "#f5f5f5",
+                },
+              }}
+            >
+              <MapIcon />
+            </IconButton>
+          </Tooltip>
+        </Box>
+      )}
 
       {pins && pins.map(([lat, lon], i) => (
         <Marker key={i} position={[lat, lon]} icon={iconBeedThere}></Marker>

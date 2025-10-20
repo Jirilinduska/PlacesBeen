@@ -4,6 +4,8 @@ import { deleteAllPostsService } from "./posts"
 import { clerkClient } from "@clerk/nextjs/server"
 import { handleError } from "@/helpers/handleError"
 import { connectDB } from "@/lib/mongo"
+import { changeUsernameClerk } from "@/app/actions"
+import { createActivityService } from "./activities"
 
 export type GetUserFromMongoServiceType =
   | { success: true, profileBG: string, isAdmin: boolean, isBanned: boolean }
@@ -51,9 +53,10 @@ export async function updateProfileBgService(userID: string, imgUrl: string) : P
             input: { userID, imgUrl }
         })
         return { success: false, errMsg }
-    }
-    
+    }  
 }
+
+
 export type DeleteUserForoverServiceType =
   | { success: true }
   | { success: false, errMsg: string }
@@ -96,4 +99,35 @@ export async function deleteUserForoverService(clerkUserIdToDelete: string) : Pr
         return { success: false, errMsg }
     }
     
+}
+
+// Při registraci
+export type CompleteProfileSignUpServiceType =
+  | { success: true }
+  | { success: false, errMsg: string }
+
+export async function completeProfileSignUpService(userID: string, username: string) : Promise<CompleteProfileSignUpServiceType> {
+    try {
+        const result = await changeUsernameClerk(userID, username.trim())
+        if(!result.success) {
+            return { success: false, errMsg: result.errMsg }
+        }
+        const client = await clerkClient()
+
+        await client.users.updateUser(userID, {
+          publicMetadata: {
+            role: "user",
+            mapID: "default"
+          },
+        })
+        await createActivityService(userID, "sign_up")
+        return { success: true }
+    } catch (error: unknown) {
+        const { errMsg } = await handleError(error, {
+            action: "Complete Profile After Sign Up",
+            component: "completeProfileSignUpService()",
+            input: { userID, username }
+        })
+        return { success: false, errMsg }
+    }  
 }

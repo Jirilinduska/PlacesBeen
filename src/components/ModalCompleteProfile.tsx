@@ -1,6 +1,6 @@
 "use client";
 
-import { changeUsernameClerk } from "@/app/actions"
+import { completeProfileSignUp } from "@/app/actions"
 import { useUser } from "@clerk/nextjs"
 import { Box, Button, Modal, TextField, Typography } from "@mui/material"
 import { useSnackbar } from "notistack"
@@ -45,7 +45,7 @@ export const ModalCompleteProfile = ({ onClose, open } : Props) => {
     const handleSubmit = async() => {
         if(!user) return
         setLoading(true)
-        const result = await changeUsernameClerk(user.id, username.trim())
+        const result = await completeProfileSignUp(user.id, username.trim())
         if(result.success) {
             enqueueSnackbar("Username set", { variant: "success" })
             await user.reload()

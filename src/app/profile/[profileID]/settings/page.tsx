@@ -8,18 +8,10 @@ type Props = {
 }
 
 export default async function ProfileSettingsPage({ params } : Props) {
-
-    const { profileID } = await params
-    const { userId } = await auth()
-
-    if(profileID !== userId) {
-        redirect(`/profile/${profileID}`)
-    }
-
-  return (
-    <Box display="flex" alignItems="center" justifyContent="center" flexDirection="column" color="black" p={2}>
-        <Typography variant="h6" fontWeight={600}>Profile Settings</Typography>
-        <UserSettings />
-    </Box>
-  );
+  const { userId } = await auth()
+  const { profileID } = await params
+  if(profileID !== userId) {
+    redirect(`/profile/${profileID}`)
+  }
+  redirect(`/profile/${profileID}/settings/account`)
 }

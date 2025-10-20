@@ -124,23 +124,24 @@ export default async function PostPage({ params } : Props) {
 
             {post.images.length > 0 && <PostImages images={post.images} height="700px" />}
 
-            <Divider />
+            <Divider sx={{ my: 2 }} />
 
             {post.note && (
-                <Box my={4}>
-                    <Typography my={2}>{post.note}</Typography>
-                </Box>
+                <>
+                    <Typography>{post.note}</Typography>
+                    <Divider sx={{ my: 2 }} />
+                </>
             )}
 
             {post.stars > 0 && (
-                <Box my={4}>
+                <Box>
                     <Stars stars={post.stars} createdByUserID={post.userID} />
                 </Box>
             )}
 
-            <Divider />
+            <Divider sx={{ mt: 2 }} />
 
-            <Box mt={4} display="flex" alignItems="center" justifyContent="space-between">
+            <Box display="flex" alignItems="center" justifyContent="space-between">
                 <Emoji postID={postID} />
             </Box>
         </Box>

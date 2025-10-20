@@ -20,9 +20,7 @@ const maps: MapArr = [
 export const SettingsMaps= () => {
 
     const { user } = useUser()
-
     const [selected, setSelected] = useState<MapIDType>("default")
-
     const handleChange = async (newMapID: MapIDType) => {
       const result = await setMapID(newMapID)
       if(result.success) {
@@ -39,7 +37,7 @@ export const SettingsMaps= () => {
 
     return (
       <Box>
-        <Typography textAlign="center" fontWeight={600} mb={4} fontSize={18}>Select map style</Typography>
+        <Typography textAlign="center" sx={{ color: "black" }} fontWeight={600} mb={4} fontSize={18}>Select map style</Typography>
         <Box display="flex" alignItems="center" justifyContent="center" flexWrap="wrap" gap={2}>
 
           {maps.map((x) => (

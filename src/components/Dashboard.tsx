@@ -31,7 +31,7 @@ export const Dashboard = () => {
     const [state, setState] = useState<DashboardState>({
         loading: false,
         value: "_stats_",
-        mapCenter: [50.0755, 19.5378],
+        mapCenter: [50.000, 16.2378],
         mapZoom: 0
     })
 
@@ -165,6 +165,7 @@ export const Dashboard = () => {
                     height={isMobile ? "300px" : "600px"}
                     zoom={state.mapZoom}
                     pinsWithPopup={selectedPin ? [selectedPin] : pinsOnMap} 
+                    showSettingsButton
                 />
             </Box>
         </Box>

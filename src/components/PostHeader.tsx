@@ -1,8 +1,7 @@
 "use client";
 
-import { Box, Tooltip, Typography } from "@mui/material"
+import { Box, Tooltip } from "@mui/material"
 import { IPost } from "@/interfaces/interfaces"
-import { TimeAgo } from "./TimeAgo"
 import PublicIcon from '@mui/icons-material/Public';
 import LockIcon from '@mui/icons-material/Lock';
 import { UserBadge } from "./UserBadge"

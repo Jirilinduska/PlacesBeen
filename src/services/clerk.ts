@@ -273,14 +273,12 @@ export async function setMapIDService(mapID: MapIDType) : Promise<SetMapIDServic
         if (!userId) return { success: false, errMsg: "Not authenticated" }
         const client = await clerkClient()
         const user = await client.users.getUser(userId)
-
         await client.users.updateUser(userId, {
           publicMetadata: {
             ...user.publicMetadata,
             mapID: mapID,
           },
         })
-
         return { success: true  }
 
     } catch (error: unknown) {

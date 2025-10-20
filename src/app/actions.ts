@@ -13,7 +13,7 @@ import { DeleteImageFromCloudinaryServiceType, deleteImageFromCloudinaryService 
 import { DeleteSolvedErrorsServiceType, GetErrLogsServiceType, MarkErrLogAsSolvedServiceType, deleteSolvedErrorsService, getErrLogsService, logErrorService, markErrLogAsSolvedService } from "@/services/error-logs"
 import { DeletePostServiceType, UpdatePostServiceType, deletePostService, updatePostService } from "@/services/posts"
 import { CreateReportServiceType, DeleteSolvedReportsServiceType, GetReportsServiceType, ResolveReportServiceType, createReportService, deleteSolvedReportsService, getReportsService, resolveReportService } from "@/services/reports"
-import { DeleteUserForoverServiceType, GetUserFromMongoServiceType, UpdateProfileBgServiceType, deleteUserForoverService, getUserFromMongoService, updateProfileBgService } from "@/services/users"
+import { CompleteProfileSignUpServiceType, DeleteUserForoverServiceType, GetUserFromMongoServiceType, UpdateProfileBgServiceType, completeProfileSignUpService, deleteUserForoverService, getUserFromMongoService, updateProfileBgService } from "@/services/users"
 
 // TODO - test action
 export async function justTestAction() {
@@ -82,6 +82,10 @@ export async function deleteProfileImg(userIdToDelete: string) : Promise<DeleteU
 
 export async function deleteUserForever(userIdToDelete: string) : Promise<DeleteUserForoverServiceType> {
     return deleteUserForoverService(userIdToDelete)
+}
+
+export async function completeProfileSignUp(userID: string, username: string) : Promise<CompleteProfileSignUpServiceType> {
+    return completeProfileSignUpService(userID, username)
 }
 
 // ========== USERS MONGO_DB ==========

@@ -100,6 +100,7 @@ export type ActitivyReason =
    | "resolve_report"
    | "unlock_user"
    | "lock_user"
+   | "sign_up"
 
 export interface IActivity {
     userID: string
