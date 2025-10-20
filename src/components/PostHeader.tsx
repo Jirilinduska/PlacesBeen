@@ -35,10 +35,6 @@ export const PostHeader = ({ data, onDelete, loading } : Props) => {
 
         <Box display="flex" alignItems="center">
         
-            <Box mr={2} display={{ xs: "none", sm: "block" }}>
-                <TimeAgo date={data.createdAt} />
-            </Box>
-
             {!data.beenThere &&
                 <ButtonMarkAsVisited postCreatedBy={data.userID} postID={data._id} />
             }
@@ -54,7 +50,7 @@ export const PostHeader = ({ data, onDelete, loading } : Props) => {
                 </Tooltip>
             )}
 
-            <ButtonOpenInNewTab href={`/post/${data._id}`} />
+            {data.beenThere && <ButtonOpenInNewTab href={`/post/${data._id}`} />}
 
             <PostMenu 
                 postID={data._id} 

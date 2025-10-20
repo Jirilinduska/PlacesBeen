@@ -1,10 +1,10 @@
 "use client";
 
-import { IClerkUser, ISearchClerkUsers, IUserRoles } from "@/interfaces/interfaces"
+import { ISearchClerkUsers } from "@/interfaces/interfaces"
 import { Box, Button, TextField } from "@mui/material"
 import { useState } from "react"
 import { UserItem } from "./UserItem"
-import { getUserFromClerk, searchUsersFromClerk } from "@/app/actions"
+import { getClerkUsers, getUserFromClerk, searchUsersFromClerk } from "@/app/actions"
 
 type Props = {
     initialUsers: ISearchClerkUsers[]
@@ -15,8 +15,6 @@ type Props = {
 }
 
 export const UsersList = ({ initialUsers, inputUserIDClerk, inputUsername, showLastTimeActive, redirectTo } : Props) => {
-
-    // TODO - Show more :)
 
     const [usersArr, setUsersArr] = useState<ISearchClerkUsers[]>(initialUsers)
     const [skip, setSkip] = useState(initialUsers.length)
@@ -57,11 +55,18 @@ export const UsersList = ({ initialUsers, inputUserIDClerk, inputUsername, showL
         }
     }
 
-    // const usersClerk = (await client.users.getUserList({
-    //     limit: 5,
-    //     offset: 5, // přeskočí prvních 5
-    //   })).data
-    const handleShowMore = async() => {}
+    const handleShowMore = async() => {
+        const result = await getClerkUsers(skip)
+        if(result.success) {
+            if (result.users?.length === 0) {
+                setLoading(false)
+                setNoMore(true)
+                return
+            }
+            setUsersArr(prev => [...prev, ...result.users || []])
+            setSkip(prev => prev + (result.users?.length || 0))
+        }
+    }
 
   return (
     <Box color="black">

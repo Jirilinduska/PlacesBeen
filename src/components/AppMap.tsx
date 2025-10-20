@@ -3,15 +3,16 @@
 import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet"
 import L, { LatLngExpression } from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { IPinsWithPopup } from "@/interfaces/interfaces"
+import { IPinsWithPopup, MapIDType } from "@/interfaces/interfaces"
 import { Box, Button, Typography } from "@mui/material"
 import PlaceIcon from '@mui/icons-material/Place';
 import dayjs from "dayjs"
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { DateRangeIcon } from "@mui/x-date-pickers"
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerShadow from "leaflet/dist/images/marker-shadow.png";
+import { useUser } from "@clerk/nextjs"
 
 interface IconDefaultWithGetIconUrl extends L.Icon.Default {
   _getIconUrl?: () => string;
@@ -48,24 +49,55 @@ export type AppMapProps = {
   pinsWithPopup?: IPinsWithPopup[]
 }
 
+const MapTileLayer = (mapType: MapIDType) => {
+  let url = ""
+  let attribution = ""
+  if(mapType === "default") {
+    url = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+    attribution='&copy; <a href="http://osm.org/copyright">OpenStreetMap</a>'
+  }
+  if(mapType === "lightmode") {
+    url="https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png"
+    attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors, Tiles style by Humanitarian OpenStreetMap Team hosted by OpenStreetMap France'
+  }
+  if(mapType === "darkmode") {
+    url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+    attribution='&copy; <a href="https://carto.com/">CARTO</a>' 
+  }
+  if(mapType === "minimalistic") {
+    url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+    attribution='&copy; <a href="https://carto.com/">CARTO</a>'
+  }
+  if(mapType === "satelite") {
+    url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+    attribution='Tiles © Esri — Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community' 
+  }
+
+  return <TileLayer url={url} attribution={attribution}
+/>
+}
+
 
 const MapController = ({ center, zoom }: { center: LatLngExpression; zoom: number }) => {
-  
   const map = useMap()
-
   useEffect(() => {
     map.flyTo(center, zoom)
   }, [center, zoom, map])
-
   return null
 }
 
 export const AppMap = ({ center, height, zoom, pins, pinsWithPopup }: AppMapProps) => {
 
+  const { user } = useUser()
+  const [mapStyle, setMapStyle] = useState<MapIDType | "">("")
 
-      console.log
 
-  return (
+  useEffect(() => {
+    if(!user) return
+    setMapStyle((user.publicMetadata.mapID as MapIDType) || "default")
+  }, [user])
+
+  if(mapStyle) return (
     <MapContainer
       center={center}
       zoom={zoom}
@@ -73,10 +105,7 @@ export const AppMap = ({ center, height, zoom, pins, pinsWithPopup }: AppMapProp
     >
       <MapController center={center} zoom={zoom} />
 
-      <TileLayer
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        attribution='&copy; <a href="http://osm.org/copyright">OpenStreetMap</a>'
-      />
+      {MapTileLayer(mapStyle)}
 
       {pins && pins.map(([lat, lon], i) => (
         <Marker key={i} position={[lat, lon]} icon={iconBeedThere}></Marker>

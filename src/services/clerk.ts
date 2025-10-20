@@ -1,6 +1,6 @@
 import { deleteImageFromCloudinary } from "@/app/actions"
 import { handleError } from "@/helpers/handleError"
-import { ISearchClerkUsers, IUserRoles } from "@/interfaces/interfaces"
+import { ISearchClerkUsers, IUserRoles, MapIDType } from "@/interfaces/interfaces"
 import { getPublicIdFromUrl } from "@/lib/cloudinary"
 import { auth, clerkClient } from "@clerk/nextjs/server"
 import { createActivityService } from "./activities"
@@ -229,5 +229,66 @@ export async function setUserRoleService(role: IUserRoles, userId: string) : Pro
             input: { role, userId }
         })
         return { success: false, errMsg }
+    }
+}
+
+export type GetClerkUsersServiceType =
+  | { success: true, users: ISearchClerkUsers[] }
+  | { success: false, errMsg: string }
+
+export async function getClerkUsersService(skip: number) : Promise<GetClerkUsersServiceType> {
+    try {
+        const client = await clerkClient()
+        const users = (await client.users.getUserList({ limit: 5, offset: skip })).data
+
+        const filtered = users
+            .map(u => ({
+                id: u.id,
+                username: u.username ?? "(no username)",
+                imageUrl: u.imageUrl,
+                locked: u.locked,
+                role: u.publicMetadata.role as IUserRoles ?? null,
+                lastActiveAt: u.lastActiveAt
+        }))
+
+        return { success: true, users: filtered }
+
+    } catch (error: unknown) {
+        const { errMsg } = await handleError(error, {
+            action: "Get Users List",
+            component: "getClerkUserssService()",
+            input: { skip }
+        })
+        return { success: false, errMsg }
+    }
+}
+
+export type SetMapIDServiceType =
+  | { success: true }
+  | { success: false, errMsg: string }
+
+export async function setMapIDService(mapID: MapIDType) : Promise<SetMapIDServiceType> {
+    try {
+        const { userId } = await auth()
+        if (!userId) return { success: false, errMsg: "Not authenticated" }
+        const client = await clerkClient()
+        const user = await client.users.getUser(userId)
+
+        await client.users.updateUser(userId, {
+          publicMetadata: {
+            ...user.publicMetadata,
+            mapID: mapID,
+          },
+        })
+
+        return { success: true  }
+
+    } catch (error: unknown) {
+        const { errMsg } = await handleError(error, {
+            action: "Set Map ID ",
+            component: "setMapIDService()",
+            input: { mapID }
+        })
+        return { success: false, errMsg: errMsg }
     }
 }

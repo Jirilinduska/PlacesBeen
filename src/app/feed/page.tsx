@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default async function FeedPage() {
   await connectDB()
   const posts: IPost[] = (await Post.find({ beenThere: true, isPublic: true })
-    .sort({ createdAt: -1 })
+    .sort({ tripDate: -1 })
     .limit(10)
     .lean<IPost[]>())
     .map((x) => ({

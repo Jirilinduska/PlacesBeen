@@ -184,9 +184,7 @@ export const BrowsePlaceItem = ({ placeID, name, country_code, lat, lon, city, w
                     }
                     {wantsVisitItem
                         ? (
-                            <Tooltip title="I want visit">
-                                <CheckCircleIcon color="success"/>
-                            </Tooltip>
+                            <CheckCircleIcon color="success"/>
                         )
                         : (
                             <Button

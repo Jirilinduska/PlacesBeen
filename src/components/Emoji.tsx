@@ -1,6 +1,6 @@
 "use client";
 
-import { Box, IconButton, Skeleton } from "@mui/material"
+import { Badge, Box, IconButton, Skeleton } from "@mui/material"
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import ForestIcon from '@mui/icons-material/Forest';
 import LandscapeIcon from '@mui/icons-material/Landscape';
@@ -62,29 +62,100 @@ export const Emoji = ({ postID } : Props) => {
         )
     }
 
+
     if(userId) {
         return (
             <Box my={1} display="flex" alignItems="center" gap={1}>
         
 
                 <IconButton onClick={() => handleReaction(REACTION_HEARTS, reactions.hearts.includes(userId))}>
-                    <FavoriteIcon sx={{ fontSize: 16 }} className={reactions.hearts.includes(userId) ? "text-red-500" : "text-black"} />
+                    <Badge
+                        color="primary"
+                        badgeContent={reactions.hearts.length}
+                        max={99}
+                        sx={{
+                            "& .MuiBadge-badge": {
+                            fontSize: "0.5rem",
+                            height: 14,
+                            minWidth: 14,
+                            padding: "0 2px",
+                            },
+                        }}
+                    >
+                        <FavoriteIcon sx={{ fontSize: 16 }} className={reactions.hearts.includes(userId) ? "text-red-500" : "text-black"} />
+                    </Badge>
                 </IconButton>
         
                 <IconButton onClick={() => handleReaction(REACTION_TREES, reactions.trees.includes(userId))}>
-                    <ForestIcon sx={{ fontSize: 16 }} className={reactions.trees.includes(userId) ? "text-green-800" : "text-black"} />
+                    <Badge
+                        color="primary"
+                        badgeContent={reactions.trees.length}
+                        max={99}
+                        sx={{
+                            "& .MuiBadge-badge": {
+                            fontSize: "0.5rem",
+                            height: 14,
+                            minWidth: 14,
+                            padding: "0 2px",
+                            },
+                        }}
+                    >
+                        <ForestIcon sx={{ fontSize: 16 }} className={reactions.trees.includes(userId) ? "text-green-800" : "text-black"} />
+                    </Badge>
                 </IconButton>
         
                 <IconButton onClick={() => handleReaction(REACTION_MOUNTAINS, reactions.mountains.includes(userId))}>
-                    <LandscapeIcon sx={{ fontSize: 16 }}  className={reactions.mountains.includes(userId) ? "text-gray-300" : "text-black"} />
+                    <Badge
+                        color="primary"
+                        badgeContent={reactions.mountains.length}
+                        max={99}
+                        sx={{
+                            "& .MuiBadge-badge": {
+                            fontSize: "0.5rem",
+                            height: 14,
+                            minWidth: 14,
+                            padding: "0 2px",
+                            },
+                        }}
+                    >
+                        <LandscapeIcon sx={{ fontSize: 16 }}  className={reactions.mountains.includes(userId) ? "text-gray-300" : "text-black"} />
+                    </Badge>
                 </IconButton>
-        
+
                 <IconButton onClick={() => handleReaction(REACTION_WATER, reactions.water.includes(userId))}>
-                    <KayakingIcon sx={{ fontSize: 16 }}  className={reactions.water.includes(userId) ? "text-blue-400" : "text-black"} />
+                    <Badge
+                        color="primary"
+                        badgeContent={reactions.water.length}
+                        max={99}
+                        sx={{
+                            "& .MuiBadge-badge": {
+                            fontSize: "0.5rem",
+                            height: 14,
+                            minWidth: 14,
+                            padding: "0 2px",
+                            },
+                        }}
+                    >
+                        <KayakingIcon sx={{ fontSize: 16 }}  className={reactions.water.includes(userId) ? "text-blue-400" : "text-black"} />
+                    </Badge>
                 </IconButton>
-        
+
                 <IconButton onClick={() => handleReaction(REACTION_BIKES, reactions.bikes.includes(userId))}>
-                    <DirectionsBikeIcon sx={{ fontSize: 16 }}  className={reactions.bikes.includes(userId) ? "text-orange-400" : "text-black"} />
+                    <Badge
+                        color="primary"
+                        badgeContent={reactions.bikes.length}
+                        max={99}
+                        sx={{
+                            "& .MuiBadge-badge": {
+                            fontSize: "0.5rem",
+                            height: 14,
+                            minWidth: 14,
+                            padding: "0 2px",
+                            },
+                        }}
+                    >
+                        <DirectionsBikeIcon sx={{ fontSize: 16 }}  className={reactions.bikes.includes(userId) ? "text-orange-400" : "text-black"} />
+                    </Badge>
                 </IconButton>
         
             </Box>

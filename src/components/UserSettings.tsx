@@ -1,54 +1,31 @@
 "use client"
 
-import { Box } from "@mui/material"
-import { ChangeUserName } from "./ChangeUserName"
-import { ChangeProfileImage } from "./ChangeProfileImage"
-import { ButtonWithModal } from "./ButtonWithModal"
-import DeleteForeverIcon from '@mui/icons-material/DeleteForever';
+import { Box, Tab, Tabs } from "@mui/material"
+import { SettingsProfile } from "./SettingsProfile"
+import { SettingsMaps } from "./SettingsMaps"
 import { useState } from "react"
-import { useUser } from "@clerk/clerk-react"
-import { deleteUserForever } from "@/app/actions"
-import { useRouter } from "next/navigation"
-import { useSnackbar } from "notistack"
 
 export const UserSettings = () => {
 
-  const { user } = useUser()
-  const router = useRouter()
-  const { enqueueSnackbar } = useSnackbar()
-  const [loading, setLoading] = useState(false)
+  const [value, setValue] = useState('1')
 
-  const handleDelete = async() => {
-    if(!user) return
-    const result = await deleteUserForever(user.id)
-    if(result.success) {
-      await user.reload()
-      router.push("/")
-    } else {
-      enqueueSnackbar(result.errMsg, { variant: "error" })
-    }
-    setLoading(false)
+  const handleChange = (event: React.SyntheticEvent, newValue: string) => {
+    setValue(newValue);
   }
 
   return (
     <Box width={{ xs: "100%", sm: "70%", md: "30%" }} my={6}>
-        
-        <Box mb={2}>
-          <ChangeUserName />
-        </Box>
 
-        <ChangeProfileImage />
+      <Box display="flex" justifyContent="center" mb={10}>
+        <Tabs value={value} onChange={handleChange}>
+          <Tab label="Profile" value="1" />
+          <Tab label="Maps" value="2" />
+        </Tabs>
+      </Box>
 
-        <Box my={4} textAlign="center">
-            <ButtonWithModal 
-              btnTitle="Delete account"
-              color="error"
-              modalTitle="Delete your account forever?"
-              onDelete={handleDelete}
-              icon={<DeleteForeverIcon/>}
-              loading={loading}
-            />
-        </Box>
+        {value === "1" && <SettingsProfile />}
+        {value === "2" && <SettingsMaps />}
+
     </Box>
   );
 };

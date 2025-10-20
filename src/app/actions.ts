@@ -1,14 +1,14 @@
 "use server"
 
 import { isAdminHelper } from "@/helpers/isAdmin"
-import { ActitivyReason, IPost, ISubTask, IUserRoles, ReportReason, ResolveReport, TaskPriority, TaskState } from "@/interfaces/interfaces"
+import { ActitivyReason, IPost, ISubTask, IUserRoles, MapIDType, ReportReason, ResolveReport, TaskPriority, TaskState } from "@/interfaces/interfaces"
 import { connectDB } from "@/lib/mongo"
 import { AppSettings } from "@/models/AppSettings"
 import { CreateActivityServiceType, DeleteOldActivitiesServiceType, GetActivitiesServiceType, createActivityService, deleteOldActivitiesService, getActivitiesService } from "@/services/activities"
 import { ChangeAdminTaskStateServiceType, CheckSubTaskServiceType, CreateAdminTaskServerType, CreateSubTaskServiceType, DeleteAdminTaskServiceType, TogglePinnedAdminTaskServiceType, changeAdminTaskStateService, checkSubTaskService, createAdminTaskService, createSubTaskService, deleteAdminTaskService, togglePinnedAdminTaskService } from "@/services/admin-tasks"
 import { GetAppDashobardDataServiceType, getAppDashobardDataService } from "@/services/app-dashboard"
 import { DeletePostByAdminServiceType, DeletePostImageAdminServiceType, DeleteUnusedImagesServiceType, GetAdminAppSettingsServiceType, GetProfileBackgroundsServiceType, RemoveAdminProfileBgImageServiceType, ScanUnusedImagesServiceType, UploadAdminProfileBgImageServiceType, deletePostByAdminService, deletePostImageByAdminService, deleteUnusedImagesService, getAdminAppSettingsService, getProfileBackgroundsService, removeAdminProfileBgImageService, scanUnusedImagesService, uploadAdminProfileBgImageService } from "@/services/app-settings"
-import { ChangeImageClerkServiceType, ChangeUsernameClerkServiceType, DeleteUserImgServiceType, GetUserFromClerkServiceType, GetUserNameFromClerkServiceType, SearchUsersFromClerkServiceType, SetUserLockServiceType, SetUserRoleServiceType, changeImageClerkService, changeUsernameClerkService, deleteUserImgService, getUserFromClerkService, getUsernameFromClerkService, searchUsersFromClerkService, setUserLockService, setUserRoleService } from "@/services/clerk"
+import { ChangeImageClerkServiceType, ChangeUsernameClerkServiceType, DeleteUserImgServiceType, GetClerkUsersServiceType, GetUserFromClerkServiceType, GetUserNameFromClerkServiceType, SearchUsersFromClerkServiceType, SetMapIDServiceType, SetUserLockServiceType, SetUserRoleServiceType, changeImageClerkService, changeUsernameClerkService, deleteUserImgService, getClerkUsersService, getUserFromClerkService, getUsernameFromClerkService, searchUsersFromClerkService, setMapIDService, setUserLockService, setUserRoleService } from "@/services/clerk"
 import { DeleteImageFromCloudinaryServiceType, deleteImageFromCloudinaryService } from "@/services/cloudinary"
 import { DeleteSolvedErrorsServiceType, GetErrLogsServiceType, MarkErrLogAsSolvedServiceType, deleteSolvedErrorsService, getErrLogsService, logErrorService, markErrLogAsSolvedService } from "@/services/error-logs"
 import { DeletePostServiceType, UpdatePostServiceType, deletePostService, updatePostService } from "@/services/posts"
@@ -54,6 +54,16 @@ export async function setUserLock(userId: string) : Promise<SetUserLockServiceTy
     const { errorMsg, isAdmin } = await isAdminHelper()
     if(!isAdmin) return { success: false, errMsg: errorMsg! }
     return setUserLockService(userId)
+}
+
+export async function getClerkUsers(skip: number) : Promise<GetClerkUsersServiceType>{
+    const { errorMsg, isAdmin } = await isAdminHelper(true) // SUB ADMIN
+    if(!isAdmin) return { success: false, errMsg: errorMsg! }
+    return getClerkUsersService(skip)
+}
+
+export async function setMapID(mapID: MapIDType) : Promise<SetMapIDServiceType>{
+    return setMapIDService(mapID)
 }
 
 export async function searchUsersFromClerk(value: string) : Promise<SearchUsersFromClerkServiceType>{

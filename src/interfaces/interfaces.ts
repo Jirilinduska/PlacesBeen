@@ -284,3 +284,6 @@ export type PlaceWikiData = {
     countryCode: string
     placeID: string
 }
+
+
+export type MapIDType = "default" | "lightmode" | "darkmode" | "minimalistic" | "satelite"
