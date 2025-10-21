@@ -51,6 +51,9 @@ export async function createReportService(postID: string, reason: ReportReason, 
     try {
         await connectDB()
         const report = await Report.create({ reportedBy: userId, postID, reason, comment })
+        const post = await Post.findById(postID)
+        post.isReported = true
+        await post.save()
         await createActivity(userId, "report_post", report._id)
         return { success: true }
     } catch (error: unknown) {
@@ -84,10 +87,14 @@ export async function resolveReportService(reportID: string, resolved: ResolveRe
             if(!deleted) throw new Error("Post not found")
         }
 
+        const post = await Post.findById(report.postID)
+        if(!post) throw new Error("Post not found")
+        post.isReported = false
         report.isSolved = true
         report.solvedBy = userId
         report.commentSolvedBy = solvedComment
         await report.save()
+        await post.save()
         await createActivity(userId, "resolve_report", reportID)
         return { success: true } as const
     } catch (error: unknown) {

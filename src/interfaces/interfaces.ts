@@ -33,6 +33,7 @@ export interface IPost extends INewPlaceData {
     userID: string
     _id: string
     createdAt: Date
+    isReported: boolean
 }
 
 export interface IPinsWithPopup {

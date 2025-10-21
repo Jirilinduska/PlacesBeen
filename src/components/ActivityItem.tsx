@@ -24,6 +24,9 @@ export const ActivityItem = ({ data } : { data: IActivityWithID }) => {
             case "unlock_user":
                 value = "Unlocked user"
                 break;
+            case "sign_up":
+                value = "Just signed up!"
+                break;
             default:
                 value = ""
                 break;

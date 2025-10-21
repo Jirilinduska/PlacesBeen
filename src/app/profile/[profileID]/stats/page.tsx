@@ -19,7 +19,6 @@ type Props = {
 }
 
 export default async function ProfileStatsPage({ params } : Props) {
-
     dayjs.extend(relativeTime)
 
     const { profileID } = await params

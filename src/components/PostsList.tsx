@@ -26,6 +26,7 @@ export default function PostsList({ initialPosts, beenThere, isPublic, userID, p
 
     const isProfile = pathname.includes("profile")
     const wantsVisitPage = pathname.includes("wants-visit")
+    const isVisitedPage = pathname.includes("been")
     const [viewMode, setViewMode] = useState<ViewMode>("feed")
 
     useEffect(() => {
@@ -38,6 +39,43 @@ export default function PostsList({ initialPosts, beenThere, isPublic, userID, p
       window.addEventListener("viewModeChanged", updateMode as EventListener)
       return () => window.removeEventListener("viewModeChanged", updateMode as EventListener)
     }, [])
+
+    if(viewMode === "grid" && !isVisitedPage && !wantsVisitPage) {
+      return (
+        <Box
+          width="100%"
+          display="grid"
+          gridTemplateColumns="repeat(3, 1fr)"
+          gap={{ xs: 0.25, sm: 1 }}
+          py={paddingY}
+        >
+          {initialPosts.length === 0 && <NoPostsFound />}
+    
+          {initialPosts.length > 0 &&
+            posts
+              .filter((x => x.beenThere))
+              .map((x) => (
+                <PostGrid 
+                  key={x._id} 
+                  images={x.images} 
+                  postID={x._id} 
+                  placeTitle={x.placeTitle}
+                  userID={x.userID}
+                  countryCode={x.country_code}
+                  county={x.county}
+                  lat={x.lat}
+                  lon={x.lon}
+                  municipality={x.municipality}
+                  placeName={x.placeName}
+                  stars={x.stars}
+                  note={x.note}
+                  tripdate={x.tripDate}
+                />
+            ))
+          }
+        </Box>
+      )
+    }
 
     if (isProfile && viewMode === "grid" && !wantsVisitPage) {
       return (

@@ -39,14 +39,25 @@ type Props = {
 }
 
 export default async function PostPage({ params } : Props) {
-
     const { userId } = await auth()
     const { postID } = await params
     const decodedPostID = decodeURIComponent(postID)
-
     await connectDB()
     const post = await Post.findById(decodedPostID).lean<IPost>()
     if(!post) return notFound()
+
+    if(post.isReported) {
+        return (
+            <Box bgcolor="white" minHeight="100vh" display="flex" alignItems="center" justifyContent="center">
+                <NotFound 
+                    message="This post is being reviewed by our team"
+                    btnTitle="Home"
+                    href="/"
+                    showBtn
+                />
+            </Box>
+        )
+    }
     
     if( (post.userID !== userId) && (!post.isPublic) ) {
         return (

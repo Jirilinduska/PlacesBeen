@@ -3,7 +3,7 @@
 import { isAdminHelper } from "@/helpers/isAdmin"
 import { ActitivyReason, IPost, ISubTask, IUserRoles, MapIDType, ReportReason, ResolveReport, TaskPriority, TaskState } from "@/interfaces/interfaces"
 import { connectDB } from "@/lib/mongo"
-import { AppSettings } from "@/models/AppSettings"
+import { Post } from "@/models/Post"
 import { CreateActivityServiceType, DeleteOldActivitiesServiceType, GetActivitiesServiceType, createActivityService, deleteOldActivitiesService, getActivitiesService } from "@/services/activities"
 import { ChangeAdminTaskStateServiceType, CheckSubTaskServiceType, CreateAdminTaskServerType, CreateSubTaskServiceType, DeleteAdminTaskServiceType, TogglePinnedAdminTaskServiceType, changeAdminTaskStateService, checkSubTaskService, createAdminTaskService, createSubTaskService, deleteAdminTaskService, togglePinnedAdminTaskService } from "@/services/admin-tasks"
 import { GetAppDashobardDataServiceType, getAppDashobardDataService } from "@/services/app-dashboard"
@@ -19,9 +19,10 @@ import { CompleteProfileSignUpServiceType, DeleteUserForoverServiceType, GetUser
 export async function justTestAction() {
     try {
         await connectDB()
-        const AppSettingsDB = await AppSettings.findOne()
-        AppSettingsDB.unusedImagesLastScan = new Date()
-        await AppSettingsDB.save()
+        await Post.updateMany(
+            { isReported: { $exists: false } },
+            { $set: { isReported: false } }
+          )
     } catch (error) {
         console.log(error)
     }

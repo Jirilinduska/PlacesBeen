@@ -6,6 +6,7 @@ interface ICreatePost extends INewPlaceData {
     tripDate: Date
     userID: string
     createdAt: Date
+    isReported: boolean
 }
 
 const PostSchema = new Schema<ICreatePost>({
@@ -23,6 +24,7 @@ const PostSchema = new Schema<ICreatePost>({
     municipality: { type: String },
     county: { type: String },
     isPublic: { type: Boolean, required: true },
+    isReported: { type: Boolean, default: false },
     createdAt: { type: Date, default: Date.now }
 })
 

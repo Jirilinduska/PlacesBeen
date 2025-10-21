@@ -1,6 +1,5 @@
-import { borderRadius } from "@/constants/constants"
 import { TaskState as TaskStateType } from "@/interfaces/interfaces"
-import { Box, Typography } from "@mui/material"
+import { Chip } from "@mui/material"
 
 
 export const AdminTaskState = ({ stateValue } : { stateValue: TaskStateType }) => {
@@ -33,19 +32,7 @@ export const AdminTaskState = ({ stateValue } : { stateValue: TaskStateType }) =
             break;
     }
     return text
-}
+  }
 
-
-  return (
-    <Box 
-        borderRadius={borderRadius}
-        bgcolor={handleColor} 
-        p={1}
-        width={120}
-    >
-        <Typography textAlign="center" fontSize={11} fontWeight={600}>
-            {handleText()}
-        </Typography>
-    </Box>
-  );
+  return <Chip label={handleText()} sx={{ bgcolor: handleColor(), fontWeight: 600 }} />
 };

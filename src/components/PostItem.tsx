@@ -1,7 +1,7 @@
 "use client"
 
 import { IPost } from "@/interfaces/interfaces"
-import { Box } from "@mui/material"
+import { Box, Chip } from "@mui/material"
 import { UserBadge } from "./UserBadge"
 import { borderRadius } from "@/constants/constants"
 import { TripDate } from "./TripDate"
@@ -12,6 +12,7 @@ import DeleteForeverIcon from '@mui/icons-material/DeleteForever';
 import { useState } from "react"
 import { deletePostByAdmin, deletePostImageByAdmin } from "@/app/actions"
 import { useSnackbar } from "notistack"
+import ReportProblemIcon from '@mui/icons-material/ReportProblem';
 
 type Props = {
     data: IPost
@@ -70,6 +71,8 @@ export const PostItem = ({ data, isAdminPreview } : Props) => {
             />
             <TimeAgo date={data.createdAt} />
         </Box>
+
+        {data.isReported && <Chip icon={<ReportProblemIcon />} label="Reported" color="error" />}
 
         <Box display="flex" alignItems="center" justifyContent="space-between" mb={2}>
             <TripDate tripDate={data.tripDate} />

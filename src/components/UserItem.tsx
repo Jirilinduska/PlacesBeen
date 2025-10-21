@@ -50,8 +50,10 @@ export const UserItem = ({ username, imgUrl, userIDClerk, lastActiveAt, showLast
         boxShadow={3} 
         p={2} 
         display="flex" 
-        alignItems="center" 
+        alignItems={{ xs: "start", sm: "center" }} 
         justifyContent="space-between" 
+        gap={{ xs: 2, sm: 0 }}
+        flexDirection={{ xs: "column", sm: "row" }}
         borderRadius={borderRadius}
         sx={{ cursor: "pointer" }}
         component={Link}
@@ -69,7 +71,7 @@ export const UserItem = ({ username, imgUrl, userIDClerk, lastActiveAt, showLast
             <Typography fontWeight={600}>{username || "No Username"}</Typography>
         </Box>
         
-        <Box display="flex" flexDirection="column" alignItems="flex-end">
+        <Box display="flex" flexDirection={{ xs: "row", sm: "column" }} alignItems={{ xs: "center", sm: "flex-end" }} gap={{ xs: 2, sm: 0 }}>
             {lastActiveAt && showLastTimeActive &&
                 <Box mb={1} display="flex" alignItems="center" gap={0.5}>
                     <Typography fontSize={12}>Last active: </Typography>
