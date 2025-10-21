@@ -16,7 +16,7 @@ type Props = {
 
 export const UsersList = ({ initialUsers, inputUserIDClerk, inputUsername, showLastTimeActive, redirectTo } : Props) => {
 
-    const [usersArr, setUsersArr] = useState<ISearchClerkUsers[]>(initialUsers)
+    const [usersArr, setUsersArr] = useState<ISearchClerkUsers[]>(initialUsers.sort((a,b) => Number(b.role === "admin") - Number(a.role === "admin")))
     const [skip, setSkip] = useState(initialUsers.length)
     const [loading, setLoading] = useState(false)
     const [noMore, setNoMore] = useState(false)

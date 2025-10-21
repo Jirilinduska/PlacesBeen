@@ -20,7 +20,6 @@ export default async function AppDashboardUsersPageLoading() {
         <Box display="flex" justifyContent="space-between" gap={4} my={4}>
             <Skeleton variant="rounded" width="100%" height={50} />
             <Skeleton variant="rounded" width="100%" height={50} />
-            <Skeleton variant="rounded" width="100%" height={50} />
         </Box>
 
         <Box>

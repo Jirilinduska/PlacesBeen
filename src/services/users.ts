@@ -8,7 +8,7 @@ import { changeUsernameClerk } from "@/app/actions"
 import { createActivityService } from "./activities"
 
 export type GetUserFromMongoServiceType =
-  | { success: true, profileBG: string, isAdmin: boolean, isBanned: boolean }
+  | { success: true, profileBG: string  }
   | { success: false, errMsg: string }
 
 export async function getUserFromMongoService(userID: string) : Promise<GetUserFromMongoServiceType> {
@@ -16,10 +16,10 @@ export async function getUserFromMongoService(userID: string) : Promise<GetUserF
         await connectDB()
         let user = await UserMongo.findOne({ userIDClerk: userID })
         if(!user) {
-            await UserMongo.create({ userIDClerk: userID, profileBgImg: "", isAdmin: false })
+            await UserMongo.create({ userIDClerk: userID })
         }
         user = await UserMongo.findOne({ userIDClerk: userID })
-        return { success: true, profileBG: user.profileBgImg, isAdmin: user.isAdmin, isBanned: user.isBanned }
+        return { success: true, profileBG: user.profileBgImg }
     } catch (error: unknown) {
         const { errMsg } = await handleError(error, {
             action: "Get user from mongoDB",
@@ -40,7 +40,7 @@ export async function updateProfileBgService(userID: string, imgUrl: string) : P
         await connectDB()
         let user = await UserMongo.findOne({ userIDClerk: userID })
         if(!user) {
-            await UserMongo.create({ userIDClerk: userID, profileBgImg: "", isAdmin: false })
+            await UserMongo.create({ userIDClerk: userID })
             user = await UserMongo.findOne({ userIDClerk: userID })
         }
         user.profileBgImg = imgUrl
@@ -113,13 +113,17 @@ export async function completeProfileSignUpService(userID: string, username: str
             return { success: false, errMsg: result.errMsg }
         }
         const client = await clerkClient()
-
         await client.users.updateUser(userID, {
           publicMetadata: {
             role: "user",
             mapID: "default"
           },
         })
+        // Nemělo by nikdy nastat, že dokument už je v DB.
+        const isAlreadyIn = await UserMongo.findOne({ userIDClerk: userID })
+        if(!isAlreadyIn) {
+            await UserMongo.create({ profileBgImg: "", userIDClerk: userID, geogeoapifyPlaceIDs: [] })  
+        }
         await createActivityService(userID, "sign_up")
         return { success: true }
     } catch (error: unknown) {

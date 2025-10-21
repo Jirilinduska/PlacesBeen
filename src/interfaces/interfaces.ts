@@ -91,7 +91,6 @@ export interface IReport extends INewReport {
 export interface IUserMongo {
     userIDClerk: string
     profileBgImg: string
-    isBanned: boolean
     geogeoapifyPlaceIDs: string[]
 }
 
