@@ -1,10 +1,11 @@
-import { createActivity } from "@/app/actions"
+import { createActivity, createNotification } from "@/app/actions"
 import { handleError } from "@/helpers/handleError"
 import { IReport, ReportReason, ResolveReport } from "@/interfaces/interfaces"
 import { connectDB } from "@/lib/mongo"
 import { Post } from "@/models/Post"
 import { Report } from "@/models/Report"
 import { auth } from "@clerk/nextjs/server"
+import { deletePostByAdminService } from "./app-settings"
 
 
 export type GetReportsServiceType =
@@ -78,17 +79,22 @@ export async function resolveReportService(reportID: string, resolved: ResolveRe
         await connectDB()
 
         const report = await Report.findById(reportID)
-        if(!report) {
-            throw new Error("Report not found")
-        }
-
-        if(resolved === "delete_post") {
-            const deleted = await Post.findByIdAndDelete(report.postID)
-            if(!deleted) throw new Error("Post not found")
-        }
+        if(!report) throw new Error("Report not found")
 
         const post = await Post.findById(report.postID)
         if(!post) throw new Error("Post not found")
+        
+
+        if(resolved === "delete_post") {
+            await deletePostByAdminService(post._id)
+            report.isSolved = true
+            report.solvedBy = userId
+            report.commentSolvedBy = solvedComment
+            await report.save()
+            await createActivity(userId, "resolve_report", reportID)
+            return { success: true } as const
+        }
+
         post.isReported = false
         report.isSolved = true
         report.solvedBy = userId

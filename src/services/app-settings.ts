@@ -5,6 +5,8 @@ import { connectDB } from "@/lib/mongo"
 import { AppSettings } from "@/models/AppSettings"
 import { deleteImageFromCloudinaryService, deleteMultipleImagesFromCloudinaryService } from "./cloudinary"
 import { Post } from "@/models/Post"
+import { Notification } from "@/models/Notification"
+import { createNotification } from "@/app/actions"
 
 
 export type GetAdminAppSettingsServiceType =
@@ -113,12 +115,12 @@ export async function deletePostByAdminService(postID: string) : Promise<DeleteP
     try {
         await connectDB()
         const post = await Post.findById(postID)
-        if(!post) throw new Error("Post not found")
         
         if (post.images.length > 0) {
             await deleteMultipleImagesFromCloudinaryService(post.images)
         }
         await Post.findByIdAndDelete(postID)
+        await createNotification(post.userID, "post_deleted", true, "", "")
         return { success: true}
     } catch (error: unknown) {
         const { errMsg } = await handleError(error, {

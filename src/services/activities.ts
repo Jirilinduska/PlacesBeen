@@ -63,9 +63,9 @@ export type DeleteOldActivitiesServiceType =
 export async function deleteOldActivitiesService() : Promise<DeleteOldActivitiesServiceType> {
     try {
         await connectDB()
-        const now = new Date();
-        const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1)
-        await Activity.deleteMany({ createdAt: { $lt: startOfMonth } })
+        const now = new Date()
+        const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000) // 7 dní
+        await Activity.deleteMany({ createdAt: { $lt: sevenDaysAgo } })
         return { success: true }
     } catch (error: unknown) {
         const { errMsg } = await handleError(error, {

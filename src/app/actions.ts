@@ -1,7 +1,7 @@
 "use server"
 
 import { isAdminHelper } from "@/helpers/isAdmin"
-import { ActitivyReason, IPost, ISubTask, IUserRoles, MapIDType, ReportReason, ResolveReport, TaskPriority, TaskState } from "@/interfaces/interfaces"
+import { ActitivyReason, IPost, ISubTask, IUserRoles, MapIDType, NotifType, ReportReason, ResolveReport, TaskPriority, TaskState } from "@/interfaces/interfaces"
 import { connectDB } from "@/lib/mongo"
 import { Post } from "@/models/Post"
 import { CreateActivityServiceType, DeleteOldActivitiesServiceType, GetActivitiesServiceType, createActivityService, deleteOldActivitiesService, getActivitiesService } from "@/services/activities"
@@ -11,6 +11,7 @@ import { DeletePostByAdminServiceType, DeletePostImageAdminServiceType, DeleteUn
 import { ChangeImageClerkServiceType, ChangeUsernameClerkServiceType, DeleteUserImgServiceType, GetClerkUsersServiceType, GetUserFromClerkServiceType, GetUserNameFromClerkServiceType, SearchUsersFromClerkServiceType, SetMapIDServiceType, SetUserLockServiceType, SetUserRoleServiceType, changeImageClerkService, changeUsernameClerkService, deleteUserImgService, getClerkUsersService, getUserFromClerkService, getUsernameFromClerkService, searchUsersFromClerkService, setMapIDService, setUserLockService, setUserRoleService } from "@/services/clerk"
 import { DeleteImageFromCloudinaryServiceType, deleteImageFromCloudinaryService } from "@/services/cloudinary"
 import { DeleteSolvedErrorsServiceType, GetErrLogsServiceType, MarkErrLogAsSolvedServiceType, deleteSolvedErrorsService, getErrLogsService, logErrorService, markErrLogAsSolvedService } from "@/services/error-logs"
+import { CreateNotificationServiceType, GetNotificationsServiceType, MarkNotifAsSeenServiceType, createNotificationService, getNotificationsService, markNotifAsSeenService } from "@/services/notifications"
 import { DeletePostServiceType, UpdatePostServiceType, deletePostService, updatePostService } from "@/services/posts"
 import { CreateReportServiceType, DeleteSolvedReportsServiceType, GetReportsServiceType, ResolveReportServiceType, createReportService, deleteSolvedReportsService, getReportsService, resolveReportService } from "@/services/reports"
 import { CompleteProfileSignUpServiceType, DeleteUserForoverServiceType, GetUserFromMongoServiceType, UpdateProfileBgServiceType, completeProfileSignUpService, deleteUserForoverService, getUserFromMongoService, updateProfileBgService } from "@/services/users"
@@ -162,9 +163,7 @@ export async function getProfileBackgrounds() : Promise<GetProfileBackgroundsSer
     return await getProfileBackgroundsService()
 }
 
-export async function resolveReport(reportID: string, resolved: ResolveReport, solvedComment: string)
-    : Promise<ResolveReportServiceType> 
-{
+export async function resolveReport(reportID: string, resolved: ResolveReport, solvedComment: string) : Promise<ResolveReportServiceType> {
     const { errorMsg, isAdmin } = await isAdminHelper()
     if(!isAdmin) return { success: false, errMsg: errorMsg! }
     return await resolveReportService(reportID, resolved, solvedComment)
@@ -271,4 +270,18 @@ export async function deleteSolvedErrors() : Promise<DeleteSolvedErrorsServiceTy
     const { errorMsg, isAdmin } = await isAdminHelper()
     if(!isAdmin) return { success: false, errMsg: errorMsg! }
     return await deleteSolvedErrorsService()
+}
+
+
+// ========== NOTIFICATIONS ==========
+export async function getNotifications(limit: number, skip: number) : Promise<GetNotificationsServiceType> {
+    return await getNotificationsService(limit, skip)
+}
+
+export async function createNotification(userIDTo: string, notifType: NotifType, isAppNotification?: boolean, userIDFrom?: string, postID?: string) : Promise<CreateNotificationServiceType> {
+    return await createNotificationService(userIDTo, notifType, isAppNotification, userIDFrom, postID)
+}
+
+export async function markNotifAsSeen(notifID: string) : Promise<MarkNotifAsSeenServiceType> {
+    return await markNotifAsSeenService(notifID)
 }

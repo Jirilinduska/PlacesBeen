@@ -91,7 +91,7 @@ export const ErrorLogList = ({ initialErrors } : Props) => {
                         variant="contained"
                         onClick={handleDeleteSolved}
                         loading={loading}
-                        disabled={errs.filter(x => !x.isSolved).length > 0}
+                        disabled={errs.filter(x => x.isSolved).length === 0}
                         size="small"
                         color="error"
                     >

@@ -103,7 +103,7 @@ export const ReportList = ({ initialReports } : Props) => {
                         variant="contained"
                         onClick={handleDeleteSolved}
                         loading={loading}
-                        disabled={reports.filter(x => !x.isSolved).length > 0}
+                        disabled={reports.filter(x => x.isSolved).length === 0}
                         size="small"
                         color="error"
                     >
