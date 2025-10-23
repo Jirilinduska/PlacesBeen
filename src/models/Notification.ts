@@ -8,10 +8,13 @@ const NotificationSchema = new Schema<INotification>({
     isAppNotification: { type: Boolean, default: false },
     notifType: { 
         type: String, 
-        enum: ["post_reaction", "post_deleted", "new_achievement"], 
+        enum: ["post_reaction", "post_deleted", "new_achievement", "global"], 
         required: true 
     },
     postID: { type: String, default: "" },
+    isGlobal: { type: Boolean, default: false },
+    globalMessage: { type: String, default: "" },
+    globalTitle: { type: String, default: "" },
     createdAt: { type: Date, default: Date.now }
 })
 

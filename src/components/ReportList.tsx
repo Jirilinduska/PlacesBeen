@@ -8,6 +8,7 @@ import { TimeAgo } from "./TimeAgo"
 import { borderRadius } from "@/constants/constants"
 import Link from "next/link"
 import { useSnackbar } from "notistack"
+import NothingToSeeHere from "./NothingToSeeHere"
 
 type Props = {
     initialReports: IReport[]
@@ -52,7 +53,7 @@ export const ReportList = ({ initialReports } : Props) => {
   return (
     <Box>
         <Box>
-            {reports.length === 0 && <Typography fontWeight={600} textAlign="center">No new reports</Typography>}
+            {reports.length === 0 && <NothingToSeeHere />}
             {reports.map(x => 
                 <Box key={x._id}>
                     <Box

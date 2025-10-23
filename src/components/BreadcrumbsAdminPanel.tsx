@@ -13,6 +13,7 @@ import ReportProblemIcon from '@mui/icons-material/ReportProblem';
 import SettingsApplicationsIcon from '@mui/icons-material/SettingsApplications';
 import AssignmentIcon from '@mui/icons-material/Assignment';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
+import CircleNotificationsIcon from '@mui/icons-material/CircleNotifications';
 
 const labelsMap: Record<string, { label: string; icon: React.ReactNode }> = {
   "app-dashboard": { label: "App Dashboard", icon: <DashboardIcon fontSize="small" /> },
@@ -24,6 +25,7 @@ const labelsMap: Record<string, { label: string; icon: React.ReactNode }> = {
   errors: { label: "Errors", icon: <ErrorOutlineIcon fontSize="small" /> },
   settings: { label: "Settings", icon: <SettingsApplicationsIcon fontSize="small" /> },
   tasks: { label: "Tasks", icon: <AssignmentIcon fontSize="small" /> },
+  notifications: { label: "Notifications", icon: <CircleNotificationsIcon fontSize="small" /> },
 };
 
 export default function BreadcrumbsAdminPanel() {

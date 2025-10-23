@@ -289,7 +289,7 @@ export type PlaceWikiData = {
 
 export type MapIDType = "default" | "lightmode" | "darkmode" | "minimalistic" | "satelite"
 
-export type NotifType = "post_reaction" | "post_deleted" | "new_achievement"
+export type NotifType = "post_reaction" | "post_deleted" | "new_achievement" | "global"
 
 export type INotification = {
     _id?: string
@@ -300,6 +300,9 @@ export type INotification = {
     notifType: NotifType
     createdAt: Date
     postID?: string
+    isGlobal?: boolean
+    globalMessage?: string
+    globalTitle?: string
 }
 
 export interface INotificationWithUserData extends INotification {

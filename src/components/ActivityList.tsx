@@ -8,6 +8,7 @@ import { deleteOldActivities, getActivities } from "@/app/actions"
 import { useSnackbar } from "notistack"
 import { ButtonWithModal } from "./ButtonWithModal"
 import DeleteForeverIcon from '@mui/icons-material/DeleteForever';
+import NothingToSeeHere from "./NothingToSeeHere"
 
 type Props = {
     initialActivity: IActivityWithID[]
@@ -66,6 +67,8 @@ export const ActivityList = ({ initialActivity } : Props) => {
                 icon={<DeleteForeverIcon/>}
             />
         </Box>
+
+        {activity.length === 0 && <NothingToSeeHere />}
 
         {activity.map(x => 
             <ActivityItem

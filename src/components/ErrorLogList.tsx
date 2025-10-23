@@ -6,6 +6,7 @@ import { useState } from "react"
 import { ErrorLogItem } from "./ErrorLogItem"
 import { deleteSolvedErrors, getErrorLogs } from "@/app/actions"
 import { useSnackbar } from "notistack"
+import NothingToSeeHere from "./NothingToSeeHere"
 
 
 type Props = {
@@ -54,7 +55,7 @@ export const ErrorLogList = ({ initialErrors } : Props) => {
 
   return (
     <Box>
-        {errs.length === 0 && <Typography fontWeight={600} textAlign="center">No new errors</Typography>}
+        {errs.length === 0 && <NothingToSeeHere />}
         {errs.map(x => 
             <Box key={x._id}>
                 <ErrorLogItem 

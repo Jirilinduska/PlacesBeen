@@ -1,8 +1,9 @@
 "use client";
 
-import { Box, Button } from "@mui/material"
+import { Box, Button, Typography } from "@mui/material"
 import { NotificationItem } from "./NotificationItem"
-import { useNotifications } from "@/hooks/useNotifications"
+import { useNotifications } from "@/context/useNotifsContext"
+import NothingToSeeHere from "./NothingToSeeHere"
 
 type Props = {
     onCloseDrawer?: () => void
@@ -11,10 +12,13 @@ type Props = {
 
 export const NotificationsList = ({ onCloseDrawer, fetchMoreBtn } : Props) => {
 
-    const { notifs, getMoreNotifs } = useNotifications()
+    const { notifs, getMore } = useNotifications()
 
   return (
     <Box>
+
+        {notifs.length === 0 && <NothingToSeeHere />}
+
         {notifs.map(x => 
             <NotificationItem 
                 key={x._id} 
@@ -29,7 +33,7 @@ export const NotificationsList = ({ onCloseDrawer, fetchMoreBtn } : Props) => {
                 fullWidth
                 variant="contained"
                 size="small"
-                onClick={getMoreNotifs}
+                onClick={getMore}
             >
                 Show More
             </Button>

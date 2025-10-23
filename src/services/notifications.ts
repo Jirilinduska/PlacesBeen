@@ -3,7 +3,7 @@ import { handleError } from "@/helpers/handleError"
 import { INotification, INotificationWithUserData, NotifType } from "@/interfaces/interfaces"
 import { connectDB } from "@/lib/mongo"
 import { Notification } from "@/models/Notification"
-import { auth } from "@clerk/nextjs/server"
+import { auth, clerkClient } from "@clerk/nextjs/server"
 
 export type GetNotificationsServiceType =
   | { success: true, notifications: INotificationWithUserData[], unseen: number }
@@ -139,32 +139,66 @@ export async function markNotifAsSeenService(notifID: string) : Promise<MarkNoti
     }
 }
 
-// TODO - Global notif!
-// export async function createGlobalNotificationService(
-//     notifType: NotifType,
-//     message?: string
-//   ) {
-//     try {
-//       await connectDB()
-//       const users = await User.find({}, "_id") // nebo Clerk userID
-  
-//       const notifications = users.map(u => ({
-//         seen: false,
-//         userIDTo: u._id,
-//         notifType,
-//         isAppNotification: true,
-//         userIDFrom: "system",
-//         createdAt: new Date(),
-//       }))
-  
-//       await Notification.insertMany(notifications)
-  
-//       return { success: true }
-//     } catch (error) {
-//       const { errMsg } = await handleError(error, {
-//         action: "Create global notification",
-//         component: "createGlobalNotificationService()",
-//       })
-//       return { success: false, errMsg }
-//     }
-//   }
+export type DeleteNotifServiceType =
+  | { success: true }
+  | { success: false, errMsg: string }
+
+
+export async function deleteNotifService(notifID: string | null, userID: string | null) : Promise<DeleteNotifServiceType> {
+
+    try {
+        await connectDB()
+
+        if(notifID) await Notification.findByIdAndDelete(notifID)
+
+        if(userID) await Notification.deleteMany({ userIDTo: userID })
+        
+        return { success: true }
+
+    } catch (error) {
+        const { errMsg } = await handleError(error, {
+            action: "Delete notification/s",        
+            component: "deleteNotifServiceType()",
+            input: { notifID, userID }
+        })
+        return { success: false, errMsg }
+    }
+}
+
+export type createGlobalNotifServiceType =
+  | { success: true }
+  | { success: false, errMsg: string }
+
+
+export async function createGlobalNotifService(message: string, title: string) : Promise<createGlobalNotifServiceType> {
+
+    try {
+        const client = await clerkClient()
+        const users = (await client.users.getUserList()).data
+        await connectDB()
+
+        const notifications = users.map(u => ({
+            seen: false,
+            userIDTo: u.id,
+            notifType: "global",
+            isAppNotification: true,
+            userIDFrom: "",
+            isGlobal: true,
+            globalMessage: message,
+            globalTitle: title,
+            createdAt: new Date(),
+        }))
+
+        await Notification.insertMany(notifications)
+        
+        return { success: true }
+
+    } catch (error) {
+        const { errMsg } = await handleError(error, {
+            action: "Create global notification",        
+            component: "createGlobalNotifService()",
+            input: { message }
+        })
+        return { success: false, errMsg }
+    }
+}

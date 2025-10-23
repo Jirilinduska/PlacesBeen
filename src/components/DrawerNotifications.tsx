@@ -5,7 +5,7 @@ import CancelIcon from '@mui/icons-material/Cancel';
 import { useState } from "react"
 import NotificationsIcon from '@mui/icons-material/Notifications'
 import { NotificationsList } from "./NotificationsList"
-import { useNotifications } from "@/hooks/useNotifications"
+import { useNotifications } from "@/context/useNotifsContext"
 
 export const DrawerNotifications = () => {
 

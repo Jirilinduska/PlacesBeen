@@ -11,7 +11,7 @@ import { DeletePostByAdminServiceType, DeletePostImageAdminServiceType, DeleteUn
 import { ChangeImageClerkServiceType, ChangeUsernameClerkServiceType, DeleteUserImgServiceType, GetClerkUsersServiceType, GetUserFromClerkServiceType, GetUserNameFromClerkServiceType, SearchUsersFromClerkServiceType, SetMapIDServiceType, SetUserLockServiceType, SetUserRoleServiceType, changeImageClerkService, changeUsernameClerkService, deleteUserImgService, getClerkUsersService, getUserFromClerkService, getUsernameFromClerkService, searchUsersFromClerkService, setMapIDService, setUserLockService, setUserRoleService } from "@/services/clerk"
 import { DeleteImageFromCloudinaryServiceType, deleteImageFromCloudinaryService } from "@/services/cloudinary"
 import { DeleteSolvedErrorsServiceType, GetErrLogsServiceType, MarkErrLogAsSolvedServiceType, deleteSolvedErrorsService, getErrLogsService, logErrorService, markErrLogAsSolvedService } from "@/services/error-logs"
-import { CreateNotificationServiceType, GetNotificationsServiceType, MarkNotifAsSeenServiceType, createNotificationService, getNotificationsService, markNotifAsSeenService } from "@/services/notifications"
+import { CreateNotificationServiceType, DeleteNotifServiceType, GetNotificationsServiceType, MarkNotifAsSeenServiceType, createNotificationService, deleteNotifService, getNotificationsService, markNotifAsSeenService } from "@/services/notifications"
 import { DeletePostServiceType, UpdatePostServiceType, deletePostService, updatePostService } from "@/services/posts"
 import { CreateReportServiceType, DeleteSolvedReportsServiceType, GetReportsServiceType, ResolveReportServiceType, createReportService, deleteSolvedReportsService, getReportsService, resolveReportService } from "@/services/reports"
 import { CompleteProfileSignUpServiceType, DeleteUserForoverServiceType, GetUserFromMongoServiceType, UpdateProfileBgServiceType, completeProfileSignUpService, deleteUserForoverService, getUserFromMongoService, updateProfileBgService } from "@/services/users"
@@ -284,4 +284,8 @@ export async function createNotification(userIDTo: string, notifType: NotifType,
 
 export async function markNotifAsSeen(notifID: string) : Promise<MarkNotifAsSeenServiceType> {
     return await markNotifAsSeenService(notifID)
+}
+
+export async function deleteNotification(notifID: string | null, userID: string | null) : Promise<DeleteNotifServiceType> {
+    return await deleteNotifService(notifID, userID)
 }

@@ -13,6 +13,7 @@ import AssignmentIcon from '@mui/icons-material/Assignment';
 import React, { useState } from "react"
 import Link from "next/link"
 import NavigationIcon from '@mui/icons-material/Navigation';
+import CircleNotificationsIcon from '@mui/icons-material/CircleNotifications';
 
 const navItems = [
   { id: 1, title: "App Dashboard", icon: <DashboardIcon/>, navPath: "/app-dashboard" },
@@ -21,9 +22,10 @@ const navItems = [
   { id: 4, title: "Activity", icon: <AccessTimeIcon/>, navPath: "/app-dashboard/activity" },
   { id: 5, title: "Reports", icon: <ReportProblemIcon />, navPath: "/app-dashboard/reports" },
   { id: 6, title: "Error Logs", icon: <ErrorOutlineIcon/>, navPath: "/app-dashboard/errors" },
+  { id: 7, title: "Notifications", icon: <CircleNotificationsIcon/>, navPath: "/app-dashboard/notifications" },
   { id: 8, title: "Achievements", icon: <EmojiEventsIcon/>, navPath: "/app-dashboard/achievements" },
-  { id: 7, title: "App Settings", icon: <SettingsApplicationsIcon/>, navPath: "/app-dashboard/settings" },
-  { id: 9, title: "Admin Tasks", icon: <AssignmentIcon/>, navPath: "/app-dashboard/tasks" },
+  { id: 9, title: "App Settings", icon: <SettingsApplicationsIcon/>, navPath: "/app-dashboard/settings" },
+  { id: 10, title: "Admin Tasks", icon: <AssignmentIcon/>, navPath: "/app-dashboard/tasks" },
 ]
 
 const DrawerListMobile = () => {

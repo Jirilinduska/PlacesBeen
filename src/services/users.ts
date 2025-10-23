@@ -6,6 +6,7 @@ import { handleError } from "@/helpers/handleError"
 import { connectDB } from "@/lib/mongo"
 import { changeUsernameClerk } from "@/app/actions"
 import { createActivityService } from "./activities"
+import { deleteNotifService } from "./notifications"
 
 export type GetUserFromMongoServiceType =
   | { success: true, profileBG: string  }
@@ -56,7 +57,7 @@ export async function updateProfileBgService(userID: string, imgUrl: string) : P
     }  
 }
 
-
+// Delete account
 export type DeleteUserForoverServiceType =
   | { success: true }
   | { success: false, errMsg: string }
@@ -81,6 +82,9 @@ export async function deleteUserForoverService(clerkUserIdToDelete: string) : Pr
 
         // Smazání všech posts, images, reakcí
         await deleteAllPostsService(clerkUserIdToDelete)
+
+        // Smazání notifikací 
+        await deleteNotifService(null, clerkUserIdToDelete)
 
         // Reports není potřeba mazat
 
