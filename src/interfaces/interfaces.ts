@@ -308,3 +308,12 @@ export type INotification = {
 export interface INotificationWithUserData extends INotification {
     userFrom: { username: string, imageUrl: string }
 }
+
+export type IGlobalNotification = {
+    _id?: string,
+    message: string
+    title: string
+    createdAt: Date
+    createdBy: string
+    beenSent: boolean
+}

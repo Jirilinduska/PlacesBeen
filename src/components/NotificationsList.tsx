@@ -1,44 +1,56 @@
 "use client";
 
-import { Box, Button, Typography } from "@mui/material"
+import { Box, Button, Skeleton } from "@mui/material"
 import { NotificationItem } from "./NotificationItem"
 import { useNotifications } from "@/context/useNotifsContext"
 import NothingToSeeHere from "./NothingToSeeHere"
 
 type Props = {
     onCloseDrawer?: () => void
-    fetchMoreBtn?: boolean
+    isLimit?: boolean
 }
 
-export const NotificationsList = ({ onCloseDrawer, fetchMoreBtn } : Props) => {
+export const NotificationsList = ({ onCloseDrawer, isLimit } : Props) => {
 
-    const { notifs, getMore } = useNotifications()
+    const { notifs, loading } = useNotifications()
+
+    if(loading) {
+        return (
+            <Box>
+                <Skeleton variant="rectangular" width="100%" height={60} sx={{ mb: 1 }} />
+                <Skeleton variant="rectangular" width="100%" height={60} sx={{ mb: 1 }} />
+                <Skeleton variant="rectangular" width="100%" height={60} sx={{ mb: 1 }} />
+                <Skeleton variant="rectangular" width="100%" height={60} sx={{ mb: 1 }} />
+                <Skeleton variant="rectangular" width="100%" height={60} sx={{ mb: 1 }} />
+                <Skeleton variant="rectangular" width="100%" height={60} sx={{ mb: 1 }} />
+            </Box>
+        )
+    }
 
   return (
     <Box>
 
         {notifs.length === 0 && <NothingToSeeHere />}
 
-        {notifs.map(x => 
-            <NotificationItem 
-                key={x._id} 
-                data={x}
-                onCloseDrawer={onCloseDrawer}
-            />
-        )}
-        
-        {notifs.length > 0 && fetchMoreBtn &&
-        <Box p={2}>
-            <Button
-                fullWidth
-                variant="contained"
-                size="small"
-                onClick={getMore}
-            >
-                Show More
-            </Button>
-        </Box>
+        {isLimit
+            ? notifs.slice(-5).map(x => (
+                <Box mb={1} key={x._id} color="black">
+                    <NotificationItem  
+                    data={x}
+                    onCloseDrawer={onCloseDrawer}
+                    />
+                </Box>
+                ))
+            : notifs.map(x => (
+                <Box mb={1} key={x._id} color="black">
+                    <NotificationItem  
+                    data={x}
+                    onCloseDrawer={onCloseDrawer}
+                    />
+                </Box>
+                ))
         }
+
     </Box>
   );
 };

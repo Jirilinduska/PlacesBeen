@@ -11,7 +11,7 @@ import { DeletePostByAdminServiceType, DeletePostImageAdminServiceType, DeleteUn
 import { ChangeImageClerkServiceType, ChangeUsernameClerkServiceType, DeleteUserImgServiceType, GetClerkUsersServiceType, GetUserFromClerkServiceType, GetUserNameFromClerkServiceType, SearchUsersFromClerkServiceType, SetMapIDServiceType, SetUserLockServiceType, SetUserRoleServiceType, changeImageClerkService, changeUsernameClerkService, deleteUserImgService, getClerkUsersService, getUserFromClerkService, getUsernameFromClerkService, searchUsersFromClerkService, setMapIDService, setUserLockService, setUserRoleService } from "@/services/clerk"
 import { DeleteImageFromCloudinaryServiceType, deleteImageFromCloudinaryService } from "@/services/cloudinary"
 import { DeleteSolvedErrorsServiceType, GetErrLogsServiceType, MarkErrLogAsSolvedServiceType, deleteSolvedErrorsService, getErrLogsService, logErrorService, markErrLogAsSolvedService } from "@/services/error-logs"
-import { CreateNotificationServiceType, DeleteNotifServiceType, GetNotificationsServiceType, MarkNotifAsSeenServiceType, createNotificationService, deleteNotifService, getNotificationsService, markNotifAsSeenService } from "@/services/notifications"
+import { CreateGlobalNotifServiceType, CreateNotificationServiceType, DeleteNotifServiceType, GetNotificationsServiceType, MarkNotifAsSeenServiceType, SendGlobalNotifServiceType, createGlobalNotifService, createNotificationService, deleteNotifService, getNotificationsService, markNotifAsSeenService, sendGlobalNotifService } from "@/services/notifications"
 import { DeletePostServiceType, UpdatePostServiceType, deletePostService, updatePostService } from "@/services/posts"
 import { CreateReportServiceType, DeleteSolvedReportsServiceType, GetReportsServiceType, ResolveReportServiceType, createReportService, deleteSolvedReportsService, getReportsService, resolveReportService } from "@/services/reports"
 import { CompleteProfileSignUpServiceType, DeleteUserForoverServiceType, GetUserFromMongoServiceType, UpdateProfileBgServiceType, completeProfileSignUpService, deleteUserForoverService, getUserFromMongoService, updateProfileBgService } from "@/services/users"
@@ -274,12 +274,24 @@ export async function deleteSolvedErrors() : Promise<DeleteSolvedErrorsServiceTy
 
 
 // ========== NOTIFICATIONS ==========
-export async function getNotifications(limit: number, skip: number) : Promise<GetNotificationsServiceType> {
-    return await getNotificationsService(limit, skip)
+export async function getNotifications() : Promise<GetNotificationsServiceType> {
+    return await getNotificationsService()
 }
 
 export async function createNotification(userIDTo: string, notifType: NotifType, isAppNotification?: boolean, userIDFrom?: string, postID?: string) : Promise<CreateNotificationServiceType> {
     return await createNotificationService(userIDTo, notifType, isAppNotification, userIDFrom, postID)
+}
+
+export async function createGlobalNotif(message: string, title: string) : Promise<CreateGlobalNotifServiceType> {
+    const { errorMsg, isAdmin } = await isAdminHelper(true) // SUB ADMIN
+    if(!isAdmin) return { success: false, errMsg: errorMsg! }
+    return await createGlobalNotifService(message, title)
+}
+
+export async function sendGlobalNotif(globalNotifID: string, usersTo: string[]) : Promise<SendGlobalNotifServiceType> {
+    const { errorMsg, isAdmin } = await isAdminHelper(true) // SUB ADMIN
+    if(!isAdmin) return { success: false, errMsg: errorMsg! }
+    return await sendGlobalNotifService(globalNotifID, usersTo)
 }
 
 export async function markNotifAsSeen(notifID: string) : Promise<MarkNotifAsSeenServiceType> {
@@ -288,4 +300,10 @@ export async function markNotifAsSeen(notifID: string) : Promise<MarkNotifAsSeen
 
 export async function deleteNotification(notifID: string | null, userID: string | null) : Promise<DeleteNotifServiceType> {
     return await deleteNotifService(notifID, userID)
+}
+
+export async function deleteGlobalNotif(notifID: string) : Promise<DeleteNotifServiceType> {
+    const { errorMsg, isAdmin } = await isAdminHelper(true) // SUB ADMIN
+    if(!isAdmin) return { success: false, errMsg: errorMsg! }
+    return await deleteNotifService(notifID, null)
 }

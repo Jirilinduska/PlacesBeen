@@ -2,6 +2,7 @@ import { getUserFromClerk } from "@/app/actions"
 import { handleError } from "@/helpers/handleError"
 import { INotification, INotificationWithUserData, NotifType } from "@/interfaces/interfaces"
 import { connectDB } from "@/lib/mongo"
+import { GlobalNotification } from "@/models/GobalNotification"
 import { Notification } from "@/models/Notification"
 import { auth, clerkClient } from "@clerk/nextjs/server"
 
@@ -10,7 +11,7 @@ export type GetNotificationsServiceType =
   | { success: false, errMsg: string }
 
 
-export async function getNotificationsService(limit: number, skip: number) : Promise<GetNotificationsServiceType> {
+export async function getNotificationsService() : Promise<GetNotificationsServiceType> {
 
     const { userId } = await auth()
 
@@ -19,8 +20,6 @@ export async function getNotificationsService(limit: number, skip: number) : Pro
         const notifsDB = await Notification.find({ userIDTo: userId })
             .sort({ createdAt: -1 })
             .lean<INotification[]>()
-            .limit(limit)
-            .skip(skip)
 
         const notifs = notifsDB.map(x => ({
             ...x,
@@ -165,39 +164,88 @@ export async function deleteNotifService(notifID: string | null, userID: string 
     }
 }
 
-export type createGlobalNotifServiceType =
+
+export type CreateGlobalNotifServiceType =
   | { success: true }
   | { success: false, errMsg: string }
 
 
-export async function createGlobalNotifService(message: string, title: string) : Promise<createGlobalNotifServiceType> {
+export async function createGlobalNotifService(message: string, title: string) : Promise<CreateGlobalNotifServiceType> {
+
+    if(!message) return { success: false, errMsg: "Please enter message" }
+    if(!title) return { success: false, errMsg: "Please enter title" }
 
     try {
-        const client = await clerkClient()
-        const users = (await client.users.getUserList()).data
+        const { userId } = await auth()
         await connectDB()
-
-        const notifications = users.map(u => ({
-            seen: false,
-            userIDTo: u.id,
-            notifType: "global",
-            isAppNotification: true,
-            userIDFrom: "",
-            isGlobal: true,
-            globalMessage: message,
-            globalTitle: title,
-            createdAt: new Date(),
-        }))
-
-        await Notification.insertMany(notifications)
-        
+        await GlobalNotification.create({ title, message, createdBy: userId, beenSent: false, createdAt: new Date() })        
         return { success: true }
-
     } catch (error) {
         const { errMsg } = await handleError(error, {
             action: "Create global notification",        
             component: "createGlobalNotifService()",
             input: { message }
+        })
+        return { success: false, errMsg }
+    }
+}
+
+export type SendGlobalNotifServiceType =
+  | { success: true }
+  | { success: false, errMsg: string }
+
+
+export async function sendGlobalNotifService(globalNotifID: string, usersTo: string[]) : Promise<SendGlobalNotifServiceType> {
+    try {
+        console.log(globalNotifID)
+        const client = await clerkClient()
+        await connectDB()
+        const notif = await GlobalNotification.findById(globalNotifID)
+        if(!notif) throw new Error("Global notification not found")
+        
+        // poslat všem 
+        if(usersTo.length === 0) {
+            const users = (await client.users.getUserList()).data
+            const notifications = users.map(u => ({
+                seen: false,
+                userIDTo: u.id,
+                notifType: "global",
+                isAppNotification: true,
+                userIDFrom: "",
+                isGlobal: true,
+                globalMessage: notif.message,
+                globalTitle: notif.title,
+                createdAt: new Date(),
+            }))
+            await Notification.insertMany(notifications)
+            notif.beenSent = true
+            await notif.save()
+            return { success: true }
+        }
+
+        // poslat pouze daným uživatelům
+        for(const x of usersTo) {
+            const userClerk = await client.users.getUser(x)
+            await Notification.create({
+                seen: false,
+                userIDTo: userClerk.id,
+                notifType: "global",
+                isAppNotification: true,
+                userIDFrom: "",
+                isGlobal: true,
+                globalMessage: notif.message,
+                globalTitle: notif.title,
+                createdAt: new Date(),
+            })
+        }
+        notif.beenSent = true
+        await notif.save()
+        return { success: true }
+    } catch (error) {
+        const { errMsg } = await handleError(error, {
+            action: "Send Global Notification",        
+            component: "sendGlobalNotifService()",
+            input: { globalNotifID, usersTo }
         })
         return { success: false, errMsg }
     }

@@ -8,9 +8,9 @@ type NotificationContextType = {
   notifs: INotificationWithUserData[]
   unseenCount: number
   refresh: () => Promise<void>
-  getMore: () => Promise<void>
   deleleNotif: (notifID: string) => Promise<void>
   markAsSeen: (notifID: string) => Promise<void>
+  loading: boolean
 }
 
 const REFRESH_TIMER = 60000 // 60 sec
@@ -20,24 +20,18 @@ const NotificationContext = createContext<NotificationContextType | null>(null)
 export const NotificationProvider = ({ children }: { children: React.ReactNode }) => {
 
   const [notifs, setNotifs] = useState<INotificationWithUserData[]>([])
+  const [loading, setLoading] = useState(false)
   const [unseenCount, setUnseenCount] = useState(0)
 
   const fetchNotifications = async () => {
-    const result = await getNotifications(15, 0)
+    setLoading(true)
+    const result = await getNotifications()
     if (result.success) {
       setNotifs(result.notifications)
       setUnseenCount(result.unseen)
     }
+    setLoading(false)
   }
-
-  const getMore = async () => {
-    const result = await getNotifications(15, notifs.length)
-    if (result.success) {
-      setNotifs(prev => [...prev, ...result.notifications])
-      setUnseenCount(result.unseen)
-    }
-  }
-
 
   const deleleNotif = async (notifID: string) => {
     const result = await deleteNotification(notifID, null)
@@ -70,7 +64,7 @@ export const NotificationProvider = ({ children }: { children: React.ReactNode }
   }, [])
 
   return (
-    <NotificationContext.Provider value={{ notifs, unseenCount, refresh: fetchNotifications, getMore, deleleNotif, markAsSeen }}>
+    <NotificationContext.Provider value={{ notifs, unseenCount, refresh: fetchNotifications, deleleNotif, markAsSeen, loading }}>
       {children}
     </NotificationContext.Provider>
   )

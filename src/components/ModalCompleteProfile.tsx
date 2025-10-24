@@ -11,11 +11,12 @@ const style = {
     top: '50%',
     left: '50%',
     transform: 'translate(-50%, -50%)',
-    width: 400,
+    width: { xs: "95%", sm: 400 },
+    px: { xs: 2, sm: 4 },
+    py: 4,
     bgcolor: 'background.paper',
     border: '2px solid #000',
     boxShadow: 24,
-    p: 4,
 }
 
 type Props = {

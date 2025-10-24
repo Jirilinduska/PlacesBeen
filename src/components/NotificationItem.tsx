@@ -1,19 +1,19 @@
 "use client";
 
-import { Box, IconButton, Typography } from "@mui/material";
+import { Box, IconButton } from "@mui/material";
 import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
 import { INotificationWithUserData } from "@/interfaces/interfaces";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { TimeAgo } from "./TimeAgo";
 import { useNotifications } from "@/context/useNotifsContext";
+import { NotificationInfo } from "./NotificationInfo"
 
 type Props = {
   data: INotificationWithUserData;
   onCloseDrawer?: () => void;
-};
+}
 
 export const NotificationItem = ({ data, onCloseDrawer }: Props) => {
 
@@ -23,8 +23,18 @@ export const NotificationItem = ({ data, onCloseDrawer }: Props) => {
     const [notif, setNotif] = useState<INotificationWithUserData>(data)
     const [isDeleting, setIsDeleting] = useState(false)
 
-    const isLink = notif.notifType === "new_achievement" || notif.notifType === "post_reaction"
-    const href = notif.postID ? `/post/${notif.postID}` : null
+    const handleHref = () => {
+      if(notif.notifType === "post_reaction" && notif.postID) {
+        return `/post/${notif.postID}` 
+      }
+      if(notif.notifType === "global" && notif._id) {
+        return `/notifications/${notif._id}`
+      }
+      return null
+    }
+
+    const isLink = notif.notifType === "new_achievement" || notif.notifType === "post_reaction" || notif.notifType === "global"
+    const href = handleHref()
 
     const handleMarkAsSeen = async () => {
         if (!notif._id) return
@@ -34,7 +44,12 @@ export const NotificationItem = ({ data, onCloseDrawer }: Props) => {
 
     const handleClick = async () => {
         await handleMarkAsSeen()
-        if (onCloseDrawer) onCloseDrawer()
+        if (onCloseDrawer) {
+          onCloseDrawer()
+        }
+
+        if(isLink)
+        
         if (isLink && href) {
         router.push(href)
         }
@@ -55,9 +70,6 @@ export const NotificationItem = ({ data, onCloseDrawer }: Props) => {
       onClick={handleClick}
       role="button"
       tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") handleClick();
-      }}
       display="flex"
       justifyContent="space-between"
       alignItems="center"
@@ -65,28 +77,15 @@ export const NotificationItem = ({ data, onCloseDrawer }: Props) => {
       bgcolor={notif.seen ? "white" : "gray"}
       sx={{ cursor: "pointer" }}
     >
-      <Box display="flex" alignItems="center" gap={1}>
-        <img
-          width={50}
-          height={50}
-          className="rounded-full"
-          src={notif.userFrom.imageUrl}
-          alt="notification_image"
-        />
-        <Box display="flex" flexDirection="column">
-          <Box display="flex" gap={0.25}>
-            <Typography sx={{ color: "black" }} fontSize={14} fontWeight={600}>
-              {notif.userFrom.username}
-            </Typography>
-            <Typography sx={{ color: "black" }} fontSize={14}>
-              {notif.notifType === "post_reaction" ? "reacted to your post" : notif.notifType === "post_deleted" ? "Your post has been deleted" : ""}
-            </Typography>
-          </Box>
-          <Box sx={{ color: "black" }}>
-            <TimeAgo date={notif.createdAt} />
-          </Box>
-        </Box>
-      </Box>
+
+      <NotificationInfo
+        imageUrl={notif.userFrom.imageUrl}
+        username={notif.userFrom.username}
+        notifType={notif.notifType}
+        createdAt={notif.createdAt}
+        globalMessage={notif.globalMessage}
+        globalTitle={notif.globalTitle}
+      />
 
       <Box display="flex" alignItems="center" gap={0.5}>
         {isLink && (

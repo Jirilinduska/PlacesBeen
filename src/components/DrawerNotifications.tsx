@@ -24,7 +24,7 @@ export const DrawerNotifications = () => {
         
         <Drawer anchor="right" open={open} onClose={toggleOpen}>
 
-            <Box width={{ xs: "100vw", md: 500  }} display="flex" flexDirection="column">
+            <Box width={{ xs: "100vw", sm: 500  }} display="flex" flexDirection="column">
 
                 <Box p={2} display="flex" alignItems="center" justifyContent="space-between">
                     <Typography variant="h6" fontWeight={600}>Notifications</Typography>
@@ -37,7 +37,7 @@ export const DrawerNotifications = () => {
 
                 <Divider sx={{ my: 1 }} />
 
-                <NotificationsList onCloseDrawer={() => setOpen(false)} />
+                <NotificationsList onCloseDrawer={() => setOpen(false)} isLimit />
 
                 {notifs.length > 0 &&
                     <Box p={2}>
