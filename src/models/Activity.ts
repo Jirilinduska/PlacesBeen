@@ -9,6 +9,7 @@ const ActivitySchema = new Schema<IActivity>({
     postID: { type: String, default: ""},
     reportID: { type: String, default: ""},
     lockUserID: { type: String, default: ""},
+    deletedUsername: { type: String, default: ""},
     createdAt: { type: Date, default: Date.now }
 })
 

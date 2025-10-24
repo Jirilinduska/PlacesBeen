@@ -101,6 +101,7 @@ export type ActitivyReason =
    | "unlock_user"
    | "lock_user"
    | "sign_up"
+   | "deleted_acc"
 
 export interface IActivity {
     userID: string
@@ -109,6 +110,7 @@ export interface IActivity {
     postID?: string
     reportID?: string
     lockUserID?: string
+    deletedUsername?: string
 }
 
 export interface IActivityWithID extends IActivity {

@@ -1,6 +1,6 @@
 "use client"
 
-import { Box, Button, Chip, Drawer, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from "@mui/material"
+import { Box, Button, Drawer, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from "@mui/material"
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import GroupIcon from '@mui/icons-material/Group';
@@ -47,7 +47,7 @@ const DrawerListMobile = () => {
             </Button>
         </Box>
 
-        <Drawer anchor="left" open={isOpen} onClose={() => setIsOpen(false)}>
+        <Drawer anchor="left" open={isOpen} onClose={onClose}>
 
           <Box 
               width={{ xs: "60vw", md: 400, lg: 300 }} 
@@ -68,7 +68,7 @@ const DrawerListMobile = () => {
                 <Link
                   key={x.id}
                   href={x.navPath}
-                  onClick={() => setIsOpen(false)}
+                  onClick={onClose}
                   className="flex gap-2 p-2 mb-2 border-2 rounded-2xl"
                 >
                   {x.icon}

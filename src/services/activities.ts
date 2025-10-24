@@ -2,18 +2,27 @@ import { handleError } from "@/helpers/handleError"
 import { ActitivyReason, IActivityWithID } from "@/interfaces/interfaces"
 import { connectDB } from "@/lib/mongo"
 import { Activity } from "@/models/Activity"
+import { clerkClient } from "@clerk/nextjs/server"
 
 export type CreateActivityServiceType =
   | { success: true }
   | { success: false, errMsg: string }
 
-export async function createActivityService
-(userID: string, activity: ActitivyReason, reportID?: string, postID?: string, lockUserID?: string) 
-    : Promise<CreateActivityServiceType>
-{
+export async function createActivityService(userID: string, activity: ActitivyReason, reportID?: string, postID?: string, lockUserID?: string) : Promise<CreateActivityServiceType>{
     try {
         await connectDB()
-        await Activity.create({ userID, activity, reportID, postID, lockUserID })
+
+        let deletedUsername = ""
+
+        if(activity === "deleted_acc") {
+            const client = await clerkClient()
+            const username = (await client.users.getUser(userID)).username
+            if(username) {
+                deletedUsername = username
+            }
+        }
+
+        await Activity.create({ userID, activity, reportID, postID, lockUserID, deletedUsername })
         return { success: true }
     } catch (error: unknown) {
         const { errMsg } = await handleError(error, {

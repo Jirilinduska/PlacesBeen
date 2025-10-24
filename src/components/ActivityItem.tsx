@@ -1,6 +1,6 @@
 
 import { IActivityWithID } from "@/interfaces/interfaces"
-import { Box, Button, Typography } from "@mui/material"
+import { Avatar, Box, Button, Typography } from "@mui/material"
 import { UserBadge } from "./UserBadge"
 import { TimeAgo } from "./TimeAgo"
 
@@ -26,6 +26,9 @@ export const ActivityItem = ({ data } : { data: IActivityWithID }) => {
                 break;
             case "sign_up":
                 value = "Just signed up!"
+                break;
+            case "deleted_acc":
+                value = `${data.deletedUsername} Deleted account`
                 break;
             default:
                 value = ""
@@ -79,7 +82,11 @@ export const ActivityItem = ({ data } : { data: IActivityWithID }) => {
   return (
     <Box display="flex" alignItems="center" justifyContent="space-between" gap={{ xs: 0.5, md: 4 }} mb={{ xs: 2, md: 0.5 }}>
         <Box width={300} display="flex" alignItems={{ xs: "start", md: "center" }} flexDirection={{ xs: "column", md: "row" }} gap={1}>
-            <UserBadge userID={data.userID} />
+            {data.activity ! == "deleted_acc"
+                ? <Avatar src="/images/default_avatar.png" />
+                : <UserBadge userID={data.userID} /> 
+            }
+            {/* {data.activity !== "deleted_acc" && <UserBadge userID={data.userID} />} */}
             <Typography fontSize={{ xs: 12, md: 14 }}>
                 {handleText()}
             </Typography>

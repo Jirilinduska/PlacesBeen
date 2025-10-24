@@ -89,6 +89,8 @@ export async function deleteUserForoverService(clerkUserIdToDelete: string) : Pr
 
         // Reports není potřeba mazat
 
+        // Vytvořit aktivitu při delete
+        await createActivityService(clerkUserIdToDelete, "deleted_acc")
 
         // Smazání uživatele clerk, mongo
         await client.users.deleteUser(clerkUserIdToDelete)
