@@ -1,6 +1,6 @@
 "use client"
 
-import { Box, Button, Drawer, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from "@mui/material"
+import { Box, Button, Chip, Drawer, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from "@mui/material"
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import GroupIcon from '@mui/icons-material/Group';
@@ -49,36 +49,34 @@ const DrawerListMobile = () => {
 
         <Drawer anchor="left" open={isOpen} onClose={() => setIsOpen(false)}>
 
-        <Box 
-            width={{ xs: "70vw", md: 400, lg: 300 }} 
-            height="100vh"
-            display="flex" 
-            flexDirection="column" 
-            bgcolor="#111" 
-            position="relative"
-        >
           <Box 
-            sx={{ color: "white" }} 
-            role="presentation"
+              width={{ xs: "60vw", md: 400, lg: 300 }} 
+              height="100vh"
+              display="flex" 
+              flexDirection="column" 
+              bgcolor="#111" 
+              position="relative"
           >
-            <List>
-              {navItems.map((x) => (
-                <ListItem key={x.id} >
-                  <ListItemButton 
-                    LinkComponent={Link}
-                    href={x.navPath}
-                    onClick={onClose}
-                  >
-                    <ListItemIcon>
-                      {React.cloneElement(x.icon, { sx: { color: "white" } })}
-                    </ListItemIcon>
-                    <ListItemText primary={x.title} primaryTypographyProps={{ fontSize: "0.9rem" }}  />
-                  </ListItemButton>
-                </ListItem>
-              ))}
-            </List>
+            <Box 
+              sx={{ color: "white" }} 
+              role="presentation"
+              px={2}
+              py={4}
+            >
+
+              {navItems.map((x => (
+                <Link
+                  key={x.id}
+                  href={x.navPath}
+                  onClick={() => setIsOpen(false)}
+                  className="flex gap-2 p-2 mb-2 border-2 rounded-2xl"
+                >
+                  {x.icon}
+                  {x.title}
+                </Link>
+              )))}
+            </Box>
           </Box>
-        </Box>
       </Drawer>
     </>
   )
