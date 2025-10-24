@@ -6,6 +6,8 @@ import { GlobalNotification } from "@/models/GobalNotification"
 import { Notification } from "@/models/Notification"
 import { auth, clerkClient } from "@clerk/nextjs/server"
 
+const appUrl = process.env.NEXT_PUBLIC_APP_URL!
+
 export type GetNotificationsServiceType =
   | { success: true, notifications: INotificationWithUserData[], unseen: number }
   | { success: false, errMsg: string }
@@ -81,12 +83,6 @@ export type CreateNotificationServiceType =
 export async function createNotificationService(userIDTo: string, notifType: NotifType, isAppNotification?: boolean, userIDFrom?: string, postID?: string) : Promise<CreateNotificationServiceType> {
     try {
         await connectDB()
-
-        // TODO - tady io
-        // io.to(userIDTo).emit("notify", {
-        //     type: notifType,
-        //     from: userIDFrom,
-        //   })
 
         await Notification.create({
             seen: false,
@@ -246,6 +242,39 @@ export async function sendGlobalNotifService(globalNotifID: string, usersTo: str
             action: "Send Global Notification",        
             component: "sendGlobalNotifService()",
             input: { globalNotifID, usersTo }
+        })
+        return { success: false, errMsg }
+    }
+}
+
+
+export type CreateWelcomeNotifServiceType =
+  | { success: true }
+  | { success: false, errMsg: string }
+
+
+export async function createWelcomeNotifService(userID: string) : Promise<CreateWelcomeNotifServiceType> {
+
+    try {
+        await connectDB()   
+        await Notification.create({
+            seen: false,
+            userIDFrom: "",
+            userIDTo: userID,
+            isAppNotification: true,
+            notifType: "global",
+            postID: "",
+            isGlobal: true,
+            globalMessage: `Check out our quick tutorial to get started: https://placesbeen.vercel.app/tutorial` ,
+            globalTitle: "Welcome to PlacesBeen! 🎉",
+            createdAt: new Date()
+        })  
+        return { success: true }
+    } catch (error) {
+        const { errMsg } = await handleError(error, {
+            action: "Create welcome notification",        
+            component: "createWelcomeNotifService()",
+            input: { userID }
         })
         return { success: false, errMsg }
     }

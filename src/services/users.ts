@@ -4,9 +4,10 @@ import { deleteAllPostsService } from "./posts"
 import { clerkClient } from "@clerk/nextjs/server"
 import { handleError } from "@/helpers/handleError"
 import { connectDB } from "@/lib/mongo"
-import { changeUsernameClerk } from "@/app/actions"
+import { changeUsernameClerk, createWelcomeNotif } from "@/app/actions"
 import { createActivityService } from "./activities"
 import { deleteNotifService } from "./notifications"
+import { Notification } from "@/models/Notification"
 
 export type GetUserFromMongoServiceType =
   | { success: true, profileBG: string  }
@@ -116,6 +117,7 @@ export async function completeProfileSignUpService(userID: string, username: str
         if(!result.success) {
             return { success: false, errMsg: result.errMsg }
         }
+        
         const client = await clerkClient()
         await client.users.updateUser(userID, {
           publicMetadata: {
@@ -123,12 +125,18 @@ export async function completeProfileSignUpService(userID: string, username: str
             mapID: "default"
           },
         })
+
         // Nemělo by nikdy nastat, že dokument už je v DB.
         const isAlreadyIn = await UserMongo.findOne({ userIDClerk: userID })
         if(!isAlreadyIn) {
             await UserMongo.create({ profileBgImg: "", userIDClerk: userID, geogeoapifyPlaceIDs: [] })  
         }
+
         await createActivityService(userID, "sign_up")
+
+        // Welcome notifikace
+        await createWelcomeNotif(userID)
+
         return { success: true }
     } catch (error: unknown) {
         const { errMsg } = await handleError(error, {

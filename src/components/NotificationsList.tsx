@@ -33,7 +33,7 @@ export const NotificationsList = ({ onCloseDrawer, isLimit } : Props) => {
         {notifs.length === 0 && <NothingToSeeHere />}
 
         {isLimit
-            ? notifs.slice(-5).map(x => (
+            ? notifs.slice(0,5).map(x => (
                 <Box mb={1} key={x._id} color="black">
                     <NotificationItem  
                     data={x}

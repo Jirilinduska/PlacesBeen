@@ -11,7 +11,7 @@ import { DeletePostByAdminServiceType, DeletePostImageAdminServiceType, DeleteUn
 import { ChangeImageClerkServiceType, ChangeUsernameClerkServiceType, DeleteUserImgServiceType, GetClerkUsersServiceType, GetUserFromClerkServiceType, GetUserNameFromClerkServiceType, SearchUsersFromClerkServiceType, SetMapIDServiceType, SetUserLockServiceType, SetUserRoleServiceType, changeImageClerkService, changeUsernameClerkService, deleteUserImgService, getClerkUsersService, getUserFromClerkService, getUsernameFromClerkService, searchUsersFromClerkService, setMapIDService, setUserLockService, setUserRoleService } from "@/services/clerk"
 import { DeleteImageFromCloudinaryServiceType, deleteImageFromCloudinaryService } from "@/services/cloudinary"
 import { DeleteSolvedErrorsServiceType, GetErrLogsServiceType, MarkErrLogAsSolvedServiceType, deleteSolvedErrorsService, getErrLogsService, logErrorService, markErrLogAsSolvedService } from "@/services/error-logs"
-import { CreateGlobalNotifServiceType, CreateNotificationServiceType, DeleteNotifServiceType, GetNotificationsServiceType, MarkNotifAsSeenServiceType, SendGlobalNotifServiceType, createGlobalNotifService, createNotificationService, deleteNotifService, getNotificationsService, markNotifAsSeenService, sendGlobalNotifService } from "@/services/notifications"
+import { CreateGlobalNotifServiceType, CreateNotificationServiceType, CreateWelcomeNotifServiceType, DeleteNotifServiceType, GetNotificationsServiceType, MarkNotifAsSeenServiceType, SendGlobalNotifServiceType, createGlobalNotifService, createNotificationService, createWelcomeNotifService, deleteNotifService, getNotificationsService, markNotifAsSeenService, sendGlobalNotifService } from "@/services/notifications"
 import { DeletePostServiceType, UpdatePostServiceType, deletePostService, updatePostService } from "@/services/posts"
 import { CreateReportServiceType, DeleteSolvedReportsServiceType, GetReportsServiceType, ResolveReportServiceType, createReportService, deleteSolvedReportsService, getReportsService, resolveReportService } from "@/services/reports"
 import { CompleteProfileSignUpServiceType, DeleteUserForoverServiceType, GetUserFromMongoServiceType, UpdateProfileBgServiceType, completeProfileSignUpService, deleteUserForoverService, getUserFromMongoService, updateProfileBgService } from "@/services/users"
@@ -306,4 +306,8 @@ export async function deleteGlobalNotif(notifID: string) : Promise<DeleteNotifSe
     const { errorMsg, isAdmin } = await isAdminHelper(true) // SUB ADMIN
     if(!isAdmin) return { success: false, errMsg: errorMsg! }
     return await deleteNotifService(notifID, null)
+}
+
+export async function createWelcomeNotif(userID: string) : Promise<CreateWelcomeNotifServiceType> {
+    return await createWelcomeNotifService(userID)
 }

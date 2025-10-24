@@ -56,7 +56,7 @@ export const GlobalNotifItem = ({ title, message, createdAt, beenSent, showButto
             </Box>
         </Box>
 
-        <Typography fontSize={14}>{message}</Typography>
+        <Typography sx={{ whiteSpace: "pre-wrap", wordBreak: "break-word" }} fontSize={14}>{message}</Typography>
 
         <Box mt={2}>
             
