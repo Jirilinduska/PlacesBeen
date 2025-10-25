@@ -144,11 +144,11 @@ export default async function PostPage({ params } : Props) {
                 </>
             )}
 
-            {post.stars > 0 && (
+            {/* {post.stars > 0 && (
                 <Box>
                     <Stars stars={post.stars} createdByUserID={post.userID} />
                 </Box>
-            )}
+            )} */}
 
             <Divider sx={{ mt: 2 }} />
 
