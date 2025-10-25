@@ -73,7 +73,7 @@ export const BrowsePlaceItem = ({ placeID, name, country_code, lat, lon, city, w
     const createWantVisitPost = async() => {
         const payload = {
             placeTitle: name,
-            placeName: city,
+            placeName: name, // todo  name x city
             lat,
             lon,
             note: "",

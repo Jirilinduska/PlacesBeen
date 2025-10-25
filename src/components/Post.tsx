@@ -67,7 +67,7 @@ export const Post = ({ data, fullWidth, isPreview } : Props) => {
               lat={data.lat}
               lon={data.lon}
               municipality={data.municipality}
-              placeName={data.placeTitle}
+              placeName={data.placeName}
               hideIcon
             />
           </Box>
