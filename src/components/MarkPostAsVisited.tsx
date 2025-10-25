@@ -10,7 +10,7 @@ import dayjs, { Dayjs } from "dayjs"
 import CancelIcon from '@mui/icons-material/Cancel';
 import { UpdatePost, deleteImageFromCloudinary } from "@/app/actions"
 import { useSnackbar } from "notistack"
-import { Stars } from "./Stars"
+// import { Stars } from "./Stars"
 import { useRouter } from "next/navigation"
 import PublicIcon from '@mui/icons-material/Public';
 import LockIcon from '@mui/icons-material/Lock';
@@ -29,7 +29,7 @@ export const MarkPostAsVisited = ({ data } : { data: IPost }) => {
         errorMsg: ""
     })
 
-    const changeStars = (stars: number) => setPost((prev) => ({...prev, stars}))    
+    // const changeStars = (stars: number) => setPost((prev) => ({...prev, stars}))    
 
     const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (!e.target.files || e.target.files.length === 0) return
@@ -243,13 +243,13 @@ export const MarkPostAsVisited = ({ data } : { data: IPost }) => {
 
             <Divider />
 
-            <Box my={4}>
+            {/* <Box my={4}>
                 <Stars 
                     stars={post.stars} 
                     canClick 
                     setStars={changeStars}
                 />
-            </Box>
+            </Box> */}
 
             <Divider />
 

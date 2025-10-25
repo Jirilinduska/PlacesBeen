@@ -10,7 +10,7 @@ import dayjs, { Dayjs } from "dayjs"
 import CancelIcon from '@mui/icons-material/Cancel';
 import { UpdatePost, deleteImageFromCloudinary } from "@/app/actions"
 import { useSnackbar } from "notistack"
-import { Stars } from "./Stars"
+// import { Stars } from "./Stars"
 import { SearchInput } from "./SearchInput"
 import { useRouter } from "next/navigation"
 import PublicIcon from '@mui/icons-material/Public';
@@ -30,7 +30,7 @@ export const EditPost = ({ data } : { data: IPost }) => {
         errorMsg: ""
     })
 
-    const changeStars = (stars: number) => setPost((prev) => ({...prev, stars}))
+    // const changeStars = (stars: number) => setPost((prev) => ({...prev, stars}))
 
     const handleSetCoords = (lat: string, lon: string, name: string, countryCode: string, municipality: string, county: string) => {
         setPost((prev) => (
@@ -255,14 +255,14 @@ export const EditPost = ({ data } : { data: IPost }) => {
             </Box>
 
             <Divider />
-
+{/* 
             <Box my={4}>
                 <Stars 
                     stars={post.stars} 
                     canClick 
                     setStars={changeStars}
                 />
-            </Box>
+            </Box> */}
 
             <Divider />
 

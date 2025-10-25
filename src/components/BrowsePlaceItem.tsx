@@ -79,12 +79,11 @@ export const BrowsePlaceItem = ({ placeID, name, country_code, lat, lon, city, w
             note: "",
             images: [],
             beenThere: false,
-            stars: 0,
             country_code,
             county: "",
             municipality: "",
             isPublic: true,
-            placeID
+            placeID // TODO - přidat savedBy[] atd?
         }
         setItemLoading(true)
         try {

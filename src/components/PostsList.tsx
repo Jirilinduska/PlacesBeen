@@ -68,7 +68,6 @@ export default function PostsList({ initialPosts, beenThere, isPublic, userID, p
                   lon={x.lon}
                   municipality={x.municipality}
                   placeName={x.placeName}
-                  stars={x.stars}
                   note={x.note}
                   tripdate={x.tripDate}
                 />

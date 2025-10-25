@@ -6,7 +6,7 @@ import { useState } from "react"
 import { UserBadge } from "./UserBadge"
 import { PostLocation } from "./PostLocation"
 import { Emoji } from "./Emoji"
-import { Stars } from "./Stars"
+// import { Stars } from "./Stars"
 import { TripDate } from "./TripDate"
 import BurstModeIcon from '@mui/icons-material/BurstMode';
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
@@ -42,12 +42,12 @@ type Props = {
   lon: number
   municipality: string
   placeName: string
-  stars: number
+//   stars: number
   note: string
   tripdate: Date
 }
 
-export const PostGrid = ({ images, postID, placeTitle, userID, countryCode, county, lat, lon, municipality, placeName, stars, note, tripdate }: Props) => {
+export const PostGrid = ({ images, postID, placeTitle, userID, countryCode, county, lat, lon, municipality, placeName, note, tripdate }: Props) => {
 
 
     const [open, setOpen] = useState(false)
@@ -205,7 +205,7 @@ export const PostGrid = ({ images, postID, placeTitle, userID, countryCode, coun
                                 <Typography>{note}</Typography>
                             </Box>
                             <Box>
-                                {stars > 0 && <Stars stars={stars} createdByUserID={userID} />}
+                                {/* {stars > 0 && <Stars stars={stars} createdByUserID={userID} />} */}
                                 <Divider sx={{ my: 1 }} />  
                                 <Emoji postID={postID} />
                             </Box>
