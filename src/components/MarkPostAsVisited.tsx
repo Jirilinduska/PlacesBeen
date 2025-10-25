@@ -1,6 +1,6 @@
 "use client";
 
-import { IPost } from "@/interfaces/interfaces"
+import { FormState, IPost } from "@/interfaces/interfaces"
 import { Box, Button, Divider, IconButton, TextField, Tooltip, Typography } from "@mui/material"
 import { ButtonIconDelete } from "./ButtonIconDelete"
 import { useState } from "react"
@@ -11,7 +11,6 @@ import CancelIcon from '@mui/icons-material/Cancel';
 import { UpdatePost, deleteImageFromCloudinary } from "@/app/actions"
 import { useSnackbar } from "notistack"
 import { Stars } from "./Stars"
-import { FormState } from "@/hooks/useAddNewPost"
 import { useRouter } from "next/navigation"
 import PublicIcon from '@mui/icons-material/Public';
 import LockIcon from '@mui/icons-material/Lock';

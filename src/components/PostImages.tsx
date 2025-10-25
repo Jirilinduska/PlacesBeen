@@ -23,8 +23,7 @@ export const PostImages = ({ images, height }:{ images: string[], height: string
       display="flex"
       alignItems="center"
       justifyContent={images.length === 1 ? "center" : "space-between"}
-      gap={images.length === 1 ? 0 : 1}
-      my={2}
+      gap={images.length === 1 ? 0 : 0.25}
     >
       <Box 
         width={images.length === 1 ? "100%" : "50%"}

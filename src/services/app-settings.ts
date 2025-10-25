@@ -5,7 +5,6 @@ import { connectDB } from "@/lib/mongo"
 import { AppSettings } from "@/models/AppSettings"
 import { deleteImageFromCloudinaryService, deleteMultipleImagesFromCloudinaryService } from "./cloudinary"
 import { Post } from "@/models/Post"
-import { Notification } from "@/models/Notification"
 import { createNotification } from "@/app/actions"
 
 

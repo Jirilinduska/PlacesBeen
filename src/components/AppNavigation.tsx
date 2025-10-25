@@ -1,18 +1,16 @@
 "use client";
 
 import { Dashboard } from "@mui/icons-material"
-import { BottomNavigation, BottomNavigationAction, Box, IconButton, Typography } from "@mui/material"
+import { BottomNavigation, BottomNavigationAction, Box, Typography } from "@mui/material"
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import { useRouter } from "next/navigation"
 import { useAuth } from "@clerk/nextjs"
-import AddIcon from '@mui/icons-material/Add';
-import { DrawerAddPlace } from "./DrawerAddPlace"
-import { useState } from "react"
 import { useIsMobile } from "@/hooks/useIsMobile"
 import DynamicFeedIcon from '@mui/icons-material/DynamicFeed';
 import Link from "next/link"
 import { SearchUser } from "./SearchUser"
 import { DrawerNotifications } from "./DrawerNotifications"
+import { DrawerCreatePost } from "./DrawerCreatePost"
 
 export const AppNavigation = () => {
 
@@ -20,17 +18,10 @@ export const AppNavigation = () => {
     const router = useRouter()
     const isMobile = useIsMobile()
 
-    const [openDrawerAddPlace, setOpenDrawerAddPlace] = useState(false)
-
   return (
     <>
 
-        <DrawerAddPlace 
-            open={openDrawerAddPlace}
-            onClose={() => setOpenDrawerAddPlace(false)}
-        />
-
-        <Box display="flex" alignItems="center" gap={{ xs: 1, sm: 2 }} justifyContent="flex-end" width="100%">
+        <Box display="flex" alignItems="center" gap={0.25} justifyContent="flex-end" width="100%">
             {!isMobile && <SearchUser />}
             {!isMobile && (
                 <Link href="/feed" className="flex flex-col items-center gap-1">
@@ -38,12 +29,7 @@ export const AppNavigation = () => {
                     <Typography fontSize="12px">Feed</Typography>
                 </Link>) 
             }
-            {!isMobile && 
-                <IconButton className="flex flex-col items-center gap-1 cursor-pointer" onClick={() => setOpenDrawerAddPlace(true)} >
-                    <AddIcon sx={{ color: "white" }} />
-                    <Typography sx={{ color: "white" }} fontSize="12px">New post</Typography>
-                </IconButton>
-            }
+            <DrawerCreatePost />
 
             <DrawerNotifications />
         </Box>
@@ -61,12 +47,14 @@ export const AppNavigation = () => {
                         onClick={() => router.push("/")}
                     />
 
-                    <BottomNavigationAction 
+                    {/* <BottomNavigationAction 
                         sx={{ color: "white" }}
                         label="New post" 
                         icon={<AddIcon />} 
-                        onClick={() => setOpenDrawerAddPlace(true)}
-                    />
+                        // onClick={() => setOpenDrawerAddPlace(true)}
+                    >
+                        <DrawerCreatePost />
+                    </BottomNavigationAction> */}
 
                     <BottomNavigationAction 
                         sx={{ color: "white" }}

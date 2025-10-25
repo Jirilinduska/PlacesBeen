@@ -1,4 +1,4 @@
-import { createActivity, createNotification } from "@/app/actions"
+import { createActivity } from "@/app/actions"
 import { handleError } from "@/helpers/handleError"
 import { IReport, ReportReason, ResolveReport } from "@/interfaces/interfaces"
 import { connectDB } from "@/lib/mongo"

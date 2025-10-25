@@ -86,7 +86,6 @@ export const ActivityItem = ({ data } : { data: IActivityWithID }) => {
                 ? <Avatar src="/images/default_avatar.png" />
                 : <UserBadge userID={data.userID} /> 
             }
-            {/* {data.activity !== "deleted_acc" && <UserBadge userID={data.userID} />} */}
             <Typography fontSize={{ xs: 12, md: 14 }}>
                 {handleText()}
             </Typography>

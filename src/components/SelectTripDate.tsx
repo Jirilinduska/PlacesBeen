@@ -22,6 +22,7 @@ export const SelectTripDate = ({ tripDate, setTripDate } : Props) => {
           value={tripDate}
           onChange={(newValue) => setTripDate(newValue)}
           maxDate={dayjs()}
+          format="DD/MM/YYYY"
         />
       </DemoContainer>
     </LocalizationProvider>

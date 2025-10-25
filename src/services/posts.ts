@@ -91,6 +91,39 @@ export async function deletePostService(postID: string) : Promise<DeletePostServ
     }
 }
 
+export type ToggleSavePostByUserServiceType =
+  | { success: true }
+  | { success: false, errMsg: string }
+
+export async function toggleSavePostByUserService(postID: string) : Promise<ToggleSavePostByUserServiceType> {
+
+    const { userId } = await auth()
+    if(!userId) throw new Error("Unauthorized")
+
+    try {
+        await connectDB()  
+        const post = await Post.findById(postID)
+        if (!post) throw new Error("Post not found") 
+        const isInSaved = post.savedBy.includes(userId)
+        if(isInSaved) {
+            const newArr = post.savedBy.filter((x: string) => x !== userId)
+            post.savedBy = newArr
+        } else {
+            post.savedBy.push(userId)
+        }
+        await post.save()
+        return { success: true }
+
+    } catch (error: unknown) {
+        const { errMsg } = await handleError(error, {
+            action: "Save Post By User",
+            component: "savePostByUserServiceType()",
+            input: { postID, userId}
+        })
+        return { success: false, errMsg }
+    }
+}
+
 // TODO - dokončit type, error
 export async function deleteAllPostsService(userID: string) {
     try {

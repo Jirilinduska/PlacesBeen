@@ -14,16 +14,10 @@ import { NextRequest, NextResponse } from "next/server"
 export async function POST(req: NextRequest) {
 
     const { userId } = await auth()
-
-    if (!userId) {
-        return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 })
-    }
-
+    if (!userId) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 })
+    
     const body = await req.json()
     
-    if(!body.placeTitle) {
-        return NextResponse.json({ error: "Please enter post title" }, { status: 500 })
-    }
     if(!body.placeName) {
         return NextResponse.json({ error: "Please enter place name" }, { status: 500 })
     }

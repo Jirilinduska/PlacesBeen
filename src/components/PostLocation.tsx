@@ -38,6 +38,8 @@ export const PostLocation = ({ lat, lon, placeName, municipality, county, countr
 
     const [open, setOpen] = useState(false)
 
+    console.log(placeName, municipality, county, countryCode,)
+
   return (
     <Box>
         <Box display="flex" alignItems="center" fontSize={12}>

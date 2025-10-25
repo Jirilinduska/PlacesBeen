@@ -7,6 +7,7 @@ interface ICreatePost extends INewPlaceData {
     userID: string
     createdAt: Date
     isReported: boolean
+    savedBy: string[]
 }
 
 const PostSchema = new Schema<ICreatePost>({
@@ -17,14 +18,14 @@ const PostSchema = new Schema<ICreatePost>({
     lon: { type: Number, required: true },
     note: { type: String },
     placeName: { type: String, required: true },
-    placeTitle: { type: String, required: true },
-    stars: { type: Number, default: 0 },
+    placeTitle: { type: String, default: "" },
     tripDate: { type: Date, required: true  },
     userID: { type: String, required: true },
     municipality: { type: String },
     county: { type: String },
     isPublic: { type: Boolean, required: true },
     isReported: { type: Boolean, default: false },
+    savedBy: { type: [String], default: [] },
     createdAt: { type: Date, default: Date.now }
 })
 

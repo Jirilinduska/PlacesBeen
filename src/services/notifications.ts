@@ -6,8 +6,6 @@ import { GlobalNotification } from "@/models/GobalNotification"
 import { Notification } from "@/models/Notification"
 import { auth, clerkClient } from "@clerk/nextjs/server"
 
-const appUrl = process.env.NEXT_PUBLIC_APP_URL!
-
 export type GetNotificationsServiceType =
   | { success: true, notifications: INotificationWithUserData[], unseen: number }
   | { success: false, errMsg: string }

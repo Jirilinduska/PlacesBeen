@@ -1,5 +1,4 @@
-import { FormState } from "@/hooks/useAddNewPost"
-import { ISearchResultAPI } from "@/interfaces/interfaces"
+import { FormState, ISearchResultAPI } from "@/interfaces/interfaces"
 import { Box, TextField } from "@mui/material"
 import debounce from "lodash.debounce"
 import { useCallback, useState } from "react"
@@ -16,9 +15,10 @@ type Props = {
     state: FormState
     setState: React.Dispatch<React.SetStateAction<FormState>> 
     disabled?: boolean
+    autofocus?: boolean
 }
 
-export const SearchInput = ({ value, setInputValue, state, setState, handleSetCoords, disabled } : Props) => {
+export const SearchInput = ({ value, setInputValue, state, setState, handleSetCoords, disabled, autofocus } : Props) => {
 
     const [searchResults, setSearchResults] = useState<ISearchResultAPI[]>([])
 
@@ -51,7 +51,8 @@ export const SearchInput = ({ value, setInputValue, state, setState, handleSetCo
     <Box>
       <TextField
         size="small"
-        label="Place name"
+        label="Search place"
+        autoFocus={autofocus}
         error={state.error === "placeName"}
         helperText={state.error === "placeName" ? "Please enter place name" : ""}
         fullWidth

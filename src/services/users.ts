@@ -7,7 +7,6 @@ import { connectDB } from "@/lib/mongo"
 import { changeUsernameClerk, createWelcomeNotif } from "@/app/actions"
 import { createActivityService } from "./activities"
 import { deleteNotifService } from "./notifications"
-import { Notification } from "@/models/Notification"
 
 export type GetUserFromMongoServiceType =
   | { success: true, profileBG: string  }

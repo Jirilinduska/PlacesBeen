@@ -8,22 +8,25 @@ import { isContentMine } from "@/helpers/isContentMine"
 import { useAuth } from "@clerk/nextjs"
 import { useSnackbar } from "notistack"
 import { ModalAreYouSure } from "./ModalAreYouSure"
-import { useRouter } from "next/navigation"
 import { ModalCreateReport } from "./ModalCreateReport"
 import { appURL } from "@/constants/constants"
+import BeenhereIcon from '@mui/icons-material/Beenhere';
+import { useRouter } from "next/navigation"
 
 type Props = {
     postID: string, 
     createdBy: string
     onDelete: () => Promise<void>
-    loading?: boolean    
+    loading?: boolean  
+    beenThere?: boolean  
+    isPreview?: boolean
 }
 
-export const PostMenu = ({ postID, createdBy, onDelete, loading } : Props) => {
+export const PostMenu = ({ postID, createdBy, onDelete, loading, beenThere, isPreview } : Props) => {
 
+    const router = useRouter()
     const { userId } = useAuth()
     const { enqueueSnackbar } = useSnackbar()
-    const router = useRouter()
 
     const [deleteModal, setDeleteModal] = useState(false)
     const [reportModal, setReportModal] = useState(false)
@@ -33,7 +36,10 @@ export const PostMenu = ({ postID, createdBy, onDelete, loading } : Props) => {
     const toggleDeleteModal = () => setDeleteModal(prev => !prev)
     const toggleReportModal = () => setReportModal(prev => !prev)
     
-    const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => setAnchorEl(event.currentTarget)
+    const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+        if(isPreview) return
+        setAnchorEl(event.currentTarget)
+    }
     const handleClose = () => setAnchorEl(null)
 
     const handleCopyClick = async() => {
@@ -46,14 +52,19 @@ export const PostMenu = ({ postID, createdBy, onDelete, loading } : Props) => {
         }
     }
 
-    const handleDeleteClick = () => {
-        handleClose()
-        toggleDeleteModal()
-    }
-
     const handleEditClick = () => {
         handleClose()
         router.push(`/post/${postID}/edit`)
+    }
+
+    const handleVisitedClick = () => {
+        handleClose()
+        router.push(`/post/${postID}/visited`)
+    }
+
+    const handleDeleteClick = () => {
+        handleClose()
+        toggleDeleteModal()
     }
 
     const handleReportClick = () => {
@@ -114,6 +125,15 @@ export const PostMenu = ({ postID, createdBy, onDelete, loading } : Props) => {
                         </ListItemIcon>
                         <ListItemText className="text-black">Edit</ListItemText>
                     </MenuItem>
+            }
+
+            {userId && isContentMine(userId, createdBy) && !beenThere && 
+                <MenuItem onClick={handleVisitedClick}>
+                    <ListItemIcon>
+                        <BeenhereIcon fontSize="small" color="success" />
+                    </ListItemIcon>
+                    <ListItemText className="text-green-500">Mark as visited</ListItemText>
+                </MenuItem>
             }
 
             {userId && isContentMine(userId, createdBy) && 

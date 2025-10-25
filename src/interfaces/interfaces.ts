@@ -8,7 +8,6 @@ export interface INewPlaceData {
     note: string
     images: string[]
     beenThere: boolean,
-    stars: number,
     country_code: string,
     municipality: string,
     county: string,
@@ -34,6 +33,7 @@ export interface IPost extends INewPlaceData {
     _id: string
     createdAt: Date
     isReported: boolean
+    savedBy: string[]
 }
 
 export interface IPinsWithPopup {
@@ -318,4 +318,18 @@ export type IGlobalNotification = {
     createdAt: Date
     createdBy: string
     beenSent: boolean
+}
+
+export type CreatePostStepsType = "trip_type" | "place_info" | "upload_images" | "add_note" | "preview"
+
+export type FormState = {
+    loading: boolean,
+    error: "placeTitle" | "placeName" | ""
+    errorMsg: string
+}
+
+export type CreatePostErrs = {
+    beenThere: boolean
+    placeName: boolean
+    images: boolean
 }

@@ -12,22 +12,21 @@ import { ChangeImageClerkServiceType, ChangeUsernameClerkServiceType, DeleteUser
 import { DeleteImageFromCloudinaryServiceType, deleteImageFromCloudinaryService } from "@/services/cloudinary"
 import { DeleteSolvedErrorsServiceType, GetErrLogsServiceType, MarkErrLogAsSolvedServiceType, deleteSolvedErrorsService, getErrLogsService, logErrorService, markErrLogAsSolvedService } from "@/services/error-logs"
 import { CreateGlobalNotifServiceType, CreateNotificationServiceType, CreateWelcomeNotifServiceType, DeleteNotifServiceType, GetNotificationsServiceType, MarkNotifAsSeenServiceType, SendGlobalNotifServiceType, createGlobalNotifService, createNotificationService, createWelcomeNotifService, deleteNotifService, getNotificationsService, markNotifAsSeenService, sendGlobalNotifService } from "@/services/notifications"
-import { DeletePostServiceType, UpdatePostServiceType, deletePostService, updatePostService } from "@/services/posts"
+import { DeletePostServiceType, ToggleSavePostByUserServiceType, UpdatePostServiceType, deletePostService, toggleSavePostByUserService, updatePostService } from "@/services/posts"
 import { CreateReportServiceType, DeleteSolvedReportsServiceType, GetReportsServiceType, ResolveReportServiceType, createReportService, deleteSolvedReportsService, getReportsService, resolveReportService } from "@/services/reports"
 import { CompleteProfileSignUpServiceType, DeleteUserForoverServiceType, GetUserFromMongoServiceType, UpdateProfileBgServiceType, completeProfileSignUpService, deleteUserForoverService, getUserFromMongoService, updateProfileBgService } from "@/services/users"
 
 // TODO - test action
 export async function justTestAction() {
     try {
-        await connectDB()
-        await Post.updateMany(
-            { isReported: { $exists: false } },
-            { $set: { isReported: false } }
-          )
+      await connectDB()
+      await Post.updateMany({}, { $unset: { stars: "" } })
+      await Post.updateMany({}, { $set: { savedBy: [] } })
+      console.log("✅ Updated all posts: removed 'stars' and added 'savedBy'")
     } catch (error) {
-        console.log(error)
+      console.error("❌ Error while updating posts:", error)
     }
-}
+  }
 
 // ========== CLERK ==========
 export async function getUserFromClerk(userID: string) : Promise<GetUserFromClerkServiceType> {
@@ -106,6 +105,10 @@ export async function UpdatePost(newPost: IPost) : Promise<UpdatePostServiceType
 
 export async function deletePost(postID: string) : Promise<DeletePostServiceType> {
     return deletePostService(postID)
+}
+
+export async function toggleSavePostByUser(postID: string) : Promise<ToggleSavePostByUserServiceType> {
+    return toggleSavePostByUserService(postID)
 }
 
 // ========== REPORTS ==========
