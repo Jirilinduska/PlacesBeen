@@ -31,7 +31,7 @@ export const DrawerCreatePost = () => {
                 <Box display="flex" alignItems="center" justifyContent="space-between">
                     <Typography fontWeight={600} fontSize={16}>Create post</Typography>
                     <Tooltip title="Close">
-                        <IconButton>
+                        <IconButton onClick={toggleOpen}>
                             <CancelIcon color="error" />
                         </IconButton>
                     </Tooltip>

@@ -19,6 +19,8 @@ export const CreatePostPreview = () => {
     if(step !== "preview") return null
     if(!user) return null
 
+    console.log("DATA:", newPlaceData)
+
     const postData = {
         _id: "abc",
         createdAt: new Date(),

@@ -24,9 +24,10 @@ type Props = {
   data: IPost
   fullWidth?: boolean
   isPreview?: boolean
+  imagesHeight?: string
 }
 
-export const Post = ({ data, fullWidth, isPreview } : Props) => {
+export const Post = ({ data, fullWidth, isPreview, imagesHeight } : Props) => {
 
   const { userId } = useAuth()
   const { enqueueSnackbar } = useSnackbar()
@@ -104,7 +105,7 @@ export const Post = ({ data, fullWidth, isPreview } : Props) => {
       overflow="hidden"
     >
       <Box>
-        <PostImages images={data.images} height="300px" />
+        <PostImages images={data.images} height={imagesHeight || "300px"} />
       </Box>
 
       <Box p={1}>
@@ -118,7 +119,7 @@ export const Post = ({ data, fullWidth, isPreview } : Props) => {
               lat={data.lat}
               lon={data.lon}
               municipality={data.municipality}
-              placeName={data.placeTitle}
+              placeName={data.placeName}
               hideIcon
             />
             <TripDate tripDate={data.tripDate} />

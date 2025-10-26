@@ -12,6 +12,7 @@ import { ModalCreateReport } from "./ModalCreateReport"
 import { appURL } from "@/constants/constants"
 import BeenhereIcon from '@mui/icons-material/Beenhere';
 import { useRouter } from "next/navigation"
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 type Props = {
     postID: string, 
@@ -50,6 +51,11 @@ export const PostMenu = ({ postID, createdBy, onDelete, loading, beenThere, isPr
         } catch (error) {
             enqueueSnackbar("Something went wrong.", { variant: "error" })
         }
+    }
+
+    const handlePostPageClick = () => {
+        handleClose()
+        router.push(`/post/${postID}`)
     }
 
     const handleEditClick = () => {
@@ -111,6 +117,14 @@ export const PostMenu = ({ postID, createdBy, onDelete, loading, beenThere, isPr
                 },
             }}
         >
+
+            <MenuItem onClick={handlePostPageClick}>
+                <ListItemIcon>
+                    <OpenInNewIcon fontSize="small" color="action" />
+                </ListItemIcon>
+                <ListItemText className="text-black">Open in new tab</ListItemText>
+            </MenuItem>
+
             <MenuItem onClick={handleCopyClick}>
                 <ListItemIcon>
                     <Share fontSize="small" />
@@ -126,6 +140,7 @@ export const PostMenu = ({ postID, createdBy, onDelete, loading, beenThere, isPr
                         <ListItemText className="text-black">Edit</ListItemText>
                     </MenuItem>
             }
+            
 
             {userId && isContentMine(userId, createdBy) && !beenThere && 
                 <MenuItem onClick={handleVisitedClick}>

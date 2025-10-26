@@ -28,7 +28,7 @@ export const ActivityItem = ({ data } : { data: IActivityWithID }) => {
                 value = "Just signed up!"
                 break;
             case "deleted_acc":
-                value = `${data.deletedUsername} Deleted account`
+                value = `${data.deletedUsername} Deleted his account`
                 break;
             default:
                 value = ""

@@ -16,9 +16,10 @@ type Props = {
     setState: React.Dispatch<React.SetStateAction<FormState>> 
     disabled?: boolean
     autofocus?: boolean
+    setPlaceName?: (value: string) => void
 }
 
-export const SearchInput = ({ value, setInputValue, state, setState, handleSetCoords, disabled, autofocus } : Props) => {
+export const SearchInput = ({ value, setInputValue, state, setState, handleSetCoords, disabled, autofocus, setPlaceName } : Props) => {
 
     const [searchResults, setSearchResults] = useState<ISearchResultAPI[]>([])
 
@@ -61,11 +62,14 @@ export const SearchInput = ({ value, setInputValue, state, setState, handleSetCo
         onChange={(e) => {
             setInputValue(e.target.value)
             debouncedFetch(value)
+            if(setPlaceName) setPlaceName(e.target.value)
             if(state.error === "placeName") setState(prev => ({ ...prev, error: "" }))
         }}
       />
         <ul>
-            {searchResults.map((x, i) => 
+            {searchResults
+              .slice(0,5)
+              .map((x, i) => 
                 <ResultItem 
                     key={i} 
                     name={x.display_name} 

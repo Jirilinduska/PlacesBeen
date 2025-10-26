@@ -4,7 +4,7 @@ import { useCreatePost } from "@/context/useCreatePostContext"
 import { SearchInput } from "./SearchInput"
 import { useState } from "react"
 import { SelectTripDate } from "./SelectTripDate"
-import { Box, Chip } from "@mui/material"
+import { Box, Chip, Typography } from "@mui/material"
 import { useIsMobile } from "@/hooks/useIsMobile"
 import dynamic from "next/dynamic"
 import { AppMapProps } from "./AppMap"
@@ -17,8 +17,14 @@ const AppMap = dynamic<AppMapProps>(
 export const CreatePostPlaceInfo = () => {
 
     const isMobile = useIsMobile()
-    const { step, handleSetCoords, state, setState, newPlaceData, tripDate, setTripDate, errs } = useCreatePost()
+    const { step, handleSetCoords, state, setState, newPlaceData, tripDate, setTripDate, errs, updateData } = useCreatePost()
     const [searchInputValue, setSearchInputValue] = useState(newPlaceData.placeName)
+
+    const setPlaceName = (value: string) => {
+        setSearchInputValue(value)
+        updateData("placeName", value)
+    }
+
 
     if(step !== "place_info") return null
 
@@ -26,6 +32,13 @@ export const CreatePostPlaceInfo = () => {
     <>
 
         <CreatePostErrMsg errMsg={errs.placeName ? "Please enter place name" : ""} />
+
+        <Typography mb={1} fontWeight={600}>
+            {newPlaceData.beenThere
+                ? "Search the place you visited"
+                : "Search the place you want vitis"
+            }
+        </Typography>
 
         <Box width={{ xs: 330, sm: 600 }}>
             <SearchInput
@@ -35,6 +48,7 @@ export const CreatePostPlaceInfo = () => {
                 state={state}
                 handleSetCoords={handleSetCoords}
                 autofocus
+                setPlaceName={setPlaceName}
             />
         </Box>
 

@@ -6,7 +6,7 @@ import { CreatePostErrMsg } from "./CreatePostErrMsg"
 
 export const CreatePostType = () => {
 
-    const { updateData, handleBeenThereClick, step, errs, toggleErrs, newPlaceData, beenThereClick } = useCreatePost()
+    const { updateData, handleBeenThereClick, step, errs, toggleErrs, newPlaceData, beenThereClick, setStep } = useCreatePost()
 
     if(step !== "trip_type") return null
 
@@ -21,6 +21,7 @@ export const CreatePostType = () => {
                 updateData("beenThere", true)
                 handleBeenThereClick()
                 toggleErrs("beenThere", false)
+                setStep("place_info")
             }} 
             sx={{ width: 210, mb: 2 }} 
             variant={newPlaceData.beenThere && beenThereClick ? "contained" : "outlined"}
@@ -34,6 +35,7 @@ export const CreatePostType = () => {
                 updateData("beenThere", false)
                 handleBeenThereClick()
                 toggleErrs("beenThere", false)
+                setStep("place_info")
             }}  
             sx={{ width: 210 }} 
             variant={!newPlaceData.beenThere && beenThereClick ? "contained" : "outlined"}

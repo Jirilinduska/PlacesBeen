@@ -38,7 +38,7 @@ export const PostLocation = ({ lat, lon, placeName, municipality, county, countr
 
     const [open, setOpen] = useState(false)
 
-    console.log(placeName, municipality, county, countryCode,)
+    console.log(placeName)
 
   return (
     <Box>
@@ -48,7 +48,7 @@ export const PostLocation = ({ lat, lon, placeName, municipality, county, countr
                 <Tooltip title="Show on map">
                     <Box display="flex" alignItems="center" gap={1}>
                         <Box component="span" onClick={() => setOpen(true)} fontSize={12} sx={{ textDecoration: "underline", cursor: "pointer" }}>
-                            {placeName}
+                            {placeName || " JA SU KOKOT"}
                         </Box>
                     </Box>
                 </Tooltip>

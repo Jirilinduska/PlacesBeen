@@ -26,6 +26,7 @@ type CreatePostContextType = {
     toggleErrs: (key: keyof CreatePostErrs, newValue: CreatePostErrs[typeof key]) => void
     isIncButtonDisabled: () => boolean
     handleSubmit: () => Promise<void>
+    setStep: React.Dispatch<React.SetStateAction<CreatePostStepsType>>
 }
 
 const CreatePostContext = createContext<CreatePostContextType | null>(null)
@@ -216,7 +217,8 @@ export const CreatePostProvider = ({ children }: { children: React.ReactNode }) 
         errs,
         toggleErrs,
         isIncButtonDisabled,
-        handleSubmit
+        handleSubmit,
+        setStep
     }}>
       {children}
     </CreatePostContext.Provider>
