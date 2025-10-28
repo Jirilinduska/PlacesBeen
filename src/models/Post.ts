@@ -8,6 +8,7 @@ interface ICreatePost extends INewPlaceData {
     createdAt: Date
     isReported: boolean
     savedBy: string[]
+    taggedUsers: string[]
 }
 
 const PostSchema = new Schema<ICreatePost>({
@@ -26,6 +27,7 @@ const PostSchema = new Schema<ICreatePost>({
     isPublic: { type: Boolean, required: true },
     isReported: { type: Boolean, default: false },
     savedBy: { type: [String], default: [] },
+    taggedUsers: { type: [String], default: [] },
     createdAt: { type: Date, default: Date.now }
 })
 

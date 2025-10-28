@@ -1,9 +1,9 @@
 "use server"
 
 import { isAdminHelper } from "@/helpers/isAdmin"
-import { AchievementID, ActitivyReason, IPost, IReactions, ISubTask, IUserRoles, MapIDType, NotifType, ReportReason, ResolveReport, TaskPriority, TaskState } from "@/interfaces/interfaces"
+import { AchievementID, ActitivyReason, IPost, ISubTask, IUserRoles, MapIDType, NotifType, ReportReason, ResolveReport, TaskPriority, TaskState } from "@/interfaces/interfaces"
 import { connectDB } from "@/lib/mongo"
-import { UserMongo } from "@/models/UserMongo"
+import { Post } from "@/models/Post"
 import { CreateAchievementServiceType, MarkAchievementAsSeenServiceType, createAchievementService, markAchievementAsSeenService } from "@/services/achievements"
 import { CreateActivityServiceType, DeleteOldActivitiesServiceType, GetActivitiesServiceType, createActivityService, deleteOldActivitiesService, getActivitiesService } from "@/services/activities"
 import { ChangeAdminTaskStateServiceType, CheckSubTaskServiceType, CreateAdminTaskServerType, CreateSubTaskServiceType, DeleteAdminTaskServiceType, TogglePinnedAdminTaskServiceType, changeAdminTaskStateService, checkSubTaskService, createAdminTaskService, createSubTaskService, deleteAdminTaskService, togglePinnedAdminTaskService } from "@/services/admin-tasks"
@@ -21,7 +21,8 @@ import { CompleteProfileSignUpServiceType, DeleteUserForoverServiceType, GetUser
 export async function justTestAction() {
     try {
       await connectDB()
-      await UserMongo.updateMany({}, { $set: { achievements: [] } })
+      await Post.updateMany({}, { $set: { taggedUsers: [] } })
+    //   await UserMongo.updateMany({}, { $set: { achievements: [] } })
       console.log("✅ Updated all posts: removed 'stars' and added 'savedBy'")
     } catch (error) {
       console.error("❌ Error while updating posts:", error)

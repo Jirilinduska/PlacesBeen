@@ -12,6 +12,7 @@ export interface INewPlaceData {
     municipality: string,
     county: string,
     isPublic: boolean
+    taggedUsers: string[]
 }
 
 
@@ -34,6 +35,7 @@ export interface IPost extends INewPlaceData {
     createdAt: Date
     isReported: boolean
     savedBy: string[]
+    taggedUsers: string[]
 }
 
 export interface IPinsWithPopup {
@@ -337,7 +339,7 @@ export type CreatePostErrs = {
     images: boolean
 }
 
-export type AchievementID = "complete_profile" | "first_post" | "visited_10"
+export type AchievementID = "complete_profile" | "first_post" | "visited_10" | "visited_50" | "visited_100" | "want_visit_10" 
 
 export type IAchievement = {
     _id?: string

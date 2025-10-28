@@ -8,6 +8,7 @@ import { changeUsernameClerk, createWelcomeNotif } from "@/app/actions"
 import { createActivityService } from "./activities"
 import { deleteNotifService } from "./notifications"
 import { deleteUsersAchievementService, handleAchievement } from "./achievements"
+import { Reactions } from "@/models/Reactions"
 
 export type GetUserFromMongoServiceType =
   | { success: true, profileBG: string  }
@@ -95,6 +96,19 @@ export async function deleteUserForoverService(clerkUserIdToDelete: string) : Pr
         await deleteUsersAchievementService(clerkUserIdToDelete)
 
         // Reports není potřeba mazat
+
+        // Smazat reakce 
+        await Reactions.updateMany({},
+            {
+              $pull: {
+                hearts: clerkUserIdToDelete,
+                trees: clerkUserIdToDelete,
+                mountains: clerkUserIdToDelete,
+                water: clerkUserIdToDelete,
+                bikes: clerkUserIdToDelete,
+              },
+            }
+        )
 
         // Vytvořit aktivitu při delete
         await createActivityService(clerkUserIdToDelete, "deleted_acc")

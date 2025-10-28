@@ -65,6 +65,7 @@ export async function searchUsersFromClerkService(searchValue: string) : Promise
                 role: u.publicMetadata.role as IUserRoles ?? null,
                 lastActiveAt: u.lastActiveAt
         }))
+        .slice(0, 3)
  
         return { success: true, users: filtered }
     } catch (error) {

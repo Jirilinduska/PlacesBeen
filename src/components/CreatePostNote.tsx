@@ -5,10 +5,12 @@ import { useCreatePost } from "@/context/useCreatePostContext"
 import { Box, Chip, IconButton, TextField, Tooltip } from "@mui/material"
 import PublicIcon from '@mui/icons-material/Public';
 import LockIcon from '@mui/icons-material/Lock';
+import { TagUser } from "./TagUser"
 
 export const CreatePostNote = () => {
 
-    const { step, newPlaceData, setNewPlaceData } = useCreatePost()
+    const { step, newPlaceData, setNewPlaceData, tagUser, untagUser } = useCreatePost()
+
     if(step !== "add_note") return null
 
   return (
@@ -21,10 +23,13 @@ export const CreatePostNote = () => {
             multiline 
             rows={6} 
             fullWidth 
-            autoFocus
         />
 
-        <Chip variant="filled" color="info" label="Privacy" sx={{ fontWeight: 600, fontSize: 14, p: 1, my: 2 }}></Chip>
+        <Box my={4} width="100%">
+            <TagUser addUser={tagUser} taggedUsers={newPlaceData.taggedUsers} removeUser={untagUser} />
+        </Box>
+
+        <Chip variant="filled" color="info" label="Privacy" sx={{ fontWeight: 600, fontSize: 14, p: 1, mb: 2 }}></Chip>
 
         <Box>
             <Tooltip title="Public">

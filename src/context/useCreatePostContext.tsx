@@ -29,6 +29,8 @@ type CreatePostContextType = {
     setStep: React.Dispatch<React.SetStateAction<CreatePostStepsType>>
     placeNameSet: boolean
     setPlaceNameSet: React.Dispatch<React.SetStateAction<boolean>>
+    tagUser: (userID: string) => void   
+    untagUser: (userID: string) => void   
 }
 
 const CreatePostContext = createContext<CreatePostContextType | null>(null)
@@ -72,6 +74,7 @@ export const CreatePostProvider = ({ children }: { children: React.ReactNode }) 
         county: "",
         municipality: "",
         isPublic: true,
+        taggedUsers: []
     })
 
     const updateData = (key: keyof INewPlaceData, newValue: INewPlaceData[typeof key]) => {
@@ -154,6 +157,15 @@ export const CreatePostProvider = ({ children }: { children: React.ReactNode }) 
         }))
     }
 
+    const tagUser = (userID: string) => {
+        setNewPlaceData((prev) => ({...prev, taggedUsers: [...prev.taggedUsers, userID]}))
+    }
+
+    const untagUser = (userID: string) => {
+        const newArr = newPlaceData.taggedUsers.filter(x => x !== userID)
+        setNewPlaceData((prev) => ({...prev, taggedUsers: newArr}))
+    }
+
 
     const handleSubmit = async() => {
         
@@ -188,6 +200,7 @@ export const CreatePostProvider = ({ children }: { children: React.ReactNode }) 
                 county: "",
                 municipality: "",
                 isPublic: true,
+                taggedUsers: []
               })
               setTripDate(dayjs())
               enqueueSnackbar("Post created", { variant: "success" })
@@ -223,7 +236,9 @@ export const CreatePostProvider = ({ children }: { children: React.ReactNode }) 
         handleSubmit,
         setStep,
         placeNameSet,
-        setPlaceNameSet
+        setPlaceNameSet,
+        tagUser,
+        untagUser
     }}>
       {children}
     </CreatePostContext.Provider>

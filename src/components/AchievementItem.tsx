@@ -56,7 +56,7 @@ export const AchievementItem = ({ bgcolor, showCompletedIcon, emojiIcon, title, 
             }
         </Box>
         {loading ? <Skeleton variant="text" width="100%"/> : <Typography textAlign="center" fontWeight={600}>{title}</Typography>}
-        {loading ? <Skeleton variant="text" width="100%"/> : <Typography textAlign="center" sx={{ color: "gray" }}>{description}</Typography>}
+        {loading ? <Skeleton variant="text" width="100%"/> : <Typography textAlign="center" fontSize={12} sx={{ color: "gray" }}>{description}</Typography>}
         {subTitle && <Typography fontSize={12} fontWeight={600} textAlign="center" sx={{ color: "black" }}>{subTitle}</Typography>}
     </Box>
   );

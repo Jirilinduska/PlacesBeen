@@ -19,6 +19,8 @@ import { isContentMine } from "@/helpers/isContentMine"
 import { ButtonMarkAsVisited } from "./ButtonMarkAsVisited"
 import { ButtonSavePost } from "./ButtonSavePost"
 import { EmojiMenu } from "./EmojiMenu"
+import { TaggedUser } from "./TaggedUser"
+import EmojiEmotionsIcon from "@mui/icons-material/EmojiEmotions";
 
 type Props = {
   data: IPost
@@ -126,6 +128,12 @@ export const Post = ({ data, fullWidth, isPreview, imagesHeight } : Props) => {
           </Box>
         </Box>
 
+        {data.taggedUsers.length > 0 && 
+          <Box display="flex" alignItems="center" gap={1}>
+            {data.taggedUsers.map(x => <TaggedUser key={x} userID={x} />)}
+          </Box>
+        }
+
        {data.note && 
           <>
             <Divider sx={{ my: 1 }} />
@@ -139,7 +147,12 @@ export const Post = ({ data, fullWidth, isPreview, imagesHeight } : Props) => {
         <Divider sx={{ my: 1 }} />
 
         <Box display="flex" alignItems="center" justifyContent="space-between">
-          <EmojiMenu postID={data._id} />
+
+          {isPreview 
+            ? <EmojiEmotionsIcon color="action" />
+            : <EmojiMenu postID={data._id} />
+          }
+          
           <Box>
             {userId && 
               <ButtonSavePost 

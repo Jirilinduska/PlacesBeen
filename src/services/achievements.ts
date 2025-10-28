@@ -1,7 +1,7 @@
 import { createNotification } from "@/app/actions"
 import { handleError } from "@/helpers/handleError"
 import { requireAuth } from "@/helpers/requireAuth"
-import { AchievementID, IPost, IUserAchievement, IUserMongo } from "@/interfaces/interfaces"
+import { AchievementID, IPost, IUserAchievement } from "@/interfaces/interfaces"
 import { connectDB } from "@/lib/mongo"
 import { Achievement } from "@/models/Achievement"
 import { Post } from "@/models/Post"
@@ -14,7 +14,6 @@ export const handleAchievement = async(userID: string, achievementID: Achievemen
     let achievement = user.achievements.find((x: IUserAchievement) => x.code === achievementID);
   
     if (!achievement) {
-      // pokud achievement ještě není v poli, přidáme ho
       achievement = { code: achievementID, completed: true, achievedAt: new Date(), animationShown: false }
       await createNotification(userID, "new_achievement", true, undefined, undefined, achievementID)
       user.achievements.push(achievement)
@@ -29,7 +28,6 @@ export const handleAchievement = async(userID: string, achievementID: Achievemen
   
     await user.save()
   
-    // globalní Achievement
     const globalAchievement = await Achievement.findOne({ code: achievementID });
     if (!globalAchievement.completedBy.includes(userID)) {
       globalAchievement.completedBy.push(userID);
@@ -56,6 +54,21 @@ export async function handlePostsAchievementsService(userID: string) : Promise<H
         // Visited 10 places
         if(posts.filter(x => x.beenThere).length === 10) {
             await handleAchievement(userID, "visited_10")
+        } 
+
+        // Visited 50 places
+        if(posts.filter(x => x.beenThere).length === 50) {
+            await handleAchievement(userID, "visited_50")
+        } 
+
+        // Visited 100 places
+        if(posts.filter(x => x.beenThere).length === 100) {
+            await handleAchievement(userID, "visited_100")
+        } 
+
+        // Want visit 10 places
+        if(posts.filter(x => !x.beenThere).length === 10) {
+            await handleAchievement(userID, "want_visit_10")
         } 
 
         return { success: true }
@@ -122,9 +135,9 @@ export async function createAchievementService() : Promise<CreateAchievementServ
     try {
         await connectDB()
 
-        const achCode: AchievementID = "visited_10"
-        const achTitle = "Explorer Beginer!"
-        const achDescription = "Visit 10 places"
+        const achCode: AchievementID = "visited_100"
+        const achTitle = "Globe Legend"
+        const achDescription = "Visit 100 places"
         const completedBy: string[] = []
 
         await Achievement.create({

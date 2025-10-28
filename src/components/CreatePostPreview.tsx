@@ -38,7 +38,9 @@ export const CreatePostPreview = () => {
         municipality: newPlaceData.municipality,
         county: newPlaceData.county,
         isPublic: newPlaceData.isPublic,
-        savedBy: ["1", "2", "3"]
+        savedBy: ["1", "2", "3"],
+        taggedUsers: newPlaceData.taggedUsers
+
       };
       
 
