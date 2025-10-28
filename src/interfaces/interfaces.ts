@@ -92,6 +92,7 @@ export interface IUserMongo {
     userIDClerk: string
     profileBgImg: string
     geogeoapifyPlaceIDs: string[]
+    achievements: IUserAchievement[]
 }
 
 export type ActitivyReason = 
@@ -305,6 +306,8 @@ export type INotification = {
     isGlobal?: boolean
     globalMessage?: string
     globalTitle?: string
+    achievementID?: AchievementID
+    reactionType?: string
 }
 
 export interface INotificationWithUserData extends INotification {
@@ -332,4 +335,21 @@ export type CreatePostErrs = {
     beenThere: boolean
     placeName: boolean
     images: boolean
+}
+
+export type AchievementID = "complete_profile" | "first_post" | "visited_10"
+
+export type IAchievement = {
+    _id?: string
+    code: AchievementID,
+    title: string,
+    description: string,
+    completedBy: string[]
+}
+
+export type IUserAchievement = {
+    code: string
+    completed: boolean
+    achievedAt?: Date
+    animationShown: boolean
 }

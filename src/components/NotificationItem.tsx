@@ -9,6 +9,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useNotifications } from "@/context/useNotifsContext";
 import { NotificationInfo } from "./NotificationInfo"
+import { useAuth } from "@clerk/nextjs"
 
 type Props = {
   data: INotificationWithUserData;
@@ -17,6 +18,7 @@ type Props = {
 
 export const NotificationItem = ({ data, onCloseDrawer }: Props) => {
 
+    const { userId } = useAuth()
     const router = useRouter()
     const { deleleNotif, markAsSeen } = useNotifications()
 
@@ -29,6 +31,9 @@ export const NotificationItem = ({ data, onCloseDrawer }: Props) => {
       }
       if(notif.notifType === "global" && notif._id) {
         return `/notifications/${notif._id}`
+      }
+      if(notif.notifType === "new_achievement")  {
+        return `/profile/${userId}/achievements/${notif.achievementID}`
       }
       return null
     }
@@ -47,8 +52,6 @@ export const NotificationItem = ({ data, onCloseDrawer }: Props) => {
         if (onCloseDrawer) {
           onCloseDrawer()
         }
-
-        if(isLink)
         
         if (isLink && href) {
         router.push(href)
@@ -85,6 +88,7 @@ export const NotificationItem = ({ data, onCloseDrawer }: Props) => {
         createdAt={notif.createdAt}
         globalMessage={notif.globalMessage}
         globalTitle={notif.globalTitle}
+        reactionType={notif.reactionType}
       />
 
       <Box display="flex" alignItems="center" gap={0.5}>

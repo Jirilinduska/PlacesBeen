@@ -44,7 +44,9 @@ export async function POST(req: NextRequest) {
               "post_reaction",     
               false,               
               userId,
-              postID               
+              postID,
+              undefined,
+              reactionType               
             )
         }
         return NextResponse.json({ reactions, status: 201 })

@@ -1,9 +1,10 @@
 "use server"
 
 import { isAdminHelper } from "@/helpers/isAdmin"
-import { ActitivyReason, IPost, ISubTask, IUserRoles, MapIDType, NotifType, ReportReason, ResolveReport, TaskPriority, TaskState } from "@/interfaces/interfaces"
+import { AchievementID, ActitivyReason, IPost, IReactions, ISubTask, IUserRoles, MapIDType, NotifType, ReportReason, ResolveReport, TaskPriority, TaskState } from "@/interfaces/interfaces"
 import { connectDB } from "@/lib/mongo"
-import { Post } from "@/models/Post"
+import { UserMongo } from "@/models/UserMongo"
+import { CreateAchievementServiceType, MarkAchievementAsSeenServiceType, createAchievementService, markAchievementAsSeenService } from "@/services/achievements"
 import { CreateActivityServiceType, DeleteOldActivitiesServiceType, GetActivitiesServiceType, createActivityService, deleteOldActivitiesService, getActivitiesService } from "@/services/activities"
 import { ChangeAdminTaskStateServiceType, CheckSubTaskServiceType, CreateAdminTaskServerType, CreateSubTaskServiceType, DeleteAdminTaskServiceType, TogglePinnedAdminTaskServiceType, changeAdminTaskStateService, checkSubTaskService, createAdminTaskService, createSubTaskService, deleteAdminTaskService, togglePinnedAdminTaskService } from "@/services/admin-tasks"
 import { GetAppDashobardDataServiceType, getAppDashobardDataService } from "@/services/app-dashboard"
@@ -20,13 +21,12 @@ import { CompleteProfileSignUpServiceType, DeleteUserForoverServiceType, GetUser
 export async function justTestAction() {
     try {
       await connectDB()
-      await Post.updateMany({}, { $unset: { stars: "" } })
-      await Post.updateMany({}, { $set: { savedBy: [] } })
+      await UserMongo.updateMany({}, { $set: { achievements: [] } })
       console.log("✅ Updated all posts: removed 'stars' and added 'savedBy'")
     } catch (error) {
       console.error("❌ Error while updating posts:", error)
     }
-  }
+}
 
 // ========== CLERK ==========
 export async function getUserFromClerk(userID: string) : Promise<GetUserFromClerkServiceType> {
@@ -281,8 +281,8 @@ export async function getNotifications() : Promise<GetNotificationsServiceType> 
     return await getNotificationsService()
 }
 
-export async function createNotification(userIDTo: string, notifType: NotifType, isAppNotification?: boolean, userIDFrom?: string, postID?: string) : Promise<CreateNotificationServiceType> {
-    return await createNotificationService(userIDTo, notifType, isAppNotification, userIDFrom, postID)
+export async function createNotification(userIDTo: string, notifType: NotifType, isAppNotification?: boolean, userIDFrom?: string, postID?: string, achievementID?: AchievementID, reactionType?: string) : Promise<CreateNotificationServiceType> {
+    return await createNotificationService(userIDTo, notifType, isAppNotification, userIDFrom, postID, achievementID, reactionType)
 }
 
 export async function createGlobalNotif(message: string, title: string) : Promise<CreateGlobalNotifServiceType> {
@@ -313,4 +313,14 @@ export async function deleteGlobalNotif(notifID: string) : Promise<DeleteNotifSe
 
 export async function createWelcomeNotif(userID: string) : Promise<CreateWelcomeNotifServiceType> {
     return await createWelcomeNotifService(userID)
+}
+
+
+// ========== ACHIEVEMENTS ==========
+export async function createAchievement() : Promise<CreateAchievementServiceType> {
+    return await createAchievementService()
+}
+
+export async function markAchievementAsSeen(achievementCode: AchievementID) : Promise<MarkAchievementAsSeenServiceType> {
+    return await markAchievementAsSeenService(achievementCode)
 }

@@ -5,6 +5,7 @@ import { connectDB } from "@/lib/mongo"
 import { Post } from "@/models/Post"
 import { Reactions } from "@/models/Reactions"
 import { UserMongo } from "@/models/UserMongo"
+import { handlePostsAchievementsService } from "@/services/achievements"
 import { auth } from "@clerk/nextjs/server"
 import { FilterQuery } from "mongoose"
 import { NextRequest, NextResponse } from "next/server"
@@ -49,6 +50,9 @@ export async function POST(req: NextRequest) {
 
         await Reactions.create({ postID: newPost._id })
         await createActivity(userId, "upload_post", "", newPost._id)
+
+        handlePostsAchievementsService(userId) // bez await 
+        
         return NextResponse.json({ success: true }, { status: 201 })
 
     } catch (error: unknown) {

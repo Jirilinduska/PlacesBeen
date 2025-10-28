@@ -54,7 +54,7 @@ export const DashboardPlaces = ({ loading, pinsOnMap, dashboardValue, onTitleCli
           {pinsOnMap.map(x => 
               <DashboardItem 
                 key={x._id}
-                title={x.placeTitle}
+                title={x.placeName}
                 href={`/post/${x._id}`}
                 pinColor={dashboardValue === "_visited_" ? "red" : "black"}
                 openButtonTitle="Show this post"

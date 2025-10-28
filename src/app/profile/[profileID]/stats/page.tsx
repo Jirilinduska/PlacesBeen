@@ -13,6 +13,7 @@ import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
+import { Achievement } from "@/models/Achievement"
 
 type Props = {
     params: Promise<{ profileID: string }>
@@ -33,16 +34,15 @@ export default async function ProfileStatsPage({ params } : Props) {
     if(!user) return notFound() // TODO 
 
     await connectDB()
-    const posts: IPost[] = (await Post.find({ userID: profileID }).lean<IPost[]>())
-        .map(x => ({
-        ...x,
-        _id: x._id.toString(),
-        tripDate: new Date(x.tripDate), 
-    }))
-
+    const posts = await Post.find({ userID: profileID }).lean<IPost[]>()
     const allPostsCount = posts.length
     const postsBeenCount = posts.filter(x => x.beenThere).length
     const postsWantVisitCount = posts.filter(x => !x.beenThere).length
+
+    const achievements = await Achievement.find().lean()
+    const achievementsCompletedCount = achievements.filter(a =>
+      a.completedBy.includes(profileID)
+    ).length
 
   return (
     <Box display="flex" alignItems="center" justifyContent="center" flexDirection="column" color="black" p={2}>
@@ -76,7 +76,7 @@ export default async function ProfileStatsPage({ params } : Props) {
             />
             <StatsItem 
               icon={<EmojiEventsIcon />}
-              mainTitle="0"
+              mainTitle={achievementsCompletedCount.toString()}
               subTitle="Achievements"
               href={`/profile/${profileID}/achievements`}
               color="lime"

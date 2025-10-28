@@ -96,7 +96,7 @@ export const UserBadge = ({ userID, showLocation, lat, lon, placeName, county, m
   return (
     <Box display="flex" alignItems="center" gap={1}>
 
-        <Link href={`/profile/${userID}`} target="_blank">
+        <Link href={`/profile/${userID}/been`} target="_blank">
 
             {loading 
                 ? <Skeleton variant="circular" width={40} height={40} />
@@ -118,7 +118,7 @@ export const UserBadge = ({ userID, showLocation, lat, lon, placeName, county, m
         <Box>
             {loading 
                 ? <Skeleton variant="text" sx={{ fontSize: '1rem' }} />
-                : <Link className="font-bold hover:underline" href={`/profile/${userID}`} target="_blank">{userData.username}</Link>
+                : <Link className="font-bold hover:underline" href={`/profile/${userID}/been`} target="_blank">{userData.username}</Link>
             }
             {showLocation && 
                 <PostLocation 

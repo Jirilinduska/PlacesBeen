@@ -17,22 +17,26 @@ type Props = {
     disabled?: boolean
     autofocus?: boolean
     setPlaceName?: (value: string) => void
+    setIsPlaceNameSet?:  React.Dispatch<React.SetStateAction<boolean>> 
 }
 
-export const SearchInput = ({ value, setInputValue, state, setState, handleSetCoords, disabled, autofocus, setPlaceName } : Props) => {
+export const SearchInput = ({ value, setInputValue, state, setState, handleSetCoords, disabled, autofocus, setPlaceName, setIsPlaceNameSet } : Props) => {
 
     const [searchResults, setSearchResults] = useState<ISearchResultAPI[]>([])
 
     const handleCoords = (lat: string, lon: string, name: string, countryCode: string, municipality: string, county: string) => {
       handleSetCoords(lat, lon, name, countryCode, municipality, county)
       setSearchResults([])
+      if(setIsPlaceNameSet) setIsPlaceNameSet(true)
     }
 
     const fetchPlaces = async (search: string) => {
-        if (!search) return;
+      if (!search) return
+      const trimmedSearch = search.trim()
+      if (!trimmedSearch) return;
         try {
           const res = await fetch(
-            `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&q=${encodeURIComponent(search)}`,
+            `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&q=${encodeURIComponent(trimmedSearch)}`,
             {
               headers: {
                 "User-Agent": "places-been-app/1.0 (your@email.com)", // TODO 

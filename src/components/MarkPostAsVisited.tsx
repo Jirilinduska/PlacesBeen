@@ -10,7 +10,6 @@ import dayjs, { Dayjs } from "dayjs"
 import CancelIcon from '@mui/icons-material/Cancel';
 import { UpdatePost, deleteImageFromCloudinary } from "@/app/actions"
 import { useSnackbar } from "notistack"
-// import { Stars } from "./Stars"
 import { useRouter } from "next/navigation"
 import PublicIcon from '@mui/icons-material/Public';
 import LockIcon from '@mui/icons-material/Lock';
@@ -27,9 +26,7 @@ export const MarkPostAsVisited = ({ data } : { data: IPost }) => {
         loading: false,
         error: "",
         errorMsg: ""
-    })
-
-    // const changeStars = (stars: number) => setPost((prev) => ({...prev, stars}))    
+    })  
 
     const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (!e.target.files || e.target.files.length === 0) return
@@ -105,11 +102,11 @@ export const MarkPostAsVisited = ({ data } : { data: IPost }) => {
   return (
     <Box bgcolor="white" minHeight="100vh">
 
-        <Box py={16} px={{ xs: 2, sm: 6, lg: 16 }} color="black">
+        <Box py={14} px={{ xs: 2, sm: 6, lg: 16 }} color="black">
 
             <Box display="flex" alignItems="center" gap={1} mb={2}>
                 <BeenhereIcon color="success" fontSize="medium"/>
-                <Typography fontWeight={600} fontSize={18}>Mark as visited</Typography>
+                <Typography fontWeight={600} fontSize={18}>{`Mark "${post.placeName}" as visited`}</Typography>
             </Box>
 
 
@@ -133,34 +130,17 @@ export const MarkPostAsVisited = ({ data } : { data: IPost }) => {
                 </Box>
             </Box>
 
-            <Box>
-
-                <TextField
-                    value={post.placeTitle}
-                    label="Trip title"
-                    size="small"
-                    error={state.error === "placeTitle"}
-                    helperText={state.error === "placeTitle" ? "Please enter trip title" : ""}
-                    fullWidth
-                    sx={{ mb: 2 }}
-                    onChange={(e) => {
-                        setPost((prev) => ({...prev, placeTitle: e.target.value}))
-                        if(state.error === "placeTitle") setState(prev => ({ ...prev, error: "" }))
-                    }}
-                />
-
-                <Box mb={4}>
-                    <PostLocation
-                        county={post.county}
-                        lat={post.lat}
-                        lon={post.lon}
-                        municipality={post.municipality}
-                        placeName={post.placeName}
-                        countryCode={post.country_code}
-                    />  
-                </Box>
-
-            </Box>
+            
+            <Box mb={4}>
+                <PostLocation
+                    county={post.county}
+                    lat={post.lat}
+                    lon={post.lon}
+                    municipality={post.municipality}
+                    placeName={post.placeName}
+                    countryCode={post.country_code}
+                />  
+            </Box>     
 
             <Box my={4}>
                 <SelectTripDate 
@@ -240,16 +220,6 @@ export const MarkPostAsVisited = ({ data } : { data: IPost }) => {
                         ))}
                     </Box>}
             </Box>
-
-            <Divider />
-
-            {/* <Box my={4}>
-                <Stars 
-                    stars={post.stars} 
-                    canClick 
-                    setStars={changeStars}
-                />
-            </Box> */}
 
             <Divider />
 

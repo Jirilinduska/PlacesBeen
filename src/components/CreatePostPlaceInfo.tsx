@@ -17,7 +17,7 @@ const AppMap = dynamic<AppMapProps>(
 export const CreatePostPlaceInfo = () => {
 
     const isMobile = useIsMobile()
-    const { step, handleSetCoords, state, setState, newPlaceData, tripDate, setTripDate, errs, updateData } = useCreatePost()
+    const { step, handleSetCoords, state, setState, newPlaceData, tripDate, setTripDate, errs, updateData, setPlaceNameSet } = useCreatePost()
     const [searchInputValue, setSearchInputValue] = useState(newPlaceData.placeName)
 
     const setPlaceName = (value: string) => {
@@ -49,6 +49,7 @@ export const CreatePostPlaceInfo = () => {
                 handleSetCoords={handleSetCoords}
                 autofocus
                 setPlaceName={setPlaceName}
+                setIsPlaceNameSet={setPlaceNameSet}
             />
         </Box>
 

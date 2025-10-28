@@ -8,8 +8,7 @@ import { DashboardValues, IDashboardData, IPinsWithPopup } from "@/interfaces/in
 import dynamic from "next/dynamic"
 import type { AppMapProps } from "./AppMap"
 import { DashboardPlaces } from "./DashboardPlaces"
-import { useUser } from "@clerk/nextjs"
-import { ModalCompleteProfile } from "./ModalCompleteProfile"
+// import { useUser } from "@clerk/nextjs"
 import { useIsMobile } from "@/hooks/useIsMobile"
 const AppMap = dynamic<AppMapProps>(
     () => import("./AppMap").then((mod) => mod.AppMap),
@@ -25,7 +24,7 @@ type DashboardState = {
 
 export const Dashboard = () => {
 
-    const { user } = useUser()
+    // const { user } = useUser()
     const isMobile = useIsMobile()
 
     const [state, setState] = useState<DashboardState>({
@@ -35,12 +34,9 @@ export const Dashboard = () => {
         mapZoom: 0
     })
 
-    const [showComplete, setShowComplete] = useState(false)
     const [data, setData] = useState<IDashboardData>()
     const [pinsOnMap, setPinsOnMap] = useState<IPinsWithPopup[]>([])
     const [selectedPin, setSelectedPin] = useState<IPinsWithPopup | null>(null)
-
-    const handleClose = () => setShowComplete(false)
 
     const handleChange = (event: React.SyntheticEvent, newValue: DashboardValues) => {
         setState((prev) => ({...prev, value: newValue}))
@@ -64,15 +60,6 @@ export const Dashboard = () => {
             mapZoom: 4
         })
     }
-
-    // TODO - Tohle udelat celoplošně přes celou aplikaci :)
-    useEffect(() =>{
-        if(!user) return
-        if(!user.username) {
-            setShowComplete(true)
-        }
-    }, [user])
-
 
     useEffect(() => {
         if(!data) return
@@ -114,13 +101,6 @@ export const Dashboard = () => {
 
   return (
     <Box minHeight="100vh" py={{ xs: 12, lg: 0 }} display="flex" alignItems="center" justifyContent="center" flexDirection="column">
-
-        {/* MODAL COMPLETE PROFILE */}
-        <ModalCompleteProfile 
-            onClose={handleClose}
-            open={showComplete}
-        />
-
 
         <Box border="2px solid black" width="95%" display="flex" justifyContent="space-between" sx={{ borderTopLeftRadius: borderRadius, borderTopRightRadius: borderRadius }}>
             <Box width={{ xs: "100%", lg: "50%" }}>

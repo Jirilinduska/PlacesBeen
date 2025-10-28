@@ -17,7 +17,6 @@ import ImageIcon from '@mui/icons-material/Image'
 import NoteIcon from '@mui/icons-material/Note'
 import PreviewIcon from '@mui/icons-material/Preview'
 
-// ---------- Connector ----------
 const QontoConnector = styled(StepConnector)(({ theme }) => ({
   [`&.${stepConnectorClasses.alternativeLabel}`]: {
     top: 10,
@@ -41,7 +40,6 @@ const QontoConnector = styled(StepConnector)(({ theme }) => ({
   },
 }))
 
-// ---------- Step Icon ----------
 const QontoStepIconRoot = styled('div')<{ ownerState: { active?: boolean } }>(
   ({ theme }) => ({
     color: '#eaeaf0',
@@ -111,7 +109,11 @@ export default function StepperCreatePost() {
       <Stepper alternativeLabel activeStep={activeStep} connector={<QontoConnector />}>
         {steps.map((stepKey) => (
           <Step key={stepKey}>
-            <StepLabel StepIconComponent={(props) => <QontoStepIcon {...props} iconComponent={stepDetails[stepKey].icon} />}>
+            <StepLabel
+              slots={{
+                stepIcon: (props) => <QontoStepIcon {...props} iconComponent={stepDetails[stepKey].icon} />
+              }}
+            >
               {stepDetails[stepKey].label}
             </StepLabel>
           </Step>

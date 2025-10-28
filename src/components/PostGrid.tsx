@@ -5,13 +5,12 @@ import { Box, Divider, IconButton, Modal, Tooltip, Typography } from "@mui/mater
 import { useState } from "react"
 import { UserBadge } from "./UserBadge"
 import { PostLocation } from "./PostLocation"
-import { Emoji } from "./Emoji"
-// import { Stars } from "./Stars"
 import { TripDate } from "./TripDate"
 import BurstModeIcon from '@mui/icons-material/BurstMode';
 import ArrowBackIosIcon from '@mui/icons-material/ArrowBackIos';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import { EllipsisText } from "./EllipsisText"
+import { EmojiMenu } from "./EmojiMenu"
 
 const style = {
     position: 'absolute',
@@ -42,7 +41,6 @@ type Props = {
   lon: number
   municipality: string
   placeName: string
-//   stars: number
   note: string
   tripdate: Date
 }
@@ -205,9 +203,8 @@ export const PostGrid = ({ images, postID, placeTitle, userID, countryCode, coun
                                 <Typography>{note}</Typography>
                             </Box>
                             <Box>
-                                {/* {stars > 0 && <Stars stars={stars} createdByUserID={userID} />} */}
                                 <Divider sx={{ my: 1 }} />  
-                                <Emoji postID={postID} />
+                                <EmojiMenu postID={postID} />
                             </Box>
                         </Box>
                         

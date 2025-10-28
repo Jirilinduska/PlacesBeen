@@ -12,13 +12,13 @@ import { UserBadge } from "./UserBadge"
 import { PostLocation } from "./PostLocation"
 import { PostMenu } from "./PostMenu"
 import LockIcon from '@mui/icons-material/Lock';
-import EmojiEmotionsIcon from '@mui/icons-material/EmojiEmotions';
 import DeleteForeverIcon from '@mui/icons-material/DeleteForever';
 import { ButtonWithModal } from "./ButtonWithModal"
 import { useAuth } from "@clerk/clerk-react"
 import { isContentMine } from "@/helpers/isContentMine"
 import { ButtonMarkAsVisited } from "./ButtonMarkAsVisited"
 import { ButtonSavePost } from "./ButtonSavePost"
+import { EmojiMenu } from "./EmojiMenu"
 
 type Props = {
   data: IPost
@@ -139,7 +139,7 @@ export const Post = ({ data, fullWidth, isPreview, imagesHeight } : Props) => {
         <Divider sx={{ my: 1 }} />
 
         <Box display="flex" alignItems="center" justifyContent="space-between">
-          <EmojiEmotionsIcon />
+          <EmojiMenu postID={data._id} />
           <Box>
             {userId && 
               <ButtonSavePost 

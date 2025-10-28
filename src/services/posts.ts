@@ -25,10 +25,6 @@ export async function updatePostService(newPost: IPost) {
         return { success: false, errMsg: "Upload at least one image" }
     }
 
-    if(!newPost.placeTitle) {
-        return { success: false, errMsg: "Please enter post title"}
-    }
-
     try {
         await connectDB()
         const result = await Post.findOneAndUpdate(

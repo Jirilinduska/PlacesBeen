@@ -13,6 +13,7 @@ export const CustomBadge = ({ children, count, variant } : Props) => {
         color="warning"
         variant={variant}
         overlap="circular"
+        max={99}
         sx={{
         "& .MuiBadge-badge": {
             fontSize: "0.55rem",

@@ -1,6 +1,6 @@
 import { getUserFromClerk } from "@/app/actions"
 import { handleError } from "@/helpers/handleError"
-import { INotification, INotificationWithUserData, NotifType } from "@/interfaces/interfaces"
+import { AchievementID, INotification, INotificationWithUserData, NotifType } from "@/interfaces/interfaces"
 import { connectDB } from "@/lib/mongo"
 import { GlobalNotification } from "@/models/GobalNotification"
 import { Notification } from "@/models/Notification"
@@ -78,7 +78,7 @@ export type CreateNotificationServiceType =
   | { success: false, errMsg: string }
 
 
-export async function createNotificationService(userIDTo: string, notifType: NotifType, isAppNotification?: boolean, userIDFrom?: string, postID?: string) : Promise<CreateNotificationServiceType> {
+export async function createNotificationService(userIDTo: string, notifType: NotifType, isAppNotification?: boolean, userIDFrom?: string, postID?: string, achievementID?: AchievementID, reactionType?: string) : Promise<CreateNotificationServiceType> {
     try {
         await connectDB()
 
@@ -89,7 +89,9 @@ export async function createNotificationService(userIDTo: string, notifType: Not
             isAppNotification,
             userIDFrom,
             createdAt: new Date(),
-            postID
+            postID,
+            achievementID,
+            reactionType
         })
 
         return { success: true }
@@ -144,7 +146,10 @@ export async function deleteNotifService(notifID: string | null, userID: string 
 
         if(notifID) await Notification.findByIdAndDelete(notifID)
 
-        if(userID) await Notification.deleteMany({ userIDTo: userID })
+        if(userID) {
+            await Notification.deleteMany({ userIDTo: userID })
+            await Notification.deleteMany({ userIDFrom: userID })
+        }
         
         return { success: true }
 

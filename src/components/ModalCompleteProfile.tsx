@@ -19,12 +19,7 @@ const style = {
     boxShadow: 24,
 }
 
-type Props = {
-    open: boolean,
-    onClose: () => void
-}
-
-export const ModalCompleteProfile = ({ onClose, open } : Props) => {
+export const ModalCompleteProfile = () => {
 
     const { user } = useUser()
     const { enqueueSnackbar } = useSnackbar()
@@ -33,6 +28,9 @@ export const ModalCompleteProfile = ({ onClose, open } : Props) => {
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState(false)
     const [isSaved, setIsSaved] = useState(false)
+    const [open, setOpen] = useState(false)
+
+    const onClose = () => setOpen(false)
 
     const handleClose = () => {
         if(username.length < 3) {
@@ -58,8 +56,10 @@ export const ModalCompleteProfile = ({ onClose, open } : Props) => {
     }
 
     useEffect(() => {
-        if(!user) return 
-        setUsername(user.username || "")  
+        if(!user) return
+        if (!user.username || user.username.trim() === "") {
+            setOpen(true)
+          }
     }, [user])
 
   return (

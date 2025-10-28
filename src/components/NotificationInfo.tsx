@@ -2,6 +2,7 @@ import { NotifType } from "@/interfaces/interfaces"
 import { Box, Typography } from "@mui/material"
 import { TimeAgo } from "./TimeAgo"
 import { EllipsisText } from "./EllipsisText"
+import { getReactionIcon } from "@/lib/reactions"
 
 
 type Props = {
@@ -11,9 +12,29 @@ type Props = {
     createdAt: Date
     globalMessage?: string
     globalTitle?: string
+    reactionType?: string
 }
 
-export const NotificationInfo = ({ imageUrl, username, notifType, createdAt, globalMessage, globalTitle } : Props) => {
+export const NotificationInfo = ({ imageUrl, username, notifType, createdAt, globalMessage, globalTitle, reactionType } : Props) => {
+
+    const handletext = () => {
+        let value = ""
+        switch (notifType) {
+            case "post_reaction":
+                value = "reacted to your post"
+                break;
+            case "post_deleted":
+                value = "Your post has been deleted"
+                break;
+            case "new_achievement":
+                value = "🎉 You achieved a new achievement!"
+                break;
+            
+            default:
+                break;
+        }
+        return value
+    }
 
 
     if(notifType === "global") {
@@ -62,9 +83,10 @@ export const NotificationInfo = ({ imageUrl, username, notifType, createdAt, glo
                     {username}
                 </Typography>
 
-                <Typography sx={{ color: "black" }} fontSize={14}>
-                    {notifType === "post_reaction" ? "reacted to your post" : notifType === "post_deleted" ? "Your post has been deleted" : ""}
-                </Typography> 
+                <Box display="flex" alignItems="center" gap={0.25}>
+                    {reactionType && getReactionIcon(reactionType, 12)}
+                    <Typography sx={{ color: "black" }} fontSize={14}>{handletext()}</Typography>
+                </Box>
             </Box>
             <Box sx={{ color: "black" }}>
                 <TimeAgo date={createdAt} />

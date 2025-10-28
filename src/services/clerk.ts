@@ -2,7 +2,7 @@ import { deleteImageFromCloudinary } from "@/app/actions"
 import { handleError } from "@/helpers/handleError"
 import { ISearchClerkUsers, IUserRoles, MapIDType } from "@/interfaces/interfaces"
 import { getPublicIdFromUrl } from "@/lib/cloudinary"
-import { auth, clerkClient } from "@clerk/nextjs/server"
+import { auth, clerkClient, getAuth } from "@clerk/nextjs/server"
 import { createActivityService } from "./activities"
 
 export type GetUserFromClerkServiceType =

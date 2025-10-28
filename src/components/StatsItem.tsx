@@ -85,6 +85,7 @@ type Props = {
     copyValueMsg?: string
     imgUrl?: string
     highlighted?: boolean
+    fontSizeMaintitle?: number  
 }
 
 const spin = keyframes({
@@ -92,7 +93,7 @@ const spin = keyframes({
   "100%": { transform: "rotate(360deg)" },
 })
 
-export const StatsItem = ({ icon, mainTitle, subTitle, href, color, loading, itemWidth = "230px", copyIcon, copyValue, copyValueMsg, fontSizeSubtitle = 14, imgUrl, highlighted } : Props) => {
+export const StatsItem = ({ icon, mainTitle, subTitle, href, color, loading, itemWidth = "230px", copyIcon, copyValue, copyValueMsg, fontSizeSubtitle = 14, imgUrl, highlighted, fontSizeMaintitle = 18 } : Props) => {
 
     const colors = handleProfileStatsItemColor(color)
 
@@ -146,12 +147,12 @@ export const StatsItem = ({ icon, mainTitle, subTitle, href, color, loading, ite
     
           <Box>
             {loading
-              ? <Skeleton variant="text" width={50} sx={{ fontSize: 18 }} />
-              : <Typography fontSize={18} fontWeight="bold">{mainTitle}</Typography>
+              ? <Skeleton variant="text" width={50} sx={{ fontSize: fontSizeMaintitle }} />
+              : <Typography fontSize={fontSizeMaintitle} fontWeight="bold">{mainTitle}</Typography>
             }
 
             {loading
-              ? <Skeleton variant="text" width={100} sx={{ fontSize: 14 }} />
+              ? <Skeleton variant="text" width={100} sx={{ fontSize: fontSizeSubtitle }} />
               : <Typography fontSize={fontSizeSubtitle} variant="body2" color="text.secondary">{subTitle}</Typography>
             }
             

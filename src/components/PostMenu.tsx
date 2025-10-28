@@ -11,7 +11,7 @@ import { ModalAreYouSure } from "./ModalAreYouSure"
 import { ModalCreateReport } from "./ModalCreateReport"
 import { appURL } from "@/constants/constants"
 import BeenhereIcon from '@mui/icons-material/Beenhere';
-import { useRouter } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 type Props = {
@@ -28,11 +28,14 @@ export const PostMenu = ({ postID, createdBy, onDelete, loading, beenThere, isPr
     const router = useRouter()
     const { userId } = useAuth()
     const { enqueueSnackbar } = useSnackbar()
+    const pathamae = usePathname()
 
     const [deleteModal, setDeleteModal] = useState(false)
     const [reportModal, setReportModal] = useState(false)
     const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
     const open = Boolean(anchorEl)
+
+    const isPostPage = pathamae.includes("post")
 
     const toggleDeleteModal = () => setDeleteModal(prev => !prev)
     const toggleReportModal = () => setReportModal(prev => !prev)
@@ -118,12 +121,12 @@ export const PostMenu = ({ postID, createdBy, onDelete, loading, beenThere, isPr
             }}
         >
 
-            <MenuItem onClick={handlePostPageClick}>
+            {!isPostPage && <MenuItem onClick={handlePostPageClick}>
                 <ListItemIcon>
                     <OpenInNewIcon fontSize="small" color="action" />
                 </ListItemIcon>
                 <ListItemText className="text-black">Open in new tab</ListItemText>
-            </MenuItem>
+            </MenuItem>}
 
             <MenuItem onClick={handleCopyClick}>
                 <ListItemIcon>

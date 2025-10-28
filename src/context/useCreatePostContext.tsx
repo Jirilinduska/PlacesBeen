@@ -27,6 +27,8 @@ type CreatePostContextType = {
     isIncButtonDisabled: () => boolean
     handleSubmit: () => Promise<void>
     setStep: React.Dispatch<React.SetStateAction<CreatePostStepsType>>
+    placeNameSet: boolean
+    setPlaceNameSet: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 const CreatePostContext = createContext<CreatePostContextType | null>(null)
@@ -38,6 +40,7 @@ export const CreatePostProvider = ({ children }: { children: React.ReactNode }) 
     const [open, setOpen] = useState(false)
     const [step, setStep] = useState<CreatePostStepsType>("trip_type")
     const [beenThereClick, setBeentThereClick] = useState(false)
+    const [placeNameSet, setPlaceNameSet] = useState(false)
 
     const [state, setState] = useState<FormState>({
         loading: false,
@@ -95,7 +98,7 @@ export const CreatePostProvider = ({ children }: { children: React.ReactNode }) 
                 setStep("preview") 
                 return 
             }
-            if(!newPlaceData.placeName) {
+            if(!newPlaceData.placeName || !newPlaceData.placeName.trim() || !placeNameSet){
                 toggleErrs("placeName", true)
                 setState((prev) => ({...prev, error: "placeName", errorMsg: "Please enter place name" }))
                 return
@@ -131,7 +134,7 @@ export const CreatePostProvider = ({ children }: { children: React.ReactNode }) 
             if(!beenThereClick) return true
         }
         if(step === "place_info") {
-            if(!newPlaceData.placeName) return true
+            if(!newPlaceData.placeName || !newPlaceData.placeName.trim() || !placeNameSet) return true
         }
         if(step === "upload_images") {
             if(newPlaceData.images.length === 0) return true
@@ -218,7 +221,9 @@ export const CreatePostProvider = ({ children }: { children: React.ReactNode }) 
         toggleErrs,
         isIncButtonDisabled,
         handleSubmit,
-        setStep
+        setStep,
+        placeNameSet,
+        setPlaceNameSet
     }}>
       {children}
     </CreatePostContext.Provider>

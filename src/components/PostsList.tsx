@@ -27,7 +27,6 @@ export default function PostsList({ initialPosts, beenThere, isPublic, userID, p
     const isProfile = pathname.includes("profile")
     const wantsVisitPage = pathname.includes("wants-visit")
     const isVisitedPage = pathname.includes("been")
-    const isFeedPage = pathname.includes("feed")
     const [viewMode, setViewMode] = useState<ViewMode>("feed")
 
     useEffect(() => {
@@ -41,7 +40,7 @@ export default function PostsList({ initialPosts, beenThere, isPublic, userID, p
       return () => window.removeEventListener("viewModeChanged", updateMode as EventListener)
     }, [])
 
-    if(viewMode === "grid" && !isVisitedPage && !wantsVisitPage && !isFeedPage) {
+    if(viewMode === "grid" && isVisitedPage) {
       return (
         <Box
           width="100%"
@@ -77,7 +76,7 @@ export default function PostsList({ initialPosts, beenThere, isPublic, userID, p
       )
     }
 
-    if (isProfile && viewMode === "grid" && !wantsVisitPage) {
+    if (isProfile && viewMode === "grid" && wantsVisitPage) {
       return (
         <Box
           width="100%"
@@ -103,34 +102,6 @@ export default function PostsList({ initialPosts, beenThere, isPublic, userID, p
         </Box>
       )
     }
-
-    if (isFeedPage) {
-      return (
-        <Box
-          width="100%"
-          height="100%"
-          py={paddingY}
-          display="flex"
-          flexDirection="column"
-          alignItems="center"
-          justifyContent="center"
-        >
-        {initialPosts.length === 0 && <NoPostsFound />}
-    
-        {initialPosts.length > 0 && 
-            posts.map((x) => (
-                <PostComponent key={x._id} data={x} />
-            ))
-        }
-    
-          {loading && <CircularProgress sx={{ mt: 2 }} />}
-          <div ref={loaderRef} style={{ height: 40 }} />
-    
-          {!hasMore && <Typography fontWeight={600} sx={{ color: "black" }}>No more posts</Typography>}
-        </Box>
-      )
-    }
-
 
   return (
     <Box

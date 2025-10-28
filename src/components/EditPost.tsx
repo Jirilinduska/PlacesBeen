@@ -10,7 +10,6 @@ import dayjs, { Dayjs } from "dayjs"
 import CancelIcon from '@mui/icons-material/Cancel';
 import { UpdatePost, deleteImageFromCloudinary } from "@/app/actions"
 import { useSnackbar } from "notistack"
-// import { Stars } from "./Stars"
 import { SearchInput } from "./SearchInput"
 import { useRouter } from "next/navigation"
 import PublicIcon from '@mui/icons-material/Public';
@@ -29,8 +28,6 @@ export const EditPost = ({ data } : { data: IPost }) => {
         error: "",
         errorMsg: ""
     })
-
-    // const changeStars = (stars: number) => setPost((prev) => ({...prev, stars}))
 
     const handleSetCoords = (lat: string, lon: string, name: string, countryCode: string, municipality: string, county: string) => {
         setPost((prev) => (
@@ -89,10 +86,6 @@ export const EditPost = ({ data } : { data: IPost }) => {
             enqueueSnackbar("Upload at least one image", { variant: "error" })
             return
         }
-        if(!post.placeTitle) {
-            setState((prev) => ({...prev, error: "placeTitle"}))
-            return
-        }
         if(!post.placeName) {
             setState((prev) => ({...prev, error: "placeName"}))
             return
@@ -139,21 +132,6 @@ export const EditPost = ({ data } : { data: IPost }) => {
             </Box>
 
             <Box>
-
-                <TextField
-                    value={post.placeTitle}
-                    label="Trip title"
-                    size="small"
-                    error={state.error === "placeTitle"}
-                    helperText={state.error === "placeTitle" ? "Please enter trip title" : ""}
-                    fullWidth
-                    sx={{ mb: 2 }}
-                    onChange={(e) => {
-                        setPost((prev) => ({...prev, placeTitle: e.target.value}))
-                        if(state.error === "placeTitle") setState(prev => ({ ...prev, error: "" }))
-                    }}
-                />
-
                 <Box mb={4}>
                     <PostLocation
                         county={post.county}
@@ -255,17 +233,7 @@ export const EditPost = ({ data } : { data: IPost }) => {
             </Box>
 
             <Divider />
-{/* 
-            <Box my={4}>
-                <Stars 
-                    stars={post.stars} 
-                    canClick 
-                    setStars={changeStars}
-                />
-            </Box> */}
-
-            <Divider />
-
+            
             <Box my={4}>                
                 <TextField 
                     value={post.note}

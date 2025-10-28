@@ -7,6 +7,7 @@ import { connectDB } from "@/lib/mongo"
 import { changeUsernameClerk, createWelcomeNotif } from "@/app/actions"
 import { createActivityService } from "./activities"
 import { deleteNotifService } from "./notifications"
+import { deleteUsersAchievementService, handleAchievement } from "./achievements"
 
 export type GetUserFromMongoServiceType =
   | { success: true, profileBG: string  }
@@ -70,6 +71,10 @@ export async function deleteUserForoverService(clerkUserIdToDelete: string) : Pr
             throw new Error("User not found in clerk database")
         }
 
+        if(!userClerk.publicMetadata.canBeDeleted) {
+            return { success: false, errMsg: "This account cannot be deleted" }
+        }
+
         await connectDB()
 
         const userMongo = await UserMongo.findOne({ userIDClerk: clerkUserIdToDelete })
@@ -85,6 +90,9 @@ export async function deleteUserForoverService(clerkUserIdToDelete: string) : Pr
 
         // Smazání notifikací 
         await deleteNotifService(null, clerkUserIdToDelete)
+
+        // Smazání achievements
+        await deleteUsersAchievementService(clerkUserIdToDelete)
 
         // Reports není potřeba mazat
 
@@ -120,10 +128,12 @@ export async function completeProfileSignUpService(userID: string, username: str
         }
         
         const client = await clerkClient()
+        
         await client.users.updateUser(userID, {
           publicMetadata: {
             role: "user",
-            mapID: "default"
+            mapID: "default",
+            canBeDeleted: true
           },
         })
 
@@ -137,6 +147,7 @@ export async function completeProfileSignUpService(userID: string, username: str
 
         // Welcome notifikace
         await createWelcomeNotif(userID)
+        await handleAchievement(userID, "complete_profile")
 
         return { success: true }
     } catch (error: unknown) {

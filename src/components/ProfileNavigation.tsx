@@ -28,7 +28,7 @@ export const ProfileNavigation = ({ profileID, userID } : Props) => {
         setViewMode(getViewMode())
     }
 
-    const isWantsVisit = pathname.includes("wants-visit")
+    const visitedTab = pathname.includes("been")
 
     useEffect(() => {
         setViewMode(getViewMode())
@@ -42,19 +42,19 @@ export const ProfileNavigation = ({ profileID, userID } : Props) => {
 
             <Box p={1} display="flex" justifyContent="space-between" alignItems="center">
                 <Tabs
-                    value={currentTab === "been" || currentTab === "wants-visit" ? currentTab : ""}
+                    value={currentTab === "been" || currentTab === "wants-visit" || currentTab === "saved" ? currentTab : false}
                     textColor="secondary"
                     indicatorColor="secondary"
                 >
-                    <Tab value="" label="Feed" component={Link} href={`/profile/${profileID}`} />
                     <Tab value="been" label="Been" component={Link} href={`/profile/${profileID}/been`} />
                     <Tab value="wants-visit" label="Wants visit" component={Link} href={`/profile/${profileID}/wants-visit`} />
+                    {isContentMine(userID, profileID) && <Tab value="saved" label="Saved" component={Link} href={`/profile/${profileID}/saved`} />}
                 </Tabs>
             </Box>
 
             <Box display="flex" alignItems="center" flexDirection={{ xs: "column", sm: "row" }} gap={{ xs: 0.25, sm: 2 }} px={{ xs: 0.5, sm: 2 }}>
 
-                {!isWantsVisit && 
+                {visitedTab && 
                     <Tooltip title={viewMode === "feed" ? "Feed" : "Grid"}>
                         <IconButton onClick={handleToggleViewMode}>
                             {viewMode === "feed"

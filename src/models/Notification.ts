@@ -15,7 +15,10 @@ const NotificationSchema = new Schema<INotification>({
     isGlobal: { type: Boolean, default: false },
     globalMessage: { type: String, default: "" },
     globalTitle: { type: String, default: "" },
-    createdAt: { type: Date, default: Date.now }
+    createdAt: { type: Date, default: Date.now },
+    achievementID: { type: String, default: "" },
+    reactionType: { type: String, default: "" },
+
 })
 
 export const Notification = models.Notification || model<INotification>("Notification", NotificationSchema)
