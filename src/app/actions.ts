@@ -2,8 +2,6 @@
 
 import { isAdminHelper } from "@/helpers/isAdmin"
 import { AchievementID, ActitivyReason, IPost, ISubTask, IUserRoles, MapIDType, NotifType, ReportReason, ResolveReport, TaskPriority, TaskState } from "@/interfaces/interfaces"
-import { connectDB } from "@/lib/mongo"
-import { UserMongo } from "@/models/UserMongo"
 import { CreateAchievementServiceType, MarkAchievementAsSeenServiceType, createAchievementService, markAchievementAsSeenService } from "@/services/achievements"
 import { CreateActivityServiceType, DeleteOldActivitiesServiceType, GetActivitiesServiceType, createActivityService, deleteOldActivitiesService, getActivitiesService } from "@/services/activities"
 import { ChangeAdminTaskStateServiceType, CheckSubTaskServiceType, CreateAdminTaskServerType, CreateSubTaskServiceType, DeleteAdminTaskServiceType, TogglePinnedAdminTaskServiceType, changeAdminTaskStateService, checkSubTaskService, createAdminTaskService, createSubTaskService, deleteAdminTaskService, togglePinnedAdminTaskService } from "@/services/admin-tasks"
@@ -18,15 +16,16 @@ import { CreateReportServiceType, DeleteSolvedReportsServiceType, GetReportsServ
 import { CompleteProfileSignUpServiceType, DeleteUserForoverServiceType, GetLastTimeActiveServiceType, GetUserFromMongoServiceType, UpdateProfileBgServiceType, completeProfileSignUpService, deleteUserForoverService, getLastTimeActiveService, getUserFromMongoService, updateLastTimeActiveService, updateProfileBgService } from "@/services/users"
 
 // TODO - test action
-export async function justTestAction() {
-    try {
-      await connectDB()
-      await UserMongo.updateMany({}, { $set: { lastActive: new Date() } })
-      console.log("✅ Updated all posts: removed 'stars' and added 'savedBy'")
-    } catch (error) {
-      console.error("❌ Error while updating posts:", error)
-    }
-}
+// export async function justTestAction() {
+//     try {
+//       await connectDB()
+//       await Post.updateMany({}, { $set: { placID: ""} })
+//       await UserMongo.updateMany({}, { $set: { geogeoapifyPlaceIDs: [] } })
+//       console.log("✅ Updated all posts: removed 'stars' and added 'savedBy'")
+//     } catch (error) {
+//       console.error("❌ Error while updating posts:", error)
+//     }
+// }
 
 // ========== CLERK ==========
 export async function getUserFromClerk(userID: string) : Promise<GetUserFromClerkServiceType> {

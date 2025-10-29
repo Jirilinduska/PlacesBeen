@@ -36,6 +36,7 @@ export interface IPost extends INewPlaceData {
     isReported: boolean
     savedBy: string[]
     taggedUsers: string[]
+    placeID?: string
 }
 
 export interface IPinsWithPopup {

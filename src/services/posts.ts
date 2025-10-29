@@ -1,6 +1,6 @@
 import { deleteImageFromCloudinary } from "@/app/actions"
 import { handleError } from "@/helpers/handleError"
-import { IPost } from "@/interfaces/interfaces"
+import { IPost, IUserMongo } from "@/interfaces/interfaces"
 import { getPublicIdFromUrl } from "@/lib/cloudinary"
 import { connectDB } from "@/lib/mongo"
 import { Post } from "@/models/Post"
@@ -8,6 +8,7 @@ import { Reactions } from "@/models/Reactions"
 import { auth } from "@clerk/nextjs/server"
 import { deleteMultipleImagesFromCloudinaryService } from "./cloudinary"
 import { createNotificationService } from "./notifications"
+import { UserMongo } from "@/models/UserMongo"
 
 export type UpdatePostServiceType =
   | { success: true }
@@ -65,19 +66,22 @@ export async function deletePostService(postID: string) : Promise<DeletePostServ
 
     try {
         await connectDB()
+        const post = await Post.findById(postID).lean<IPost>()
+        if (!post) throw new Error("Post not found")
+        if (post.userID !== userId) throw new Error("You cannot do that")
         
-        const post = await Post.findById(postID)
-        if (!post) {
-            throw new Error("Post not found")
-        }
-
-        if (post.userID !== userId) {
-            throw new Error("You cannot do that")
-        }
-
         if (post.images.length > 0) {
             await deleteMultipleImagesFromCloudinaryService(post.images)
         }
+
+        if(post.placeID) {
+            const user = await UserMongo.findById(post.userID)
+            if(!user) throw new Error("User not found")
+            const newArr = user.geogeoapifyPlaceIDs.filter((x: string) => x !== post.placeID)
+            user.geogeoapifyPlaceIDs = newArr
+            await user.save()
+        }
+
 
         await Post.findByIdAndDelete(postID)
         await Reactions.findOneAndDelete({ postID })

@@ -93,7 +93,6 @@ export const DrawerUserMenu = ({ open, onClose } : Props) => {
                 </>
             }
 
-
             <Link 
                 href={`/profile/${user.id}/been`}
                 onClick={onClose}

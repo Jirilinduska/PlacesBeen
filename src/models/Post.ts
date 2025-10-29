@@ -9,6 +9,7 @@ interface ICreatePost extends INewPlaceData {
     isReported: boolean
     savedBy: string[]
     taggedUsers: string[]
+    placeID?: string
 }
 
 const PostSchema = new Schema<ICreatePost>({
@@ -28,6 +29,7 @@ const PostSchema = new Schema<ICreatePost>({
     isReported: { type: Boolean, default: false },
     savedBy: { type: [String], default: [] },
     taggedUsers: { type: [String], default: [] },
+    placeID: { type: String, default: "" },
     createdAt: { type: Date, default: Date.now }
 })
 
