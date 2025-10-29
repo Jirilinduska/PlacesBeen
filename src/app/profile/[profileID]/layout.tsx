@@ -47,7 +47,7 @@ export default async function ProfileLayout({ children, params } : Props) {
     }
 
 
-    const userMongoResult = await getUserFromMongo(userId)
+    const userMongoResult = await getUserFromMongo(profileID)
     if(userMongoResult.success) {
         userProfileBG = userMongoResult.profileBG
     }

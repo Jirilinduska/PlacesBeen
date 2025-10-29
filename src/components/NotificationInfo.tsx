@@ -29,6 +29,9 @@ export const NotificationInfo = ({ imageUrl, username, notifType, createdAt, glo
             case "new_achievement":
                 value = "🎉 You achieved a new achievement!"
                 break;
+            case "tagged_in_post":
+                value = "tagged you in post"
+                break;
             
             default:
                 break;

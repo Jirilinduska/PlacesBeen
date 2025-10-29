@@ -53,12 +53,13 @@ export const CreatePostPlaceInfo = () => {
             />
         </Box>
 
-        <Box width={{ xs: 330, sm: 600 }} my={4}>
+        {/* <Box width={{ xs: 330, sm: 600 }} my={4}> */}
+        <Box width={{ xs: "100%", sm: 600 }} my={4}>
             <AppMap
                 center={[newPlaceData.lat, newPlaceData.lon]}
                 zoom={6}
                 pins={[[newPlaceData.lat, newPlaceData.lon]]}
-                height={isMobile ? "150px" : "300px"}
+                height={isMobile ? "200px" : "300px"}
             />
         </Box>
 

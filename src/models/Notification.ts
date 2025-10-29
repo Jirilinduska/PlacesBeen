@@ -8,7 +8,7 @@ const NotificationSchema = new Schema<INotification>({
     isAppNotification: { type: Boolean, default: false },
     notifType: { 
         type: String, 
-        enum: ["post_reaction", "post_deleted", "new_achievement", "global"], 
+        enum: ["post_reaction", "post_deleted", "new_achievement", "global", "tagged_in_post"], 
         required: true 
     },
     postID: { type: String, default: "" },

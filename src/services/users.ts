@@ -1,7 +1,7 @@
 import { Activity } from "@/models/Activity"
 import { UserMongo } from "@/models/UserMongo"
 import { deleteAllPostsService } from "./posts"
-import { clerkClient } from "@clerk/nextjs/server"
+import { auth, clerkClient } from "@clerk/nextjs/server"
 import { handleError } from "@/helpers/handleError"
 import { connectDB } from "@/lib/mongo"
 import { changeUsernameClerk, createWelcomeNotif } from "@/app/actions"
@@ -30,8 +30,40 @@ export async function getUserFromMongoService(userID: string) : Promise<GetUserF
             input: { userID }
         })
         return { success: false, errMsg }
-    }
-    
+    }  
+}
+
+export type GetLastTimeActiveServiceType =
+  | { success: true, lastTimeActive: Date  }
+  | { success: false, errMsg: string }
+
+export async function getLastTimeActiveService(userID: string) : Promise<GetLastTimeActiveServiceType> {
+    try {
+        await connectDB()
+        let user = await UserMongo.findOne({ userIDClerk: userID })
+        if(!user) {
+            throw new Error("User not found")
+        }
+        return { success: true, lastTimeActive: user.lastActive }
+    } catch (error: unknown) {
+        console.log(error)
+        return { success: false, errMsg: "Something went wrong" }
+    }  
+}
+export type UpdateLastTimeActiveServiceType =
+  | { success: true }
+  | { success: false, errMsg: string }
+
+export async function updateLastTimeActiveService() : Promise<UpdateLastTimeActiveServiceType> {
+    try {
+        const { userId } = await auth()
+        await connectDB()
+        await UserMongo.updateOne({ userIDClerk: userId }, { lastActive: new Date() })
+        return { success: true }
+    } catch (error: unknown) {
+        console.log(error)
+        return { success: false, errMsg: "Something went wrong" }
+    }  
 }
 
 export type UpdateProfileBgServiceType =
@@ -154,7 +186,7 @@ export async function completeProfileSignUpService(userID: string, username: str
         // Nemělo by nikdy nastat, že dokument už je v DB.
         const isAlreadyIn = await UserMongo.findOne({ userIDClerk: userID })
         if(!isAlreadyIn) {
-            await UserMongo.create({ profileBgImg: "", userIDClerk: userID, geogeoapifyPlaceIDs: [] })  
+            await UserMongo.create({ profileBgImg: "", userIDClerk: userID, geogeoapifyPlaceIDs: [], achievements: [], lastActive: new Date() })  
         }
 
         await createActivityService(userID, "sign_up")

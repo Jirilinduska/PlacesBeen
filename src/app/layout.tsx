@@ -1,19 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers"
 import { AppBar } from "@/components/AppBar"
 import TopLoader from "@/components/TopLoader"
 import { ModalCompleteProfile } from "@/components/ModalCompleteProfile"
+import { Baloo_2 } from "next/font/google"
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const baloo2 = Baloo_2({
+  weight: ["400", "700"],
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  variable: "--font-baloo2", 
 });
 
 export const metadata: Metadata = {
@@ -34,17 +30,15 @@ export default async function RootLayout({
 }>) {
 
   return (
-      <html lang="en">
-        <body
-          className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-        >
-          <Providers>
-            <AppBar />
-            <TopLoader />
-            {children}
-            <ModalCompleteProfile />
-          </Providers>
-        </body>
-      </html>
+    <html lang="en">
+      <body className={`${baloo2.variable} antialiased`}>
+        <Providers>
+          <AppBar />
+          <TopLoader />
+          {children}
+          <ModalCompleteProfile />
+        </Providers>
+      </body>
+    </html>
   );
 }

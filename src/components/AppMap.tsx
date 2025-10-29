@@ -54,29 +54,33 @@ export type AppMapProps = {
 const MapTileLayer = (mapType: MapIDType) => {
   let url = ""
   let attribution = ""
-  if(mapType === "default") {
+
+  if (mapType === "default") {
     url = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-    attribution='&copy; <a href="http://osm.org/copyright">OpenStreetMap</a>'
-  }
-  if(mapType === "lightmode") {
-    url="https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png"
-    attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors, Tiles style by Humanitarian OpenStreetMap Team hosted by OpenStreetMap France'
-  }
-  if(mapType === "darkmode") {
-    url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-    attribution='&copy; <a href="https://carto.com/">CARTO</a>' 
-  }
-  if(mapType === "minimalistic") {
-    url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-    attribution='&copy; <a href="https://carto.com/">CARTO</a>'
-  }
-  if(mapType === "satelite") {
-    url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
-    attribution='Tiles © Esri — Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community' 
+    attribution = '&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
   }
 
-  return <TileLayer url={url} attribution={attribution}
-/>
+  if (mapType === "lightmode") {
+    url = "https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png"
+    attribution = '&copy; <a href="https://www.openstreetmap.org/">OSM</a> & <a href="https://www.hotosm.org/">HOT</a>'
+  }
+
+  if (mapType === "darkmode") {
+    url = "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+    attribution = '&copy; <a href="https://carto.com/">CARTO</a>'
+  }
+
+  if (mapType === "minimalistic") {
+    url = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+    attribution = '&copy; <a href="https://carto.com/">CARTO</a>'
+  }
+
+  if (mapType === "satelite") {
+    url = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+    attribution = '&copy; <a href="https://www.esri.com/">Esri</a> & partners'
+  }
+
+  return <TileLayer url={url} attribution={attribution} />
 }
 
 

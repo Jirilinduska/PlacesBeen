@@ -3,7 +3,6 @@
 import { Dashboard } from "@mui/icons-material"
 import { BottomNavigation, BottomNavigationAction, Box, Typography } from "@mui/material"
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import { useRouter } from "next/navigation"
 import { useAuth } from "@clerk/nextjs"
 import { useIsMobile } from "@/hooks/useIsMobile"
 import DynamicFeedIcon from '@mui/icons-material/DynamicFeed';
@@ -15,7 +14,6 @@ import { DrawerCreatePost } from "./DrawerCreatePost"
 export const AppNavigation = () => {
 
     const { userId } = useAuth()
-    const router = useRouter()
     const isMobile = useIsMobile()
 
   return (
@@ -36,6 +34,9 @@ export const AppNavigation = () => {
 
         {isMobile && 
             <Box position="fixed" bottom={0} left={0} width="100%">
+
+
+
                 <BottomNavigation
                     showLabels
                     sx={{ bgcolor: "black" }}
@@ -44,30 +45,24 @@ export const AppNavigation = () => {
                         sx={{ color: "white" }}
                         label="Dashboard" 
                         icon={<Dashboard />} 
-                        onClick={() => router.push("/")}
+                        LinkComponent={Link}
+                        href="/"
                     />
-
-                    {/* <BottomNavigationAction 
-                        sx={{ color: "white" }}
-                        label="New post" 
-                        icon={<AddIcon />} 
-                        // onClick={() => setOpenDrawerAddPlace(true)}
-                    >
-                        <DrawerCreatePost />
-                    </BottomNavigationAction> */}
 
                     <BottomNavigationAction 
                         sx={{ color: "white" }}
                         label="Feed" 
                         icon={<DynamicFeedIcon />} 
-                        onClick={() => router.push("/feed")}
+                        LinkComponent={Link}
+                        href="/feed"
                     />
                     
                     <BottomNavigationAction 
                         sx={{ color: "white" }}
                         label="Profile" 
                         icon={<AccountCircleIcon />} 
-                        onClick={() => router.push(`/profile/${userId}`)}
+                        LinkComponent={Link}
+                        href={`/profile/${userId}`}
                     />
                 </BottomNavigation>
             </Box>

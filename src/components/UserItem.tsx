@@ -8,12 +8,13 @@ import { TimeAgo } from "./TimeAgo"
 import { IUserRoles } from "@/interfaces/interfaces"
 import BlockIcon from '@mui/icons-material/Block';
 import Link from "next/link"
+import { useEffect, useState } from "react"
+import { getLastTimeActive } from "@/app/actions"
 
 type Props = {
     username: string
     imgUrl: string
     userIDClerk: string
-    lastActiveAt: number | null
     showLastTimeActive?: boolean
     redirectTo: "profile" | "userinfo"
     userRole: IUserRoles | null
@@ -38,7 +39,19 @@ const adminIcon = (role: IUserRoles) => {
     }
 }
 
-export const UserItem = ({ username, imgUrl, userIDClerk, lastActiveAt, showLastTimeActive, redirectTo, userRole, locked } : Props) => {
+export const UserItem = ({ username, imgUrl, userIDClerk, showLastTimeActive, redirectTo, userRole, locked } : Props) => {
+
+    const [lastActive, setLastActive] = useState<Date | null>(null)
+
+    useEffect(() => {
+        const fetchData = async() => {
+            console.log("volam")
+            const result = await getLastTimeActive(userIDClerk)
+            console.log(result)
+            if(result.success) setLastActive(result.lastTimeActive)
+        }
+        fetchData()
+    }, [userIDClerk])
 
     const href =
         redirectTo === "profile" 
@@ -72,10 +85,10 @@ export const UserItem = ({ username, imgUrl, userIDClerk, lastActiveAt, showLast
         </Box>
         
         <Box display="flex" flexDirection={{ xs: "row", sm: "column" }} alignItems={{ xs: "center", sm: "flex-end" }} gap={{ xs: 2, sm: 0 }}>
-            {lastActiveAt && showLastTimeActive &&
+            {lastActive && showLastTimeActive &&
                 <Box mb={1} display="flex" alignItems="center" gap={0.5}>
                     <Typography fontSize={12}>Last active: </Typography>
-                    <TimeAgo date={new Date(lastActiveAt)}/>
+                    <TimeAgo date={lastActive}/>
                 </Box>
             }
             <Box display="flex" alignItems="center" gap={2}>

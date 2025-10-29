@@ -7,6 +7,7 @@ import { Post } from "@/models/Post"
 import { Reactions } from "@/models/Reactions"
 import { auth } from "@clerk/nextjs/server"
 import { deleteMultipleImagesFromCloudinaryService } from "./cloudinary"
+import { createNotificationService } from "./notifications"
 
 export type UpdatePostServiceType =
   | { success: true }
@@ -33,7 +34,13 @@ export async function updatePostService(newPost: IPost) {
             { new: true }
         )
         if (!result) {
-            throw new Error("Somethng went wrong")
+            throw new Error("Something went wrong")
+        }
+
+        if(result.taggedUsers.length > 0) {
+            for(const u of result.taggedUsers) {
+                await createNotificationService(u, "tagged_in_post", false, userId, result._id)
+            }
         }
 
         return { success: true } as const

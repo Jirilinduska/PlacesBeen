@@ -16,7 +16,8 @@ const UserMongoSchema = new Schema<IUserMongo>({
         }
       ],
       default: []
-    }
+    },
+    lastActive: { type: Date, default: Date.now },
   })
 
 export const UserMongo = models.UserMongo || model<IUserMongo>("UserMongo", UserMongoSchema)

@@ -2,7 +2,7 @@ import { deleteImageFromCloudinary } from "@/app/actions"
 import { handleError } from "@/helpers/handleError"
 import { ISearchClerkUsers, IUserRoles, MapIDType } from "@/interfaces/interfaces"
 import { getPublicIdFromUrl } from "@/lib/cloudinary"
-import { auth, clerkClient, getAuth } from "@clerk/nextjs/server"
+import { auth, clerkClient } from "@clerk/nextjs/server"
 import { createActivityService } from "./activities"
 
 export type GetUserFromClerkServiceType =
@@ -41,7 +41,7 @@ export type SearchUsersFromClerkServiceType =
   | { success: false, errMsg: string }
 
 
-export async function searchUsersFromClerkService(searchValue: string) : Promise<SearchUsersFromClerkServiceType> {
+export async function searchUsersFromClerkService(searchValue: string, excludeCurrentUser?: boolean, excludeUsers?: string[]) : Promise<SearchUsersFromClerkServiceType> {
     try {
         const client = await clerkClient()
         const usersListClerk = await client.users.getUserList()
@@ -52,10 +52,20 @@ export async function searchUsersFromClerkService(searchValue: string) : Promise
             return { success: true, users: [] }
         }
 
+        let currentUserId: string | null = null
+        if (excludeCurrentUser) {
+            const { userId } = await auth()
+            currentUserId = userId
+        }
+
         const filtered = usersList
             .filter(u =>
+                (!currentUserId || u.id !== currentUserId) &&
+                (!excludeUsers || !excludeUsers.includes(u.id)) &&
+                (
                 (u.username && u.username.toLowerCase().includes(value)) ||
                 (u.emailAddresses?.some(e => e.emailAddress.toLowerCase().includes(value)))
+                )
             )
             .map(u => ({
                 id: u.id,
@@ -133,12 +143,11 @@ export type ChangeUsernameClerkServiceType =
   | { success: false, errMsg: string }
 
 export async function changeUsernameClerkService(userId: string, newUsername: string) : Promise<ChangeUsernameClerkServiceType> {
-
     try {
         if(!newUsername) throw new Error("Username cannot be empty")
         if(newUsername.trim().length < 3) throw new Error("Username must be at least 3 characters long")
         if (!/^[a-zA-Z0-9._]+$/.test(newUsername)) throw new Error("Username may only contain letters, numbers, underscores, or periods")
-              
+        if(newUsername.trim().length > 30) throw new Error("Username cannot exceed 30 characters")  
         const client = await clerkClient()
         await client.users.updateUser(userId, {username: newUsername})
         return { success: true }   

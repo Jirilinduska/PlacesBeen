@@ -2,7 +2,7 @@
 
 import { CreatePostErrs, CreatePostStepsType, FormState, INewPlaceData } from "@/interfaces/interfaces"
 import dayjs, { Dayjs } from "dayjs"
-import { useSnackbar } from "notistack"
+import { useRouter } from "next/navigation"
 import React, { createContext, useContext, useState } from "react"
 
 type CreatePostContextType = {
@@ -37,7 +37,8 @@ const CreatePostContext = createContext<CreatePostContextType | null>(null)
 
 export const CreatePostProvider = ({ children }: { children: React.ReactNode }) => {
 
-    const { enqueueSnackbar } = useSnackbar()
+    const router = useRouter()
+
     const [loading, setLoading] = useState(false)
     const [open, setOpen] = useState(false)
     const [step, setStep] = useState<CreatePostStepsType>("trip_type")
@@ -168,9 +169,7 @@ export const CreatePostProvider = ({ children }: { children: React.ReactNode }) 
 
 
     const handleSubmit = async() => {
-        
         setLoading(true)
-
         try {
             const payload = {
                 ...newPlaceData,
@@ -183,27 +182,33 @@ export const CreatePostProvider = ({ children }: { children: React.ReactNode }) 
                 body: JSON.stringify(payload)
             })
 
+            if(res.ok) {
+                const data = await res.json()
+                if(newPlaceData.beenThere) {
+                    router.push(`/post/${data.postID}`)
+                }
+                setOpen(false)
+                setStep("trip_type")
+                setNewPlaceData({
+                    placeTitle: "",
+                    placeName: "",
+                    lat: 0,
+                    lon: 0,
+                    note: "",
+                    images: [],
+                    beenThere: true,
+                    country_code: "",
+                    county: "",
+                    municipality: "",
+                    isPublic: true,
+                    taggedUsers: []
+                })
+                setTripDate(dayjs())
+            }
+
             if(!res.ok) {
                 // TODO error!
             }
-            setOpen(false)
-            setStep("trip_type")
-            setNewPlaceData({
-                placeTitle: "",
-                placeName: "",
-                lat: 0,
-                lon: 0,
-                note: "",
-                images: [],
-                beenThere: true,
-                country_code: "",
-                county: "",
-                municipality: "",
-                isPublic: true,
-                taggedUsers: []
-              })
-              setTripDate(dayjs())
-              enqueueSnackbar("Post created", { variant: "success" })
         } catch (error) {
             console.error(error)
             setState(prev => ({ ...prev, errorMsg: "Error saving post" }))
@@ -247,6 +252,6 @@ export const CreatePostProvider = ({ children }: { children: React.ReactNode }) 
 
 export const useCreatePost = () => {
   const context = useContext(CreatePostContext)
-  if (!context) throw new Error("userCreatePostContext must be used inside NotificationProvider")
+  if (!context) throw new Error("userCreatePostContext must be used inside CreatePostProvider")
   return context
 }

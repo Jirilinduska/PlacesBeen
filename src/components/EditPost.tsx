@@ -14,6 +14,7 @@ import { SearchInput } from "./SearchInput"
 import { useRouter } from "next/navigation"
 import PublicIcon from '@mui/icons-material/Public';
 import LockIcon from '@mui/icons-material/Lock';
+import { TagUser } from "./TagUser"
 
 export const EditPost = ({ data } : { data: IPost }) => {
 
@@ -28,6 +29,15 @@ export const EditPost = ({ data } : { data: IPost }) => {
         error: "",
         errorMsg: ""
     })
+
+    const tagUser = (userID: string) => {
+        setPost((prev) => ({...prev, taggedUsers: [...prev.taggedUsers, userID]}))
+    }
+
+    const untagUser = (userID: string) => {
+        const newArr = post.taggedUsers.filter(x => x !== userID)
+        setPost((prev) => ({...prev, taggedUsers: newArr}))
+    }
 
     const handleSetCoords = (lat: string, lon: string, name: string, countryCode: string, municipality: string, county: string) => {
         setPost((prev) => (
@@ -247,6 +257,12 @@ export const EditPost = ({ data } : { data: IPost }) => {
             </Box>
 
             <Divider />
+
+            <TagUser 
+                addUser={tagUser} 
+                removeUser={untagUser} 
+                taggedUsers={post.taggedUsers} 
+            />
 
         </Box>
         

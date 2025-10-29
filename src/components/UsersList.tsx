@@ -120,7 +120,6 @@ export const UsersList = ({ initialUsers, inputUserIDClerk, inputUsername, showL
                     userRole={x.role}
                     locked={x.locked}
                     userIDClerk={x.id}
-                    lastActiveAt={x.lastActiveAt}
                 />
                 )
             })}

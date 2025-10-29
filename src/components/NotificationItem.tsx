@@ -35,10 +35,13 @@ export const NotificationItem = ({ data, onCloseDrawer }: Props) => {
       if(notif.notifType === "new_achievement")  {
         return `/profile/${userId}/achievements/${notif.achievementID}`
       }
+      if(notif.notifType === "tagged_in_post")  {
+        return `/post/${notif.postID}` 
+      }
       return null
     }
 
-    const isLink = notif.notifType === "new_achievement" || notif.notifType === "post_reaction" || notif.notifType === "global"
+    const isLink = notif.notifType === "new_achievement" || notif.notifType === "post_reaction" || notif.notifType === "global" || notif.notifType === "tagged_in_post"
     const href = handleHref()
 
     const handleMarkAsSeen = async () => {

@@ -6,6 +6,7 @@ import { Post } from "@/models/Post"
 import { Reactions } from "@/models/Reactions"
 import { UserMongo } from "@/models/UserMongo"
 import { handlePostsAchievementsService } from "@/services/achievements"
+import { createNotificationService } from "@/services/notifications"
 import { auth } from "@clerk/nextjs/server"
 import { FilterQuery } from "mongoose"
 import { NextRequest, NextResponse } from "next/server"
@@ -52,8 +53,14 @@ export async function POST(req: NextRequest) {
         await createActivity(userId, "upload_post", "", newPost._id)
 
         handlePostsAchievementsService(userId) // bez await 
+
+        if(newPost.taggedUsers.length > 0) {
+            for(const u of newPost.taggedUsers) {
+                await createNotificationService(u, "tagged_in_post", false, userId, newPost._id)
+            }
+        }
         
-        return NextResponse.json({ success: true }, { status: 201 })
+        return NextResponse.json({ success: true, postID: newPost._id }, { status: 201 })
 
     } catch (error: unknown) {
         handleError(error,{

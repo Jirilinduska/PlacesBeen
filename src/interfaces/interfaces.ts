@@ -95,6 +95,7 @@ export interface IUserMongo {
     profileBgImg: string
     geogeoapifyPlaceIDs: string[]
     achievements: IUserAchievement[]
+    lastActive: Date
 }
 
 export type ActitivyReason = 
@@ -294,7 +295,7 @@ export type PlaceWikiData = {
 
 export type MapIDType = "default" | "lightmode" | "darkmode" | "minimalistic" | "satelite"
 
-export type NotifType = "post_reaction" | "post_deleted" | "new_achievement" | "global"
+export type NotifType = "post_reaction" | "post_deleted" | "new_achievement" | "global" | "tagged_in_post"
 
 export type INotification = {
     _id?: string

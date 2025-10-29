@@ -24,7 +24,7 @@ export const TagUser = ({ addUser, taggedUsers, removeUser } : Props) => {
             setUsersArr([])
             return
         }
-        const result = await searchUsersFromClerk(value)
+        const result = await searchUsersFromClerk(value, true, taggedUsers)
         if(result.success) {
             setUsersArr(result.users)
         }
