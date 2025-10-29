@@ -17,11 +17,11 @@ export type GetUserFromMongoServiceType =
 export async function getUserFromMongoService(userID: string) : Promise<GetUserFromMongoServiceType> {
     try {
         await connectDB()
-        let user = await UserMongo.findOne({ userIDClerk: userID })
-        if(!user) {
-            await UserMongo.create({ userIDClerk: userID })
-        }
-        user = await UserMongo.findOne({ userIDClerk: userID })
+        const user = await UserMongo.findOneAndUpdate(
+            { userIDClerk: userID },
+            { $setOnInsert: { userIDClerk: userID } },
+            { upsert: true, new: true }
+        )
         return { success: true, profileBG: user.profileBgImg }
     } catch (error: unknown) {
         const { errMsg } = await handleError(error, {
@@ -40,7 +40,7 @@ export type GetLastTimeActiveServiceType =
 export async function getLastTimeActiveService(userID: string) : Promise<GetLastTimeActiveServiceType> {
     try {
         await connectDB()
-        let user = await UserMongo.findOne({ userIDClerk: userID })
+        const user = await UserMongo.findOne({ userIDClerk: userID })
         if(!user) {
             throw new Error("User not found")
         }
@@ -73,13 +73,11 @@ export type UpdateProfileBgServiceType =
 export async function updateProfileBgService(userID: string, imgUrl: string) : Promise<UpdateProfileBgServiceType> {
     try {
         await connectDB()
-        let user = await UserMongo.findOne({ userIDClerk: userID })
-        if(!user) {
-            await UserMongo.create({ userIDClerk: userID })
-            user = await UserMongo.findOne({ userIDClerk: userID })
-        }
-        user.profileBgImg = imgUrl
-        await user.save()
+        await UserMongo.findOneAndUpdate(
+            { userIDClerk: userID },
+            { $set: { profileBgImg: imgUrl }, $setOnInsert: { userIDClerk: userID, lastActive: new Date(), achievements: [], geogeoapifyPlaceIDs: [], profileBgImg: "" } },
+            { upsert: true, new: true }
+        )
         return { success: true }
     } catch (error: unknown) {
         const { errMsg } = await handleError(error, {
