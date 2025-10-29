@@ -75,7 +75,7 @@ export async function deletePostService(postID: string) : Promise<DeletePostServ
         }
 
         if(post.placeID) {
-            const user = await UserMongo.findById(post.userID)
+            const user = await UserMongo.findOne({ userIDClerk: post.userID })
             if(!user) throw new Error("User not found")
             const newArr = user.geogeoapifyPlaceIDs.filter((x: string) => x !== post.placeID)
             user.geogeoapifyPlaceIDs = newArr
