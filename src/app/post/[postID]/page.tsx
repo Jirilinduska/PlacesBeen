@@ -49,7 +49,7 @@ export default async function PostPage({ params } : Props) {
         _id: postDB._id.toString(),
     }
 
-    if(!post.beenThere) {
+    if(!post.beenThere && (userId !== post.userID)) {
         redirect(`/`)
     }
 
