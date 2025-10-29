@@ -139,12 +139,18 @@ export type DeleteNotifServiceType =
   | { success: false, errMsg: string }
 
 
-export async function deleteNotifService(notifID: string | null, userID: string | null) : Promise<DeleteNotifServiceType> {
+export async function deleteNotifService(notifID: string | null, userID: string | null, isGlobalNotif?: boolean) : Promise<DeleteNotifServiceType> {
 
     try {
         await connectDB()
 
-        if(notifID) await Notification.findByIdAndDelete(notifID)
+        if(isGlobalNotif && notifID) {
+            await GlobalNotification.findByIdAndDelete(notifID)
+        }
+
+        if(notifID && !isGlobalNotif) {
+            await Notification.findByIdAndDelete(notifID)
+        }
 
         if(userID) {
             await Notification.deleteMany({ userIDTo: userID })

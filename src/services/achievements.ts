@@ -71,6 +71,11 @@ export async function handlePostsAchievementsService(userID: string) : Promise<H
             await handleAchievement(userID, "want_visit_10")
         } 
 
+        // Tag a friend
+        if(posts.filter(x => x.taggedUsers.length > 0).length > 0) {
+            await handleAchievement(userID, "tag_user")
+        } 
+
         return { success: true }
     } catch (error: unknown) {
         await handleError(error,{
@@ -135,9 +140,9 @@ export async function createAchievementService() : Promise<CreateAchievementServ
     try {
         await connectDB()
 
-        const achCode: AchievementID = "visited_100"
-        const achTitle = "Globe Legend"
-        const achDescription = "Visit 100 places"
+        const achCode: AchievementID = "tag_user"
+        const achTitle = "Friendly Traveler"
+        const achDescription = "Visit place with your friend."
         const completedBy: string[] = []
 
         await Achievement.create({

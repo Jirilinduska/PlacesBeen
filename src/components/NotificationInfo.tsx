@@ -85,7 +85,11 @@ export const NotificationInfo = ({ imageUrl, username, notifType, createdAt, glo
 
                 <Box display="flex" alignItems="center" gap={0.25}>
                     {reactionType && getReactionIcon(reactionType, 12)}
-                    <Typography sx={{ color: "black" }} fontSize={14}>{handletext()}</Typography>
+                    <EllipsisText
+                        textValue={handletext()}
+                        fontSize={14}
+                        maxWidth={{ xs: 150, sm: 400 }}
+                    />
                 </Box>
             </Box>
             <Box sx={{ color: "black" }}>

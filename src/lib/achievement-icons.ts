@@ -9,4 +9,5 @@ export const achievementIcons: AchievementsIconsType = [
   { code: "want_visit_10", icon: "🗺️" },
   { code: "visited_50", icon: "✈️" },
   { code: "visited_100", icon: "🚀" },
+  { code: "tag_user", icon: "🤝" },
 ];

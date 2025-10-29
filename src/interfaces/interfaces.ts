@@ -339,7 +339,7 @@ export type CreatePostErrs = {
     images: boolean
 }
 
-export type AchievementID = "complete_profile" | "first_post" | "visited_10" | "visited_50" | "visited_100" | "want_visit_10" 
+export type AchievementID = "complete_profile" | "first_post" | "visited_10" | "visited_50" | "visited_100" | "want_visit_10" | "tag_user"
 
 export type IAchievement = {
     _id?: string

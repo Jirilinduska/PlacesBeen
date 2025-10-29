@@ -12,6 +12,12 @@ export default async function AchievementsLayout({ children } : { children: Reac
     await connectDB()
     const globalAchievements = await Achievement.find().lean<IAchievement[]>()
 
+    globalAchievements.sort((a, b) => {
+      const aCompleted = a.completedBy.includes(userId)
+      const bCompleted = b.completedBy.includes(userId)
+      return (aCompleted === bCompleted) ? 0 : aCompleted ? -1 : 1
+    })
+
   return (
     <Box display="flex" alignItems="center" justifyContent="center" flexDirection="column" color="black" p={2}>
 

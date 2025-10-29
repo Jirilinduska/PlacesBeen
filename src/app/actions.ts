@@ -309,7 +309,7 @@ export async function deleteNotification(notifID: string | null, userID: string 
 export async function deleteGlobalNotif(notifID: string) : Promise<DeleteNotifServiceType> {
     const { errorMsg, isAdmin } = await isAdminHelper(true) // SUB ADMIN
     if(!isAdmin) return { success: false, errMsg: errorMsg! }
-    return await deleteNotifService(notifID, null)
+    return await deleteNotifService(notifID, null, true)
 }
 
 export async function createWelcomeNotif(userID: string) : Promise<CreateWelcomeNotifServiceType> {
