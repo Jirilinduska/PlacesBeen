@@ -56,14 +56,18 @@ export const EditPost = ({ data } : { data: IPost }) => {
     const handleUpload = async(e: React.ChangeEvent<HTMLInputElement>) => {
         setState((prev) => ({...prev, loading: true}))
         const url = await uploadImage(e)
-        if(!url) return // TODO 
+        if(!url) {
+            enqueueSnackbar("Something went wrong", { variant: "error" })
+            setState((prev) => ({...prev, loading: false}))
+            return 
+        }
         setPost(prev => ({
             ...prev,
             images: [...prev.images, url]
         }))
         setState((prev) => ({...prev, loading: false}))
     }
-    
+
     const handleDeleteImage = async(imgUrl: string) => {
         setState((prev) => ({...prev, loading: true}))
         const res = await deleteImageFromCloudinary(imgUrl)

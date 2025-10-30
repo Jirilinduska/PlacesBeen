@@ -34,6 +34,7 @@ export const MarkPostAsVisited = ({ data } : { data: IPost }) => {
         const url = await uploadImage(e)
         if(!url) {
             enqueueSnackbar("Something went wrong", { variant: "error" })
+            setState((prev) => ({...prev, loading: false}))
             return 
         }
         setPost(prev => ({
