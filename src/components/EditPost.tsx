@@ -15,6 +15,7 @@ import { useRouter } from "next/navigation"
 import PublicIcon from '@mui/icons-material/Public';
 import LockIcon from '@mui/icons-material/Lock';
 import { TagUser } from "./TagUser"
+import { uploadImage } from "@/helpers/uploadImage"
 
 export const EditPost = ({ data } : { data: IPost }) => {
 
@@ -52,32 +53,17 @@ export const EditPost = ({ data } : { data: IPost }) => {
     }
     
 
-    const handleUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-        if (!e.target.files || e.target.files.length === 0) return
+    const handleUpload = async(e: React.ChangeEvent<HTMLInputElement>) => {
         setState((prev) => ({...prev, loading: true}))
-        const file = e.target.files[0]
-        const reader = new FileReader()
-        reader.readAsDataURL(file)
-        reader.onloadend = async () => {
-        const base64data = reader.result as string        
-        try {
-            const res = await fetch("/api/image", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ image: base64data })
-            })
-            const data = await res.json()
-            setPost(prev => ({
-                ...prev,
-                images: [...prev.images, data.url]
-            }))
-        } catch (err: unknown) {
-            console.log(err)
-        } finally {
-            setState((prev) => ({...prev, loading: false}))
-        }
-    }}
-
+        const url = await uploadImage(e)
+        if(!url) return // TODO 
+        setPost(prev => ({
+            ...prev,
+            images: [...prev.images, url]
+        }))
+        setState((prev) => ({...prev, loading: false}))
+    }
+    
     const handleDeleteImage = async(imgUrl: string) => {
         setState((prev) => ({...prev, loading: true}))
         const res = await deleteImageFromCloudinary(imgUrl)

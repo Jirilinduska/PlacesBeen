@@ -75,7 +75,7 @@ export const Post = ({ data, fullWidth, isPreview, imagesHeight } : Props) => {
             />
           </Box>
         </Box>
-        {userId && isContentMine(userId, data.userID) && 
+        {userId && isContentMine(userId, data.userID) && !isPreview && 
           <Box width={{ xs: "100%", sm: "auto" }} display="flex" alignItems="center" justifyContent={{ xs: "flex-end", sm: "start" }}>
             <ButtonMarkAsVisited 
               postCreatedBy={data.userID}

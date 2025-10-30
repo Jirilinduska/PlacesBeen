@@ -81,18 +81,12 @@ export default async function PostPage({ params } : Props) {
     }
 
   return (
-    <Box bgcolor="white" minHeight="100vh">
-
-        <Box py={10} px={{ xs: 2, md: 10, lg: 16 }} color="black">
-
-            <PostComponent
-                data={post}
-                fullWidth
-                imagesHeight="600px"
-            />
-
-        </Box>
-        
+    <Box bgcolor="white" minHeight="100vh" py={12} px={{ xs: 2, md: 10, lg: 16 }} color="black" display="flex" alignItems="center" justifyContent="center">
+        <PostComponent
+            data={post}
+            fullWidth
+            imagesHeight="600px"
+        />
     </Box>
   );
 }

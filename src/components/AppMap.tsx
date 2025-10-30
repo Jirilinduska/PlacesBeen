@@ -4,16 +4,14 @@ import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet"
 import L, { LatLngExpression } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { IPinsWithPopup, MapIDType } from "@/interfaces/interfaces"
-import { Box, Button, IconButton, Tooltip, Typography } from "@mui/material"
-import PlaceIcon from '@mui/icons-material/Place';
-import dayjs from "dayjs"
+import { Box, IconButton, Tooltip } from "@mui/material"
 import { useEffect, useState } from "react"
-import { DateRangeIcon } from "@mui/x-date-pickers"
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerShadow from "leaflet/dist/images/marker-shadow.png";
 import { useUser } from "@clerk/nextjs"
 import MapIcon from '@mui/icons-material/Map';
+import { MapPlacePopup } from "./MapPlacePopup"
 
 interface IconDefaultWithGetIconUrl extends L.Icon.Default {
   _getIconUrl?: () => string;
@@ -150,35 +148,14 @@ export const AppMap = ({ center, height, zoom, pins, pinsWithPopup, showSettings
           position={[x.lat, x.lon]}
           icon={x.beenThere ? iconBeedThere : iconWantVisit}
         >
-          <Popup maxHeight={300} minWidth={300}>
-            <Box display="flex" gap={2} alignItems="center">
-              <Box height="100%" width={100}>
-                <img
-                  alt={x.images[0] || "/images/fallback.png"}
-                  src={x.images.length > 0 ? x.images[0] : "/images/fallback.png"}
-                  className="w-full h-full"
-                />
-              </Box>
-              <Box>
-                <Typography fontWeight={600}>{x.placeTitle}</Typography>
-                <Typography>
-                  <PlaceIcon fontSize="small" /> {x.placeName}
-                </Typography>
-                <Typography>
-                  <DateRangeIcon fontSize="small" /> 
-                  {dayjs(new Date(x.tripDate)).format("DD.MM.YYYY")}
-                </Typography>
-                <Button
-                  size="small"
-                  href={`/post/${x._id}`}
-                  target="_blank"
-                  variant="outlined"
-                  fullWidth
-                >
-                  Go to post 
-                </Button>
-              </Box>
-            </Box>
+          <Popup maxWidth={250} minWidth={250}>
+            <MapPlacePopup 
+              beenThere={x.beenThere} 
+              placeName={x.placeName}
+              imageUrl={x.beenThere ? x.images[0] : null}
+              tripDate={x.tripDate}
+              postID={x._id}
+            />
           </Popup>
         </Marker>
       ))}
