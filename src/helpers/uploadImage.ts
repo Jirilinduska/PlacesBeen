@@ -2,6 +2,11 @@ export type UploadImageResult =
   | { success: true; url: string }
   | { success: false; errMsg: string }
 
+type ImageUploadResponse =
+  | { success: true; url: string }
+  | { success: false; errMsg: string }
+  | Record<string, unknown>
+
 export const uploadImage = async (
   e: React.ChangeEvent<HTMLInputElement>,
 ): Promise<UploadImageResult> => {
@@ -30,9 +35,9 @@ export const uploadImage = async (
     })
 
     // 🧤 Bezpečné čtení odpovědi (i když není JSON)
-    let data: any = null
+    let data: ImageUploadResponse | undefined
     try {
-      data = await res.json()
+      data = (await res.json()) as ImageUploadResponse
     } catch {
       const text = await res.text()
       return {
@@ -41,12 +46,15 @@ export const uploadImage = async (
       }
     }
 
-    if (res.ok && data?.url) {
-      return { success: true, url: data.url }
+    if (res.ok && data && "url" in data) {
+      return { success: true, url: data.url as string }
     } else {
       return {
         success: false,
-        errMsg: data?.errMsg || "Upload failed. Please try again.",
+        errMsg:
+          (data && "errMsg" in data && typeof data.errMsg === "string"
+            ? data.errMsg
+            : undefined) || "Upload failed. Please try again.",
       }
     }
   } catch (err) {
