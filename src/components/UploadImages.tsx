@@ -19,17 +19,16 @@ export const UploadImages = ({ imgArray, setNewPlace } : { imgArray: string[], s
 
     const handleUpload = async(e: React.ChangeEvent<HTMLInputElement>) => {
         setState((prev) => ({...prev, loading: true}))
-        const url = await uploadImage(e)
-        if(!url) {
-            enqueueSnackbar("Something went wrong", { variant: "error" })
-            setState((prev) => ({...prev, loading: false}))
-            return 
+        const result = await uploadImage(e)
+        if (result.success) {
+            setNewPlace(prev => ({
+              ...prev,
+              images: [...prev.images, result.url],
+            }))
+        } else {
+            enqueueSnackbar(result.errMsg, { variant: "error" })
         }
-        setNewPlace(prev => ({
-            ...prev,
-            images: [...prev.images, url]
-        }))
-        setState((prev) => ({...prev, loading: false}))
+        setState(prev => ({ ...prev, loading: false }))
     }
 
     const handleDelete = async(imgUrl: string) => {
