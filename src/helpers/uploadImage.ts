@@ -15,7 +15,6 @@ export const uploadImage = async (
   }
 
   const file = e.target.files[0]
-
   if (file.size > 5 * 1024 * 1024) {
     return { success: false, errMsg: "File is too large (max 5 MB)" }
   }
@@ -34,15 +33,17 @@ export const uploadImage = async (
       body: JSON.stringify({ image: base64data }),
     })
 
-    // 🧤 Bezpečné čtení odpovědi (i když není JSON)
-    let data: ImageUploadResponse | undefined
+    // ✅ Přečti celé tělo jako text jen jednou
+    const raw = await res.text()
+
+    let data: ImageUploadResponse | null = null
     try {
-      data = (await res.json()) as ImageUploadResponse
+      data = JSON.parse(raw)
     } catch {
-      const text = await res.text()
+      // Server vrátil nevalidní JSON
       return {
         success: false,
-        errMsg: text || "Server returned invalid response (maybe too large?)",
+        errMsg: raw || "Server returned invalid response (not JSON)",
       }
     }
 
