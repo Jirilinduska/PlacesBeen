@@ -32,7 +32,10 @@ export const MarkPostAsVisited = ({ data } : { data: IPost }) => {
     const handleUpload = async(e: React.ChangeEvent<HTMLInputElement>) => {
         setState((prev) => ({...prev, loading: true}))
         const url = await uploadImage(e)
-        if(!url) return // TODO 
+        if(!url) {
+            enqueueSnackbar("Something went wrong", { variant: "error" })
+            return 
+        }
         setPost(prev => ({
             ...prev,
             images: [...prev.images, url]

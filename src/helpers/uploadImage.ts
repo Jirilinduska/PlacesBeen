@@ -17,9 +17,13 @@ export const uploadImage = async (
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ image: base64data })
       })
+
+      if(res.ok) {
+        const data = await res.json()
+        return data.url 
+      }
   
-      const data = await res.json()
-      return data.url
+      return null
     } catch (err) {
       console.error("Upload failed:", err)
       return null
