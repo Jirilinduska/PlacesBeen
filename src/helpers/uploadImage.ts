@@ -11,6 +11,10 @@ export const uploadImage = async (
 
   const file = e.target.files[0]
 
+  if (file.size > 5 * 1024 * 1024) {
+    return { success: false, errMsg: "File is too large (max 5 MB)" }
+  }
+
   try {
     const base64data = await new Promise<string>((resolve, reject) => {
       const reader = new FileReader()
@@ -25,7 +29,17 @@ export const uploadImage = async (
       body: JSON.stringify({ image: base64data }),
     })
 
-    const data = await res.json()
+    // 🧤 Bezpečné čtení odpovědi (i když není JSON)
+    let data: any = null
+    try {
+      data = await res.json()
+    } catch {
+      const text = await res.text()
+      return {
+        success: false,
+        errMsg: text || "Server returned invalid response (maybe too large?)",
+      }
+    }
 
     if (res.ok && data?.url) {
       return { success: true, url: data.url }
@@ -40,7 +54,6 @@ export const uploadImage = async (
       err instanceof Error
         ? err.message
         : "Unexpected error while uploading image"
-
     return { success: false, errMsg: message }
   }
 }
