@@ -9,6 +9,7 @@ import { createActivityService } from "./activities"
 import { deleteNotifService } from "./notifications"
 import { deleteUsersAchievementService, handleAchievement } from "./achievements"
 import { Reactions } from "@/models/Reactions"
+import { Post } from "@/models/Post"
 
 export type GetUserFromMongoServiceType =
   | { success: true, profileBG: string  }
@@ -97,7 +98,7 @@ export async function deleteUserForoverService(clerkUserIdToDelete: string) : Pr
         const client = await clerkClient()
         const userClerk = await client.users.getUser(clerkUserIdToDelete)
         if(!userClerk) {
-            throw new Error("User not found in clerk database")
+            throw new Error(`User with ID ${clerkUserIdToDelete} not found in clerk database`)
         }
 
         if(!userClerk.publicMetadata.canBeDeleted) {
@@ -108,7 +109,7 @@ export async function deleteUserForoverService(clerkUserIdToDelete: string) : Pr
 
         const userMongo = await UserMongo.findOne({ userIDClerk: clerkUserIdToDelete })
         if(!userMongo) {
-            throw new Error("User not found in mongo database")
+            throw new Error(`User with ID ${clerkUserIdToDelete} not found in mongo database`)
         }
 
         // Smazání aktivit
@@ -123,7 +124,14 @@ export async function deleteUserForoverService(clerkUserIdToDelete: string) : Pr
         // Smazání achievements
         await deleteUsersAchievementService(clerkUserIdToDelete)
 
-        // Reports není potřeba mazat
+        // ? Reports není potřeba mazat
+
+        // Smazání označení (tagged)
+        const postsDB = await Post.find({taggedUsers: { $in: [clerkUserIdToDelete] }})
+        await Post.updateMany(
+            { taggedUsers: { $in: [clerkUserIdToDelete] } },
+            { $pull: { taggedUsers: clerkUserIdToDelete } }
+          )
 
         // Smazat reakce 
         await Reactions.updateMany({},
