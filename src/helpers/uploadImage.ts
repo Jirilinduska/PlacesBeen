@@ -2,11 +2,6 @@ export type UploadImageResult =
   | { success: true; url: string }
   | { success: false; errMsg: string }
 
-type ImageUploadResponse =
-  | { success: true; url: string }
-  | { success: false; errMsg: string }
-  | Record<string, unknown>
-
 export const uploadImage = async (
   e: React.ChangeEvent<HTMLInputElement>,
 ): Promise<UploadImageResult> => {
@@ -19,50 +14,30 @@ export const uploadImage = async (
     return { success: false, errMsg: "File is too large (max 5 MB)" }
   }
 
+  const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME!
+  const uploadPreset = "places_been_unsigned" 
+
   try {
-    const base64data = await new Promise<string>((resolve, reject) => {
-      const reader = new FileReader()
-      reader.readAsDataURL(file)
-      reader.onloadend = () => resolve(reader.result as string)
-      reader.onerror = reject
-    })
+    const formData = new FormData()
+    formData.append("file", file)
+    formData.append("upload_preset", uploadPreset)
+    formData.append("folder", "places_been")
 
-    const res = await fetch("/api/image", {
+    const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ image: base64data }),
+      body: formData,
     })
 
-    // ✅ Přečti celé tělo jako text jen jednou
-    const raw = await res.text()
+    const data = await res.json()
 
-    let data: ImageUploadResponse | null = null
-    try {
-      data = JSON.parse(raw)
-    } catch {
-      // Server vrátil nevalidní JSON
-      return {
-        success: false,
-        errMsg: raw || "Server returned invalid response (not JSON)",
-      }
-    }
-
-    if (res.ok && data && "url" in data) {
-      return { success: true, url: data.url as string }
+    if (res.ok && data.secure_url) {
+      return { success: true, url: data.secure_url }
     } else {
-      return {
-        success: false,
-        errMsg:
-          (data && "errMsg" in data && typeof data.errMsg === "string"
-            ? data.errMsg
-            : undefined) || "Upload failed. Please try again.",
-      }
+      return { success: false, errMsg: data.error?.message || "Upload failed" }
     }
   } catch (err) {
     const message =
-      err instanceof Error
-        ? err.message
-        : "Unexpected error while uploading image"
+      err instanceof Error ? err.message : "Unexpected error while uploading image"
     return { success: false, errMsg: message }
   }
 }
