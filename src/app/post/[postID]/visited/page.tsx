@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       const post = await Post.findById(decodedPostID).lean<IPost>()
 
     return {
-      title: `${post?.placeTitle} - mark as visited`,
+      title: `${post?.placeName} - mark as visited`,
     }
   } catch {
     return {

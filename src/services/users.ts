@@ -73,11 +73,9 @@ export type UpdateProfileBgServiceType =
 export async function updateProfileBgService(userID: string, imgUrl: string) : Promise<UpdateProfileBgServiceType> {
     try {
         await connectDB()
-        await UserMongo.findOneAndUpdate(
-            { userIDClerk: userID },
-            { $set: { profileBgImg: imgUrl }, $setOnInsert: { userIDClerk: userID, lastActive: new Date(), achievements: [], geogeoapifyPlaceIDs: [], profileBgImg: "" } },
-            { upsert: true, new: true }
-        )
+        const user = await UserMongo.findOne({ userIDClerk: userID })
+        user.profileBgImg = imgUrl
+        await user.save()
         return { success: true }
     } catch (error: unknown) {
         const { errMsg } = await handleError(error, {

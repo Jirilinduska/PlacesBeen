@@ -10,6 +10,11 @@ export const uploadImage = async (
   }
 
   const file = e.target.files[0]
+
+  if (!file.type.startsWith("image/")) {
+    return { success: false, errMsg: "Only image files are allowed (jpg, png, etc.)" }
+  }
+
   if (file.size > 5 * 1024 * 1024) {
     return { success: false, errMsg: "File is too large (max 5 MB)" }
   }

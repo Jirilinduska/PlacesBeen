@@ -3,6 +3,7 @@
 import { updateProfileBg } from '@/app/actions'
 import ImageIcon from '@mui/icons-material/Image';
 import { Box, Button, IconButton, Modal, Tooltip, Typography } from "@mui/material"
+import { useRouter } from 'next/navigation'
 import { useSnackbar } from 'notistack'
 import { useState } from 'react'
 
@@ -11,7 +12,7 @@ const style = {
     top: '50%',
     left: '50%',
     transform: 'translate(-50%, -50%)',
-    width: { xs: 400, sm: 600 },
+    width: { xs: "90%", sm: 500, md: 600 },
     bgcolor: 'background.paper',
     border: '2px solid #000',
     boxShadow: 24,
@@ -28,6 +29,7 @@ type Props = {
 export const ModalChangeProfileBg = ({ userId, bgImages, currentBG, handleSetCurrentBG } : Props) => {
 
     const { enqueueSnackbar } = useSnackbar()
+    const router = useRouter()
 
     const [state, setState] = useState({
         open: false,
@@ -47,6 +49,7 @@ export const ModalChangeProfileBg = ({ userId, bgImages, currentBG, handleSetCur
             enqueueSnackbar("Image updated", { variant: "success" })
             handleSetCurrentBG(state.isSelected)
             handleChange("open", false)
+            router.refresh()
         } else {
             enqueueSnackbar(result.errMsg, { variant: "error" })
         }
@@ -65,7 +68,7 @@ export const ModalChangeProfileBg = ({ userId, bgImages, currentBG, handleSetCur
             <Box sx={style}>
                 <Typography mb={4} fontWeight={600} color="black" textAlign="center">Change background</Typography>
 
-                <Box display="flex" alignItems="center" gap={2}>
+                <Box display="flex" alignItems="center" justifyContent="center" flexWrap="wrap" gap={{ xs: 0.5, sm: 2 }} width="100%" maxWidth={350} mx="auto">
                     {bgImages.map((x,i) => (
                         <Box 
                             width={100} 
