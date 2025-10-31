@@ -22,16 +22,13 @@ type Props = {
 export default async function ProfileStatsPage({ params } : Props) {
     dayjs.extend(relativeTime)
 
-    const { profileID } = await params
     const { userId } = await auth()
-
-    if(!userId) return notFound() // TODO 
-
-    if(profileID !== userId) return notFound() // TODO 
-
+    const { profileID } = await params
     const client = await clerkClient()
     const user = await client.users.getUser(profileID)
     if(!user) return notFound() // TODO 
+
+    const isProfileMine = profileID === userId
 
     await connectDB()
     const posts = await Post.find({ userID: profileID }).lean<IPost[]>()
@@ -78,7 +75,7 @@ export default async function ProfileStatsPage({ params } : Props) {
               icon={<EmojiEventsIcon />}
               mainTitle={achievementsCompletedCount.toString()}
               subTitle="Achievements"
-              href={`/profile/${profileID}/achievements`}
+              href={isProfileMine ? `/profile/${profileID}/achievements` : undefined}
               color="lime"
             />
           </Box>

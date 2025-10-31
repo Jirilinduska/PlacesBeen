@@ -23,9 +23,11 @@ export const BrowseSearchInput = ({ countryCode, onSelect, loading }: Props) => 
 
   const fetchPlaces = async (search: string) => {
     if (!search) return
+    const trimmedSearch = search.trim()
+    if (!trimmedSearch) return;
     try {
       const res = await fetch(
-        `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&q=${encodeURIComponent(search)}&countrycodes=${countryCode}`,
+        `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&q=${encodeURIComponent(trimmedSearch)}&countrycodes=${countryCode}`,
         {
           headers: {
             "User-Agent": "places-been-app/1.0 (your@email.com)", // TODO 
