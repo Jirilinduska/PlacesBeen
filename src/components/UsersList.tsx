@@ -1,7 +1,7 @@
 "use client";
 
 import { ISearchClerkUsers } from "@/interfaces/interfaces"
-import { Box, Button, TextField } from "@mui/material"
+import { Box, Button, TextField, Typography } from "@mui/material"
 import { useState } from "react"
 import { UserItem } from "./UserItem"
 import { getClerkUsers, getUserFromClerk, searchUsersFromClerk } from "@/app/actions"
@@ -20,6 +20,7 @@ export const UsersList = ({ initialUsers, inputUserIDClerk, inputUsername, showL
     const [skip, setSkip] = useState(initialUsers.length)
     const [loading, setLoading] = useState(false)
     const [noMore, setNoMore] = useState(false)
+    const [errMsg, setErrMsg] = useState("")
 
     const [search, setSearch] = useState({
         inputUserIDClerk: "",
@@ -52,7 +53,10 @@ export const UsersList = ({ initialUsers, inputUserIDClerk, inputUsername, showL
                 role: result.role, 
                 username: result.username
             }])
-        }
+        } else {
+            setErrMsg(result.errMsg)
+            setUsersArr([])
+        } 
     }
 
     const handleShowMore = async() => {
@@ -109,6 +113,8 @@ export const UsersList = ({ initialUsers, inputUserIDClerk, inputUsername, showL
         </Box>
 
         <Box>
+            {errMsg && <Typography color="error" textAlign="center" fontWeight={600}>{errMsg}</Typography>}
+
             {usersArr.map(x => {
                 return (
                 <UserItem
@@ -125,15 +131,17 @@ export const UsersList = ({ initialUsers, inputUserIDClerk, inputUsername, showL
             })}
         </Box>
 
-        <Button
-            variant="contained"
-            onClick={handleShowMore}
-            disabled={noMore}
-            loading={loading}
-            sx={{ mt: 2 }}
-        >
-            {loading ? "Loading..." : "Show more"}
-        </Button>
+        {!errMsg && 
+            <Button
+                variant="contained"
+                onClick={handleShowMore}
+                disabled={noMore}
+                loading={loading}
+                sx={{ mt: 2 }}
+            >
+                {loading ? "Loading..." : "Show more"}
+            </Button>
+        }
 
     </Box>
   );

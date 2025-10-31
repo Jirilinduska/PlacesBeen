@@ -15,6 +15,8 @@ export async function getUserFromClerkService(userID: string) : Promise<GetUserF
         const client = await clerkClient()
         const user = await client.users.getUser(userID)
 
+        if(!user) return { success: false, errMsg: "User not found" }
+
         return { 
             success: true, 
             imageUrl: user.imageUrl || "", 
@@ -26,14 +28,23 @@ export async function getUserFromClerkService(userID: string) : Promise<GetUserF
         }
 
 
-    } catch (error) {
-        const { errMsg } = await handleError(error, {
-            action: "Get user from clerk",        
-            component: "getUserFromClerkService()",
-            input: { userID }
+    } catch (err: unknown) {
+        if (
+          typeof err === "object" &&
+          err !== null &&
+          "status" in err &&
+          (err as { status: number }).status === 404
+        ) {
+          return { success: false, errMsg: "User not found" }
+        }
+    
+        const { errMsg } = await handleError(err, {
+          action: "Get user from clerk",
+          component: "getUserFromClerkService()",
+          input: { userID },
         })
         return { success: false, errMsg }
-    }
+      }
 }
 
 export type SearchUsersFromClerkServiceType =
