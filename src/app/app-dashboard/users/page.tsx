@@ -7,6 +7,7 @@ import { Box } from "@mui/material"
 import { Metadata } from "next"
 import GroupIcon from '@mui/icons-material/Group';
 import BreadcrumbsAdminPanel from "@/components/BreadcrumbsAdminPanel"
+import { ButtonCreateUser } from "@/components/ButtonCreateUser"
 
 export const metadata: Metadata = {
   title: "Users"
@@ -35,13 +36,14 @@ export default async function AppDashboardUsersPage() {
     <AppDashboardWrapper>
         <BreadcrumbsAdminPanel />
 
-        <Box my={2} display="flex" alignItems="center" gap={2} flexWrap="wrap">
+        <Box my={2} display="flex" alignItems={{ xs: "start", sm: "center" }} gap={{ xs: 4, sm: 0 }} justifyContent="space-between" flexDirection={{ xs: "column", sm: "row" }}>
           <StatsItem
             color="blue"
             subTitle="Users"
             mainTitle={usersCount.toString()}
             icon={<GroupIcon/>}
           />
+          <ButtonCreateUser />
         </Box>
 
         <UsersList 

@@ -101,7 +101,7 @@ export async function deleteUserForoverService(clerkUserIdToDelete: string) : Pr
             throw new Error(`User with ID ${clerkUserIdToDelete} not found in clerk database`)
         }
 
-        if(!userClerk.publicMetadata.canBeDeleted) {
+        if(userClerk.publicMetadata.canBeDeleted === false) {
             return { success: false, errMsg: "This account cannot be deleted" }
         }
 
@@ -127,7 +127,6 @@ export async function deleteUserForoverService(clerkUserIdToDelete: string) : Pr
         // ? Reports není potřeba mazat
 
         // Smazání označení (tagged)
-        const postsDB = await Post.find({taggedUsers: { $in: [clerkUserIdToDelete] }})
         await Post.updateMany(
             { taggedUsers: { $in: [clerkUserIdToDelete] } },
             { $pull: { taggedUsers: clerkUserIdToDelete } }

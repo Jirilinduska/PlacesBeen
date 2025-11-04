@@ -4,6 +4,7 @@ import { ISearchClerkUsers, IUserRoles, MapIDType } from "@/interfaces/interface
 import { getPublicIdFromUrl } from "@/lib/cloudinary"
 import { auth, clerkClient } from "@clerk/nextjs/server"
 import { createActivityService } from "./activities"
+import { UserMongo } from "@/models/UserMongo"
 
 export type GetUserFromClerkServiceType =
   | { success: true, username: string, imageUrl: string, id: string, locked: boolean, role: IUserRoles | null, lastActiveAt: number | null }
@@ -155,10 +156,11 @@ export type ChangeUsernameClerkServiceType =
 
 export async function changeUsernameClerkService(userId: string, newUsername: string) : Promise<ChangeUsernameClerkServiceType> {
     try {
-        if(!newUsername) throw new Error("Username cannot be empty")
-        if(newUsername.trim().length < 3) throw new Error("Username must be at least 3 characters long")
-        if (!/^[a-zA-Z0-9._]+$/.test(newUsername)) throw new Error("Username may only contain letters, numbers, underscores, or periods")
-        if(newUsername.trim().length > 30) throw new Error("Username cannot exceed 30 characters")  
+        if(!newUsername) return { success: false, errMsg: "Username cannot be empty" }
+        if(newUsername.trim().length < 3) return { success: false, errMsg: "Username must be at least 3 characters long" }
+        if(newUsername.trim().length < 3) return { success: false, errMsg: "Username must be at least 3 characters long" }
+        if (!/^[a-zA-Z0-9._]+$/.test(newUsername)) return { success: false, errMsg: "Username may only contain letters, numbers, underscores, or periods" }
+        if(newUsername.trim().length > 30) return { success: false, errMsg: "Username cannot exceed 30 characters" } 
         const client = await clerkClient()
         await client.users.updateUser(userId, {username: newUsername})
         return { success: true }   
@@ -310,4 +312,57 @@ export async function setMapIDService(mapID: MapIDType) : Promise<SetMapIDServic
         })
         return { success: false, errMsg: errMsg }
     }
+}
+
+export type CreateUserByAdminServiceType =
+  | { success: true }
+  | { success: false, errMsg: string }
+
+export async function createUserByAdminService(username: string, emailAddress: string, password: string, firstName?: string, lastName?: string) : Promise<CreateUserByAdminServiceType> {
+
+    if(!username) return { success: false, errMsg: "Please enter username" }
+    if(username.trim().length < 3) return { success: false, errMsg: "Username must be at least 3 characters long" }
+    if(username.trim().length < 3) return { success: false, errMsg: "Username must be at least 3 characters long" }
+    if (!/^[a-zA-Z0-9._]+$/.test(username)) return { success: false, errMsg: "Username may only contain letters, numbers, underscores, or periods" }
+    if(username.trim().length > 30) return { success: false, errMsg: "Username cannot exceed 30 characters" } 
+    if(!emailAddress) return { success: false, errMsg: "Please enter email adress" }
+    if(!password) return { success: false, errMsg: "Please enter password" }
+    if(password.length < 8) return { success: false, errMsg: "Password must be at least 8 characters long" }
+    if(!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>]).{8,}$/.test(password)) {
+        return { success: false, errMsg: "Password must be at least 8 characters long and include uppercase, lowercase, number and special character" }
+    }
+    
+    try {
+        const client = await clerkClient()
+
+        const existing = await client.users.getUserList({ emailAddress: [emailAddress] });
+        if (existing.data.length > 0) {
+          return { success: false, errMsg: "This email is already registered" }
+        }
+
+        const newUser = await client.users.createUser({ 
+            username: username.toLowerCase().trim(),
+            emailAddress: [emailAddress.trim()],
+            password,
+            firstName,
+            lastName
+        })
+
+        await UserMongo.create({ 
+            profileBgImg: "",
+            userIDClerk: newUser.id,
+            geogeoapifyPlaceIDs: [],
+            achievements: []
+        })
+
+        return { success: true }
+    } catch (error: unknown) {
+        console.log(error)
+        const { errMsg } = await handleError(error, {
+            action: "Create user by admin",
+            component: "createUserByAdminService()",
+            input: { username, emailAddress, password, firstName, lastName }
+        })
+        return { success: false, errMsg }
+    }  
 }
