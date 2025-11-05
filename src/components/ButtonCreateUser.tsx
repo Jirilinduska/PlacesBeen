@@ -1,7 +1,7 @@
 "use client";
 
 import { createUserByAdmin } from "@/app/actions"
-import { Box, Button, Modal, TextField, Typography } from "@mui/material"
+import { Box, Button, Checkbox, FormControlLabel, Modal, TextField, Typography } from "@mui/material"
 import { useRouter } from "next/navigation"
 import { useSnackbar } from "notistack"
 import { useState } from "react"
@@ -27,13 +27,18 @@ export const ButtonCreateUser = () => {
 
     const [open, setOpen] = useState(false)
     const [loading, setLoading] = useState(false)
+    const [canBeDeleted, setCanBeDeleted] = useState(true)
     const [newUser, setNewUser] = useState({
         username: "",
         emailAdress: "",
         password: "",
         firstName: "",
-        lastName: ""
+        lastName: "",
     })
+
+    const handleChangeChecked = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setCanBeDeleted(event.target.checked);
+    }
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target
@@ -43,10 +48,11 @@ export const ButtonCreateUser = () => {
 
     const handleSubmit = async() => {
         setLoading(true)
-        const result = await createUserByAdmin(newUser.username, newUser.emailAdress, newUser.password, newUser.firstName, newUser.lastName)
+        const result = await createUserByAdmin(newUser.username, newUser.emailAdress, newUser.password, canBeDeleted ,newUser.firstName, newUser.lastName)
         if(result.success) {
             enqueueSnackbar(`User "${newUser.username}" created`, { variant: "success" })
             setNewUser({ username: "", emailAdress: "", password: "", firstName: "", lastName: "" })
+            setCanBeDeleted(true    )
             router.refresh()
             setOpen(false)
         } else {
@@ -125,6 +131,17 @@ export const ButtonCreateUser = () => {
                     />
                 </Box>
 
+                <FormControlLabel
+                    control={
+                        <Checkbox
+                        checked={canBeDeleted}
+                        onChange={handleChangeChecked}
+                        />
+                    }
+                    label="Deletable"
+                    sx={{ color: "black" }}
+                />
+
                 <Button
                     variant="contained"
                     color="success"
@@ -132,6 +149,7 @@ export const ButtonCreateUser = () => {
                     size="small"
                     onClick={handleSubmit}
                     loading={loading}
+                    sx={{ display: "block", mt: 2 }}
                 >
                     Create User
                 </Button>

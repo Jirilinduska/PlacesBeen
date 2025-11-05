@@ -8,7 +8,6 @@ import { DashboardValues, IDashboardData, IPinsWithPopup } from "@/interfaces/in
 import dynamic from "next/dynamic"
 import type { AppMapProps } from "./AppMap"
 import { DashboardPlaces } from "./DashboardPlaces"
-import { useUser } from "@clerk/nextjs"
 import { useIsMobile } from "@/hooks/useIsMobile"
 const AppMap = dynamic<AppMapProps>(
     () => import("./AppMap").then((mod) => mod.AppMap),
@@ -24,7 +23,6 @@ type DashboardState = {
 
 export const Dashboard = () => {
 
-    const { user } = useUser()
     const isMobile = useIsMobile()
 
     const [state, setState] = useState<DashboardState>({

@@ -74,10 +74,10 @@ export async function searchUsersFromClerk(value: string, excludeCurrentUser?: b
     return await searchUsersFromClerkService(value, excludeCurrentUser, excludeUsers)
 }
 
-export async function createUserByAdmin(username: string, emailAddress: string, password: string, firstName?: string, lastName?: string) : Promise<CreateUserByAdminServiceType> {
+export async function createUserByAdmin(username: string, emailAddress: string, password: string, canBeDeleted: boolean, firstName?: string, lastName?: string) : Promise<CreateUserByAdminServiceType> {
     const { errorMsg, isAdmin } = await isAdminHelper(true) // SUB ADMIN
     if(!isAdmin) return { success: false, errMsg: errorMsg! }
-    return createUserByAdminService(username, emailAddress, password, firstName, lastName)
+    return createUserByAdminService(username, emailAddress, password, canBeDeleted, firstName, lastName)
 }
 
 // ========== CLOUDINARY ==========

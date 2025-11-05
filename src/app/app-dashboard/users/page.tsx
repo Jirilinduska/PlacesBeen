@@ -1,7 +1,7 @@
 import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
 import { StatsItem } from "@/components/StatsItem"
 import { UsersList } from "@/components/UsersList"
-import { IClerkUser, ISearchClerkUsers, IUserRoles } from "@/interfaces/interfaces"
+import { ISearchClerkUsers, IUserRoles } from "@/interfaces/interfaces"
 import { clerkClient } from "@clerk/nextjs/server"
 import { Box } from "@mui/material"
 import { Metadata } from "next"

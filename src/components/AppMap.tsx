@@ -13,6 +13,24 @@ import { useUser } from "@clerk/nextjs"
 import MapIcon from '@mui/icons-material/Map';
 import { MapPlacePopup } from "./MapPlacePopup"
 
+const adjustDuplicatePins = (pins: IPinsWithPopup[] | undefined) => {
+  if (!pins) return []
+  const result: IPinsWithPopup[] = []
+  const gridOffset = 0.00036 // 40 metrů offset
+  pins.forEach((p, index) => {
+    const angle = (index * 45) % 360
+    const offsetLat = gridOffset * Math.cos((angle * Math.PI) / 180)
+    const offsetLon = gridOffset * Math.sin((angle * Math.PI) / 180)
+    result.push({
+      ...p,
+      lat: Number((p.lat + offsetLat).toFixed(6)),
+      lon: Number((p.lon + offsetLon).toFixed(6)),
+    })
+  })
+  return result
+}
+
+
 interface IconDefaultWithGetIconUrl extends L.Icon.Default {
   _getIconUrl?: () => string;
 }
@@ -95,11 +113,12 @@ export const AppMap = ({ center, height, zoom, pins, pinsWithPopup, showSettings
   const { user } = useUser()
   const [mapStyle, setMapStyle] = useState<MapIDType | "">("")
 
-
   useEffect(() => {
     if(!user) return
     setMapStyle((user.publicMetadata.mapID as MapIDType) || "default")
   }, [user])
+
+  const adjustted = adjustDuplicatePins(pinsWithPopup)
 
   if(mapStyle) return (
     <MapContainer
@@ -142,9 +161,9 @@ export const AppMap = ({ center, height, zoom, pins, pinsWithPopup, showSettings
         <Marker key={i} position={[lat, lon]} icon={iconBeedThere}></Marker>
       ))}
 
-      {pinsWithPopup && pinsWithPopup.map((x) => (
+      {adjustted && adjustted.map((x, i) => (
         <Marker
-          key={x._id}
+        key={`${x._id}_${i}`}
           position={[x.lat, x.lon]}
           icon={x.beenThere ? iconBeedThere : iconWantVisit}
         >

@@ -34,6 +34,7 @@ export async function POST(req: NextRequest) {
         
     try {
         await connectDB()
+
         const newPost = await Post.create({
             ...body,
             tripDate,

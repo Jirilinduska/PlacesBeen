@@ -318,7 +318,7 @@ export type CreateUserByAdminServiceType =
   | { success: true }
   | { success: false, errMsg: string }
 
-export async function createUserByAdminService(username: string, emailAddress: string, password: string, firstName?: string, lastName?: string) : Promise<CreateUserByAdminServiceType> {
+export async function createUserByAdminService(username: string, emailAddress: string, password: string, canBeDeleted: boolean, firstName?: string, lastName?: string) : Promise<CreateUserByAdminServiceType> {
 
     if(!username) return { success: false, errMsg: "Please enter username" }
     if(username.trim().length < 3) return { success: false, errMsg: "Username must be at least 3 characters long" }
@@ -347,6 +347,14 @@ export async function createUserByAdminService(username: string, emailAddress: s
             firstName,
             lastName
         })
+
+        await client.users.updateUser(newUser.id, {
+            publicMetadata: {
+              role: "user",
+              mapID: "default",
+              canBeDeleted
+            },
+          })
 
         await UserMongo.create({ 
             profileBgImg: "",
