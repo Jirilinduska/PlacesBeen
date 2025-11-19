@@ -15,17 +15,6 @@ import { DeletePostServiceType, ToggleSavePostByUserServiceType, UpdatePostServi
 import { CreateReportServiceType, DeleteSolvedReportsServiceType, GetReportsServiceType, ResolveReportServiceType, createReportService, deleteSolvedReportsService, getReportsService, resolveReportService } from "@/services/reports"
 import { CompleteProfileSignUpServiceType, DeleteUserForoverServiceType, GetLastTimeActiveServiceType, GetUserFromMongoServiceType, UpdateProfileBgServiceType, completeProfileSignUpService, deleteUserForoverService, getLastTimeActiveService, getUserFromMongoService, updateLastTimeActiveService, updateProfileBgService } from "@/services/users"
 
-// TODO - test action
-// export async function justTestAction() {
-//     try {
-//       await connectDB()
-//       await Post.updateMany({}, { $set: { placID: ""} })
-//       await UserMongo.updateMany({}, { $set: { geogeoapifyPlaceIDs: [] } })
-//       console.log("✅ Updated all posts: removed 'stars' and added 'savedBy'")
-//     } catch (error) {
-//       console.error("❌ Error while updating posts:", error)
-//     }
-// }
 
 // ========== CLERK ==========
 export async function getUserFromClerk(userID: string) : Promise<GetUserFromClerkServiceType> {
@@ -77,6 +66,7 @@ export async function searchUsersFromClerk(value: string, excludeCurrentUser?: b
 export async function createUserByAdmin(username: string, emailAddress: string, password: string, canBeDeleted: boolean, firstName?: string, lastName?: string) : Promise<CreateUserByAdminServiceType> {
     const { errorMsg, isAdmin } = await isAdminHelper(true) // SUB ADMIN
     if(!isAdmin) return { success: false, errMsg: errorMsg! }
+    updateLastTimeActiveService()
     return createUserByAdminService(username, emailAddress, password, canBeDeleted, firstName, lastName)
 }
 
@@ -248,7 +238,6 @@ export async function getAppDashobardData() : Promise<GetAppDashobardDataService
     updateLastTimeActiveService()
     return await getAppDashobardDataService()
 }
-
 
 
 // ========== ADMIN TASKS ==========

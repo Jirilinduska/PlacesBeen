@@ -16,7 +16,6 @@ export const metadata: Metadata = {
 
 export default async function AchievementsPage() {
 
-  // TODO - helper
     const client = await clerkClient()
     const usersCount = await client.users.getCount()
     await connectDB()

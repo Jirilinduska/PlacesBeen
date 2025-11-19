@@ -1,5 +1,5 @@
 
-import { notFound, redirect } from "next/navigation"
+import { notFound } from "next/navigation"
 import { Box } from "@mui/material"
 import AppDashboardNav from "@/components/AppDashboardNav"
 import { isAdminHelper } from "@/helpers/isAdmin"

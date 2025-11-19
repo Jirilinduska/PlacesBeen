@@ -1,4 +1,4 @@
-import { Box, Button, Typography } from "@mui/material"
+import { Box, Typography } from "@mui/material"
 import PlaceIcon from '@mui/icons-material/Place';
 import { TripDate } from "./TripDate"
 import { ButtonOpenInNewTab } from "./ButtonOpenInNewTab"
@@ -16,7 +16,7 @@ type Props = {
 
 export const MapPlacePopup = ({ beenThere, placeName, imageUrl, tripDate, postID } : Props) => {
 
-  const { userId } = useAuth() // TODO nebude zlobit?
+  const { userId } = useAuth()
 
     if(!beenThere && userId) {
         return (

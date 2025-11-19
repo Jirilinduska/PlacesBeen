@@ -73,7 +73,7 @@ export const BrowsePlaceItem = ({ placeID, name, country_code, lat, lon, city, w
     const createWantVisitPost = async() => {
         const payload = {
             placeTitle: name,
-            placeName: name, // todo  name x city
+            placeName: name,
             lat,
             lon,
             note: "",
@@ -83,7 +83,7 @@ export const BrowsePlaceItem = ({ placeID, name, country_code, lat, lon, city, w
             county: "",
             municipality: "",
             isPublic: true,
-            placeID // TODO - přidat savedBy[] atd?
+            placeID 
         }
         setItemLoading(true)
         try {
@@ -92,10 +92,6 @@ export const BrowsePlaceItem = ({ placeID, name, country_code, lat, lon, city, w
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(payload)
             })
-
-            if(!res.ok) {
-                // TODO error!
-            }
 
             setWantsVisitItem(true)
         } catch (error) {

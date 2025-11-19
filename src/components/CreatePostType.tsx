@@ -1,7 +1,7 @@
 "use client";
 
 import { useCreatePost } from "@/context/useCreatePostContext"
-import { Button, Chip, Typography } from "@mui/material"
+import { Button, Chip } from "@mui/material"
 import { CreatePostErrMsg } from "./CreatePostErrMsg"
 
 export const CreatePostType = () => {

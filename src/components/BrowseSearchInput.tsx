@@ -30,7 +30,7 @@ export const BrowseSearchInput = ({ countryCode, onSelect, loading }: Props) => 
         `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&q=${encodeURIComponent(trimmedSearch)}&countrycodes=${countryCode}`,
         {
           headers: {
-            "User-Agent": "places-been-app/1.0 (your@email.com)", // TODO 
+            "User-Agent": "places-been-app/1.0 my@email.com",
           },
         }
       )

@@ -1,8 +1,6 @@
 import { Box } from "@mui/material"
 import { NotFound } from "@/components/NotFound"
 
-// TODO - Opravit
-
 export default function ProfileNotFound() {
 
     return (

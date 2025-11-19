@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Box, Drawer, IconButton, Tooltip, Typography } from "@mui/material"
+import { Box, Button, Drawer, IconButton, Tooltip, Typography } from "@mui/material"
 import AddIcon from '@mui/icons-material/Add'
 import StepperCreatePost from "./StepperCreatePost"
 import { useCreatePost } from "@/context/useCreatePostContext"
@@ -19,10 +19,19 @@ export const DrawerCreatePost = () => {
 
   return (
     <>
-        <IconButton className="flex flex-col items-center gap-1 cursor-pointer" onClick={toggleOpen} >
-            <AddIcon sx={{ color: "white" }} />
-            <Typography sx={{ color: "white" }} fontSize="12px">New trip</Typography>
-        </IconButton>
+        <Button
+            variant="contained"
+            startIcon={<AddIcon />}
+            onClick={toggleOpen}
+            sx={{
+                borderRadius: "20px",
+                textTransform: "none",
+                fontWeight: 600,
+                padding: "6px 14px",
+            }}
+        >
+            New Trip
+        </Button>
 
         <Drawer anchor="right" open={open} onClose={toggleOpen}>
 

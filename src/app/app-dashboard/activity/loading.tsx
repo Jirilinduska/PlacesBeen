@@ -1,5 +1,5 @@
 import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
-import { Box, Skeleton, Typography } from "@mui/material"
+import { Box, Skeleton } from "@mui/material"
 
 export default async function AppDashboardActivityPageLoading() {
 

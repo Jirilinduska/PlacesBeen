@@ -40,7 +40,6 @@ export async function fetchWikipediaImageService(wikipedia: string): Promise<Fet
         return { success: false }
       }
       
-      // TODO 
     } catch (err) {
       console.error("Wikipedia image fetch error:", err);
       return { success: false, errMsg: "Failed to fetch from Wikipedia API" };

@@ -133,14 +133,14 @@ export const DrawerUserMenu = ({ open, onClose } : Props) => {
 
             {/* ADMIN BUTTON */}
             {admin && (
-                <Link 
-                    href="/app-dashboard"
-                    onClick={onClose}
-                    className="flex items-center gap-3 p-2 cursor-pointer text-white hover:bg-gray-600 hover:rounded-lg"
-                >
-                    <DashboardIcon />
-                    <Typography fontWeight={500}>App Dashboard</Typography>
-                </Link>
+                    <Link 
+                        href="/app-dashboard"
+                        onClick={onClose}
+                        className="flex items-center gap-3 p-2 cursor-pointer text-white hover:bg-gray-600 hover:rounded-lg"
+                    >
+                        <DashboardIcon />
+                        <Typography fontWeight={500}>App Dashboard</Typography>
+                    </Link>
             )}
 
             <Link 

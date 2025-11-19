@@ -1,6 +1,6 @@
 import { AppDashboardWrapper } from "@/components/AppDashboardWrapper"
 import { StatsItem } from "@/components/StatsItem"
-import { Box, Skeleton, Typography } from "@mui/material"
+import { Box, Skeleton } from "@mui/material"
 import { Metadata } from "next"
 
 export const metadata: Metadata = {

@@ -1,6 +1,6 @@
 import { deleteImageFromCloudinary } from "@/app/actions"
 import { handleError } from "@/helpers/handleError"
-import { IPost, IUserMongo } from "@/interfaces/interfaces"
+import { IPost } from "@/interfaces/interfaces"
 import { getPublicIdFromUrl } from "@/lib/cloudinary"
 import { connectDB } from "@/lib/mongo"
 import { Post } from "@/models/Post"
@@ -131,7 +131,6 @@ export async function toggleSavePostByUserService(postID: string) : Promise<Togg
     }
 }
 
-// TODO - dokončit type, error
 export async function deleteAllPostsService(userID: string) {
     try {
         await connectDB()

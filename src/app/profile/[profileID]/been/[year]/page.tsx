@@ -1,4 +1,3 @@
-import { auth  } from "@clerk/nextjs/server";
 import { Box } from "@mui/material"
 import { Post as PostComponent } from "@/components/Post";
 import { IPost } from "@/interfaces/interfaces"

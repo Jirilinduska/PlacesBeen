@@ -9,8 +9,6 @@ type Props = {
     createdAt: Date
 }
 
-const FONT_SIZE = 12
-
 export const AdminTaskStateInfo = ({ taskState, userId, createdAt } : Props) => {
 
     const handleText = () => {

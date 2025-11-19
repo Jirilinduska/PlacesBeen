@@ -205,10 +205,6 @@ export const CreatePostProvider = ({ children }: { children: React.ReactNode }) 
                 })
                 setTripDate(dayjs())
             }
-
-            if(!res.ok) {
-                // TODO error!
-            }
         } catch (error) {
             console.error(error)
             setState(prev => ({ ...prev, errorMsg: "Error saving post" }))

@@ -39,7 +39,7 @@ export const SearchInput = ({ value, setInputValue, state, setState, handleSetCo
             `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&q=${encodeURIComponent(trimmedSearch)}`,
             {
               headers: {
-                "User-Agent": "places-been-app/1.0 (your@email.com)", // TODO 
+                "User-Agent": "places-been-app/1.0 (my@email.com)", 
               },
             }
           );

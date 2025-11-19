@@ -1,7 +1,7 @@
 "use client";
 
 import { Dashboard } from "@mui/icons-material"
-import { BottomNavigation, BottomNavigationAction, Box, Typography } from "@mui/material"
+import { BottomNavigation, BottomNavigationAction, Box, IconButton, Tooltip } from "@mui/material"
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import { useAuth } from "@clerk/nextjs"
 import { useIsMobile } from "@/hooks/useIsMobile"
@@ -19,13 +19,31 @@ export const AppNavigation = () => {
   return (
     <>
 
-        <Box display="flex" alignItems="center" gap={0.25} justifyContent="flex-end" width="100%">
+        <Box display="flex" alignItems="center" gap={2} justifyContent="flex-end" width="100%">
             {!isMobile && <SearchUser />}
             {!isMobile && (
-                <Link href="/feed" className="flex flex-col items-center gap-1">
-                    <DynamicFeedIcon />
-                    <Typography fontSize="12px">Feed</Typography>
-                </Link>) 
+                <Tooltip title="Feed">
+                    <IconButton
+                        sx={{
+                            width: 40,
+                            height: 40,
+                            borderRadius: "50%",
+                            bgcolor: "#f3f4f6",
+                            color: "#333",
+                            "&:hover": {
+                                bgcolor: "#e5e7eb"
+                            },
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center"
+                        }}
+                        LinkComponent={Link}
+                        href="/feed"
+                    >
+                        <DynamicFeedIcon />
+                    </IconButton>
+                </Tooltip>
+                ) 
             }
             <DrawerCreatePost />
 

@@ -26,7 +26,7 @@ export default async function ProfileStatsPage({ params } : Props) {
     const { profileID } = await params
     const client = await clerkClient()
     const user = await client.users.getUser(profileID)
-    if(!user) return notFound() // TODO 
+    if(!user) return notFound()
 
     const isProfileMine = profileID === userId
 

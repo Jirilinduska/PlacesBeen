@@ -12,6 +12,7 @@ export const CustomBadge = ({ children, count, variant } : Props) => {
         badgeContent={count && count > 0 ? count : null}
         color="warning"
         variant={variant}
+        
         overlap="circular"
         max={99}
         sx={{

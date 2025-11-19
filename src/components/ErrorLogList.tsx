@@ -1,7 +1,7 @@
 "use client"
 
 import { IErrorLog } from "@/interfaces/interfaces"
-import { Box, Button, Divider, Typography } from "@mui/material"
+import { Box, Button, Divider } from "@mui/material"
 import { useState } from "react"
 import { ErrorLogItem } from "./ErrorLogItem"
 import { deleteSolvedErrors, getErrorLogs } from "@/app/actions"

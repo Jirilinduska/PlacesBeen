@@ -257,7 +257,7 @@ export const AdminTaskItem = ({ data } : Props) => {
                         <>
                         {item.subtasks
                             .sort((a, b) => Number(a.done) - Number(b.done))
-                            .map((x, i) => (
+                            .map((x) => (
                             <Box key={x._id} display="flex" alignItems="center" mb={{ xs: 2, sm: 1 }}>
                                  <Checkbox 
                                     {...label} 
