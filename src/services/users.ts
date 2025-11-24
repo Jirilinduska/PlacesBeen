@@ -10,6 +10,7 @@ import { deleteNotifService } from "./notifications"
 import { deleteUsersAchievementService, handleAchievement } from "./achievements"
 import { Reactions } from "@/models/Reactions"
 import { Post } from "@/models/Post"
+import { Report } from "@/models/Report"
 
 export type GetUserFromMongoServiceType =
   | { success: true, profileBG: string  }
@@ -124,7 +125,8 @@ export async function deleteUserForoverService(clerkUserIdToDelete: string) : Pr
         // Smazání achievements
         await deleteUsersAchievementService(clerkUserIdToDelete)
 
-        // ? Reports není potřeba mazat
+        // Reports
+        await Report.deleteMany({ reportedBy: clerkUserIdToDelete })
 
         // Smazání označení (tagged)
         await Post.updateMany(
